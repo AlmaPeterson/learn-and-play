@@ -3,27 +3,32 @@ import { draggable, stopDrag } from './drag.js';
 import { playSound } from './feedback.js';
 import { check, scramble } from './letters.js';
 import { $, overlayOpen, say } from './ui.js';
-import { sayWord } from './voice.js';
+import { hush, sayWord } from './voice.js';
 
 const MISSES_FOR_HELP = 2;
 let word = '';
 let show = null; // what the game gave to spell()
 let tiles = []; // { letter, el, home, slot: number or null, fixed }
 let misses = 0;
+let looking = false; // at the whole word
 let busy = false; // checking a finished word, or done with it
 let timer = null;
 
 const inSlot = (i) => tiles.find((t) => t.slot === i);
 
 // clue: what to show above the letters. blue: how many letters at the start are blue.
+// introduce(): what to say while the whole word is shown, instead of just the word.
 // done(clueButton): the word was spelled right.
-export function spell({ word: next, clue, blue = 0, done }) {
+export function spell({ word: next, clue, blue = 0, introduce = () => sayWord(next), done }) {
   stopSpelling();
   word = next;
-  show = { clue, blue, done };
+  show = { clue, blue, introduce, done };
   misses = 0;
   $('spell').hidden = false;
-  $('spell-picture').onclick = () => { if (!busy) sayWord(word); };
+  $('spell-picture').onclick = () => {
+    if (busy) return;
+    if (looking) show.introduce(); else sayWord(word);
+  };
   showWord();
 }
 
@@ -37,6 +42,7 @@ export function stopSpelling() {
 function showWord() {
   stopDrag();
   busy = false;
+  looking = true;
   tiles = [];
   say('Look, listen and remember');
   $('spell-picture').replaceChildren(show.clue);
@@ -47,8 +53,8 @@ function showWord() {
   whole.append(start, word.slice(show.blue));
   $('slots').replaceChildren(whole);
   $('tray').replaceChildren();
-  button('I’m ready!', () => { misses = 0; showLetters(); }, true);
-  sayWord(word);
+  button('I’m ready!', () => { hush(); misses = 0; showLetters(); }, true);
+  show.introduce();
 }
 
 function button(text, run, big) {
@@ -59,6 +65,7 @@ function button(text, run, big) {
 
 // ---- spelling ----
 function showLetters() {
+  looking = false;
   say('Put the letters in order');
   $('slots').replaceChildren(...[...word].map((letter) => {
     const slot = document.createElement('div');

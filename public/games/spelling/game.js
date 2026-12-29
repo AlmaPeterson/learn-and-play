@@ -2,7 +2,7 @@
 import { read, write } from '../../core/storage.js';
 import { spell, stopSpelling } from '../../core/speller.js';
 import { $, picture } from '../../core/ui.js';
-import { hush, voiceOn } from '../../core/voice.js';
+import { hush, sayBlendAndWord, voiceOn } from '../../core/voice.js';
 import { newGame, next, restore, wordAt } from './rules.js';
 import { artFor, sounds } from './sounds.js';
 
@@ -26,11 +26,13 @@ function drawProgress() {
 
 function showWord() {
   const word = wordAt(state);
+  const { sound } = place();
   drawProgress();
   spell({
     word,
     clue: picture(artFor(word)),
-    blue: place().sound.length, // the special sound is blue
+    blue: sound.length, // the special sound is blue
+    introduce: () => sayBlendAndWord(sound, word),
     done(tile) {
       app.rightAnswer(tile);
       const { event, state: after } = next(state);
