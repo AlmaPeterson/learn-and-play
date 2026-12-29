@@ -3,6 +3,7 @@ export const skyRules = {
   levelsPerMinute: 3, // finish this many levels, in any game, to earn a minute of playtime
   bonusMinutes: 1, // extra for finishing a whole game
   seconds: 60, // in one minute of playtime
+  fingers: 2, // how many spots can be pressed at once
   climbSeconds: 30, coinPerAnswer: 1, doubleSeconds: 5,
   // How hard it is to tap things:
   groups: 0.15, // how often small things arrive as a group, ready for a chain
@@ -17,17 +18,17 @@ export const things = {
   balloon: { zone: 0, coins: 1, hits: 1, size: 0.13, speed: 0.1 },
   kite: { zone: 0, coins: 2, hits: 1, size: 0.14, speed: 0.16 },
   bird: { zone: 1, coins: 2, hits: 1, size: 0.11, speed: 0.24, leaves: true },
-  cloud: { zone: 2, coins: 3, hits: 2, size: 0.2, speed: 0.1 },
-  plane: { zone: 2, coins: 4, hits: 2, size: 0.15, speed: 0.3 },
-  helicopter: { zone: 3, coins: 4, hits: 2, size: 0.15, speed: 0.16 },
-  rocket: { zone: 4, coins: 5, hits: 3, size: 0.15, speed: 0.34 },
-  satellite: { zone: 4, coins: 4, hits: 2, size: 0.13, speed: 0.13 },
-  ufo: { zone: 5, coins: 10, hits: 4, size: 0.16, speed: 0.28 },
-  moon: { zone: 5, coins: 12, hits: 7, size: 0.34, speed: 0.1 },
-  planet: { zone: 6, coins: 10, hits: 6, size: 0.25, speed: 0.13 },
-  comet: { zone: 6, coins: 7, hits: 2, size: 0.14, speed: 0.42 },
-  star: { zone: 4, coins: 4, hits: 1, size: 0.1, speed: 0.12 },
-  galaxy: { zone: 8, coins: 16, hits: 8, size: 0.3, speed: 0.1 },
+  cloud: { zone: 2, coins: 3, hits: 4, size: 0.2, speed: 0.1 },
+  plane: { zone: 2, coins: 4, hits: 4, size: 0.15, speed: 0.3 },
+  helicopter: { zone: 3, coins: 5, hits: 5, size: 0.15, speed: 0.16 },
+  rocket: { zone: 4, coins: 6, hits: 6, size: 0.15, speed: 0.34 },
+  satellite: { zone: 4, coins: 5, hits: 5, size: 0.13, speed: 0.13 },
+  ufo: { zone: 5, coins: 14, hits: 12, size: 0.16, speed: 0.28 },
+  moon: { zone: 5, coins: 20, hits: 20, size: 0.34, speed: 0.1 },
+  planet: { zone: 6, coins: 16, hits: 20, size: 0.25, speed: 0.13 },
+  comet: { zone: 6, coins: 9, hits: 8, size: 0.14, speed: 0.42 },
+  star: { zone: 4, coins: 4, hits: 3, size: 0.1, speed: 0.12 },
+  galaxy: { zone: 8, coins: 28, hits: 36, size: 0.3, speed: 0.1 },
 };
 
 const zones = [
@@ -95,12 +96,13 @@ export function buyFirework(sky, i) {
 }
 export const earn = (sky, coins) => ({ ...sky, coins: Math.min(Number.MAX_SAFE_INTEGER, sky.coins + coins) });
 // A level was finished. wonGame is the id of the game if that was its last level.
-export function passLevel(sky, wonGame = null) {
-  const steps = sky.steps + 1;
-  const full = steps >= skyRules.levelsPerMinute;
+// ownMinute: this level is long enough to earn a minute by itself, apart from the count of three.
+export function passLevel(sky, wonGame = null, ownMinute = false) {
+  const steps = sky.steps + (ownMinute ? 0 : 1);
+  const full = ownMinute || steps >= skyRules.levelsPerMinute;
   const earned = (full ? 1 : 0) + (wonGame ? skyRules.bonusMinutes : 0);
   const wins = wonGame ? { ...sky.wins, [wonGame]: (sky.wins[wonGame] || 0) + 1 } : sky.wins;
-  return { sky: { ...sky, steps: full ? 0 : steps, minutes: sky.minutes + earned, wins }, earned };
+  return { sky: { ...sky, steps: full && !ownMinute ? 0 : steps, minutes: sky.minutes + earned, wins }, earned };
 }
 export const levelsToGo = (sky) => skyRules.levelsPerMinute - sky.steps;
 // Each minute is used up and paid for as it ends, so stopping early keeps the rest.

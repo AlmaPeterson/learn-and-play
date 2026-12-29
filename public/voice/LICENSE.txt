@@ -5,7 +5,7 @@ License: GNU General Public License v3.0, full text below. There is no warranty.
 Changed on 2026-12-28: silence trimmed, volume evened out, converted from .ogg to .mp3.
 The original .ogg files are at the address above, in sounds/.
 
-The files name-*.mp3 were made with Kokoro (Apache 2.0) and are not part of that work.
+The files word-*.mp3 were made with Kokoro (Apache 2.0) and are not part of that work.
 
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007

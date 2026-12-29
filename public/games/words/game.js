@@ -3,6 +3,7 @@ import { drawBoard, drawLines, findChoice, finishPair, markWrong, pairsMade } fr
 import { playSound } from '../../core/feedback.js';
 import { read, write } from '../../core/storage.js';
 import { $, picture, say } from '../../core/ui.js';
+import { hush, sayWord, voiceOn } from '../../core/voice.js';
 import { flags } from '../../flags.js';
 import {
   answer, dealLevel, findLevel, medalFor, newGame, nextLevel, nextRound, packPlace, restore, restoreBest, rules, shuffle, unpackPlace,
@@ -61,6 +62,7 @@ function resume() {
   const saved = place();
   if (saved) ({ rounds, round, done } = saved);
   else newPlace();
+  $('board').hidden = false;
   drawHealth();
   startRound();
 }
@@ -150,6 +152,7 @@ function connect(word, pic) {
   if (newRecord && flags.heartRecord) say(`${yes} New record: ${best()} hearts!`);
   else say(result.event === 'heart' ? `${yes} All ${rules.pairsPerRound} right! You earned a heart!` : yes);
   drawLines(); // after the message, because a long one can move the board
+  sayWord(word.item.word, 0.35); // just after the right-answer sound starts
   app.rightAnswer(pic.tile);
   if (pairsMade() === rules.pairsPerRound) timer = setTimeout(finishRound, 1200);
 }
@@ -196,6 +199,7 @@ export default {
   record: () => (flags.heartRecord && best() > rules.startHealth ? `Most hearts: ${best()}` : ''),
   start(shared, fresh) {
     app = shared;
+    voiceOn(true);
     if (fresh) {
       state = newGame();
       beatBest = false;
@@ -203,7 +207,11 @@ export default {
     }
     resume();
   },
-  leave() { clearTimeout(timer); },
+  leave() {
+    clearTimeout(timer);
+    hush();
+    voiceOn(false);
+  },
   skipLevel() { // test button
     clearTimeout(timer);
     round = rounds.length - 1;

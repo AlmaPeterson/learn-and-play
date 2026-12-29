@@ -26,11 +26,11 @@ button:focus-visible { outline: 5px solid #17324d; outline-offset: 3px; }
 .small { font-size: 18px; }
 .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
 #games { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; width: 100%; }
-.game-card { flex: 0 1 300px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.game-card { flex: 0 1 290px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .game-card img { height: min(170px, 22vh); }
 .game-card b { font-size: 30px; }
 .game-card .place { font-size: 24px; background: #17603a; color: #fff; border-radius: 14px; padding: 4px 22px; }
-.game-card .records { font-size: 17px; }
+.game-card .records { font-size: 17px; line-height: 1.2; }
 #playtime { display: flex; flex-direction: column; gap: 12px; font-size: 22px; }
 #to-show { font-size: 24px; padding: 8px 24px; min-height: 52px; background: #ffd027; border-color: #b98a00; font-weight: bold; }
 #about { display: flex; flex-direction: column; align-items: center; gap: 8px; }
@@ -69,7 +69,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 .tile.done::after { content: "✓"; color: #17603a; }
 .tile.wrong::after { content: "✗"; color: #b3202c; }
 @keyframes shake { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
-@media (prefers-reduced-motion: reduce) { .tile.wrong { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tile.wrong, .letter.wrong { animation: none; } }
 #lines { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
 #lines line { stroke: #17803d; stroke-width: 7; stroke-linecap: round; }
 #lines line.dragging { stroke: #1d4ed8; }
@@ -132,6 +132,24 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 [data-game=letters] .column { gap: 18px; }
 [data-game=letters] .tile { max-height: 300px; padding: 6px; font-size: clamp(40px, 13vmin, 110px); line-height: 1; }
 
+/* Special Sounds */
+#word-dots { flex: 1; font-size: 26px; white-space: nowrap; }
+#spell { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 10px; }
+#spell-picture { flex: 0 1 auto; padding: 8px 24px; min-height: 0; }
+#spell-picture img { display: block; height: min(230px, 26vh); pointer-events: none; }
+#whole-word { font-size: clamp(56px, 13vmin, 120px); letter-spacing: .06em; line-height: 1.1; }
+#whole-word b { color: #1d4ed8; }
+#slots, #tray { --size: min(100px, 10.2vw, 15vh); display: flex; justify-content: center; gap: min(12px, 1.4vw); min-height: var(--size); }
+.slot, .home { position: relative; width: var(--size); height: var(--size); border-radius: 18px; }
+.slot { border: 4px dashed #8a7a4d; background: #fffaf0; }
+.slot.target { border-color: #1d4ed8; background: #dbe7ff; }
+.help .slot::before { content: attr(data-letter); position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; font-size: calc(var(--size) * .62); color: #b9ad8a; }
+.letter { position: relative; width: 100%; height: 100%; padding: 0; font-size: calc(var(--size) * .62); line-height: 1; touch-action: none; }
+.slot .letter { position: absolute; top: -4px; left: -4px; width: var(--size); height: var(--size); }
+.letter.dragging { z-index: 3; border-color: #1d4ed8; background: #dbe7ff; }
+.letter.right { border-color: #17803d; background: #dcf7e3; cursor: default; }
+.letter.wrong { border-color: #b3202c; background: #fde2e4; animation: shake .4s; }
+#spell-button:not(.big) { font-size: 20px; padding: 8px 24px; min-height: 48px; }
 /* In front of the message, but taps pass through to the button. */
 #confetti { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
 
@@ -161,8 +179,7 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   #home { gap: 14px; font-size: 20px; }
   #home h1 { font-size: 11vw; }
   #games { gap: 10px; }
-  .game-card { flex: 1 1 0; min-width: 0; padding: 10px 4px; }
-  .game-card img { height: 15vh; }
+  .game-card { min-width: 0; padding: 8px 4px; }
   .game-card b { font-size: 19px; }
   .game-card .place { font-size: 18px; padding: 4px 12px; }
   .game-card .records { font-size: 14px; }
@@ -177,6 +194,14 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   #progress .now { outline-width: 2px; outline-offset: -2px; }
   #learn-cards { gap: 8px; }
   [data-game=letters] .column { gap: 12px; }
+  #word-dots { font-size: 20px; }
+  .slot, .letter { border-radius: 10px; border-width: 3px; }
+  .slot .letter { top: -3px; left: -3px; }
+  /* Three games: two beside each other, then the rest. */
+  #games { flex-wrap: wrap; }
+  .game-card { flex: 0 0 calc(50% - 5px); }
+  .game-card img { height: 11vh; }
+  .game-card .records { padding: 0 6px; }
   .big { font-size: 24px; padding: 12px 28px; }
   .small { font-size: 15px; }
   #to-shop { font-size: 18px; }
@@ -213,7 +238,8 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   #lines line { stroke-width: 5; }
   #home { gap: 4px; font-size: 17px; }
   #home h1 { font-size: 26px; line-height: 1.1; }
-  .game-card { flex: 0 1 280px; padding: 4px 10px; gap: 0; }
+  #games { flex-wrap: nowrap; gap: 12px; }
+  .game-card { flex: 0 1 240px; padding: 4px 8px; gap: 0; }
   .game-card img { height: 24vh; }
   .game-card b { font-size: 20px; }
   .game-card .place { font-size: 17px; padding: 1px 14px; }
@@ -230,6 +256,15 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   .learn-card b { font-size: 34px; }
   .learn-card img { height: 28vh; width: auto; max-width: 100%; }
   .learn-card span { font-size: 17px; }
+  #word-dots { font-size: 18px; text-align: right; }
+  #spell { gap: 4px; }
+  #spell-picture { padding: 2px 16px; }
+  #spell-picture img { height: 26vh; }
+  #whole-word { font-size: 48px; }
+  #slots, #tray { --size: min(60px, 9vw, 16vh); }
+  .slot, .letter { border-radius: 12px; border-width: 3px; }
+  .slot .letter { top: -3px; left: -3px; }
+  #spell-button:not(.big) { font-size: 16px; padding: 2px 18px; min-height: 44px; }
   [data-game=letters] .column { gap: 8px; }
   [data-game=letters] .tile { font-size: 46px; padding: 3px; }
   .big { font-size: 22px; padding: 6px 32px; }

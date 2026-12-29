@@ -412,8 +412,16 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
   }
 
   const place = (event) => { const box = canvas.getBoundingClientRect(); return { x: event.clientX - box.left, y: event.clientY - box.top }; };
+  // Only so many fingers count at once. Another one does nothing until one is lifted.
+  const down = new Set();
+  const lift = (event) => down.delete(event.pointerId);
   const listeners = {
-    pointerdown: (event) => { taps.push(place(event)); }, // every finger counts
+    pointerdown: (event) => {
+      if (event.isPrimary) down.clear(); // the first finger down, so none can be left over
+      if (down.size >= skyRules.fingers) return;
+      down.add(event.pointerId);
+      taps.push(place(event));
+    },
     keydown: (event) => {
       if (event.key !== ' ' && event.key !== 'Enter') return;
       event.preventDefault();
@@ -424,6 +432,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
   };
   for (const [type, run] of Object.entries(listeners)) canvas.addEventListener(type, run);
   window.addEventListener('resize', resize);
+  for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, lift);
 
   function useMinute() {
     used += 1;
@@ -438,6 +447,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
     if (begun) useMinute(); // stopping before the first tap costs nothing
     cancelAnimationFrame(frame);
     window.removeEventListener('resize', resize);
+    for (const type of ['pointerup', 'pointercancel']) window.removeEventListener(type, lift);
     for (const [type, run] of Object.entries(listeners)) canvas.removeEventListener(type, run);
     onDone({ coins, hits, begun });
   }

@@ -41,7 +41,7 @@ test('the sky and the shop never run out', () => {
 });
 
 test('strength keeps up with the sky when both are upgraded', () => {
-  for (let n = 0; n < 60; n++) for (const kind of zoneAt(n).has) assert.ok(hitsFor(kind, n) / strengthAt(n) <= 4, `${kind} at ${n}`);
+  for (let n = 0; n < 60; n++) for (const kind of zoneAt(n).has) assert.ok(hitsFor(kind, n) / strengthAt(n) <= 9, `${kind} at ${n}`);
 });
 
 test('bursts have a biggest size', () => {
@@ -64,6 +64,12 @@ test('finishing a whole game earns an extra minute and counts the win', () => {
   const third = passLevel({ ...newSky(), steps: 2, wins: { words: 1 } }, 'letters');
   assert.deepEqual([third.earned, third.sky.steps], [2, 0]);
   assert.deepEqual(third.sky.wins, { words: 1, letters: 1 });
+});
+
+test('a long level earns its own minute and leaves the count of three alone', () => {
+  const r = passLevel({ ...newSky(), steps: 2, minutes: 1 }, null, true);
+  assert.deepEqual([r.earned, r.sky.minutes, r.sky.steps], [1, 2, 2]);
+  assert.equal(passLevel(newSky(), 'spelling', true).earned, 2);
 });
 
 test('a minute is used and paid for on its own, so the rest stay saved', () => {
@@ -98,4 +104,12 @@ test('every flying picture exists', () => {
 test('each More coins upgrade adds one coin per right answer', () => {
   assert.deepEqual([0, 1, 2, 10].map(answerCoins), [1, 2, 3, 11]);
   assert.equal(buyUpgrade(earn(newSky(), 25), 'answers').up.answers, 1);
+});
+
+test('higher and bigger things are tougher', () => {
+  const taps = (kind, level) => Math.ceil(hitsFor(kind, things[kind].zone) / strengthAt(level));
+  // With strength upgraded as often as height, the big things still take several taps.
+  for (const kind of ['moon', 'planet', 'galaxy']) assert.ok(taps(kind, things[kind].zone) >= 3, kind);
+  assert.ok(things.moon.hits > things.ufo.hits && things.ufo.hits > things.rocket.hits && things.galaxy.hits > things.moon.hits);
+  for (const kind of ['balloon', 'kite', 'bird']) assert.equal(things[kind].hits, 1, kind); // easy for beginners
 });

@@ -3,9 +3,9 @@ import { drawBoard, finishPair, markWrong } from '../../core/board.js';
 import { playSound } from '../../core/feedback.js';
 import { read, write } from '../../core/storage.js';
 import { $, picture, say } from '../../core/ui.js';
+import { hush, saySound, saySoundAndWord, sayWord, voiceOn } from '../../core/voice.js';
 import { alphabet, animals, artFor } from './letters.js';
 import { answer, deal, levels, newGame, restore } from './rules.js';
-import { hush, saySound, sayWithAnimal } from './voice.js';
 
 const LEVEL = 'letters-level';
 let app = null;
@@ -13,6 +13,7 @@ let state = newGame();
 let timer = null;
 const names = (level) => levels[level].join(' ');
 const isFor = (letter) => `${letter} is for ${animals[letter]}`;
+const sayWithAnimal = (...letters) => saySoundAndWord(...letters.map((l) => [l, animals[l]]));
 const both = (letter) => `${letter}${letter.toLowerCase()}`;
 
 function drawProgress() {
@@ -70,7 +71,7 @@ function startRound() {
       decorate: (tile, letter) => { tile.setAttribute('aria-label', `Picture: ${animals[letter]}`); tile.append(picture(artFor(letter))); },
     },
     connect,
-    touch: (choice) => { if (choice.side === 'left') saySound(choice.item); },
+    touch: ({ side, item }) => (side === 'left' ? saySound(item) : sayWord(animals[item])),
   });
 }
 
@@ -98,7 +99,7 @@ function connect(letter, animal) {
   }
 
   finishPair(letter, animal);
-  letter.tile.removeAttribute('aria-disabled'); // it can still be tapped to hear it
+  for (const { tile } of [letter, animal]) tile.removeAttribute('aria-disabled'); // they can still be tapped to hear them
   say(`Yes! ${isFor(letter.item)}`);
   playSound('right');
   app.rightAnswer(animal.tile);
@@ -122,9 +123,6 @@ function passed(won, learned) {
   }), 1300);
 }
 
-// iPads mute web sounds in silent mode. Hearing the letters is the point of this game, so play them anyway.
-const audioMode = (type) => { if (navigator.audioSession) navigator.audioSession.type = type; };
-
 export default {
   id: 'letters',
   name: 'Alphabet Animals',
@@ -134,14 +132,14 @@ export default {
   record: () => '',
   start(shared, fresh) {
     app = shared;
-    audioMode('playback');
+    voiceOn(true);
     if (fresh) write(LEVEL, 0);
     resume();
   },
   leave() {
     clearTimeout(timer);
     hush();
-    audioMode('auto');
+    voiceOn(false);
   },
   skipLevel() { // test button
     clearTimeout(timer);

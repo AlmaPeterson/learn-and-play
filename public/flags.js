@@ -3,6 +3,7 @@ export const flags = {
   // Whole games
   wordsGame: true,
   lettersGame: true,
+  spellingGame: true,
   // Shared by every game
   playtime: true, // coins, the firework game and saved minutes
   dragToConnect: true,
