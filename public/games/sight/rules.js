@@ -7,6 +7,9 @@ export const newGame = () => ({ set: 0, placed: [], spelled: 0 });
 export const itemsOf = ({ set }) => sets[set];
 export const allPlaced = (state) => state.placed.length === itemsOf(state).length;
 export const wordToSpell = (state) => itemsOf(state)[state.spelled].word;
+// One star to start with, one for all three sentences, and one for spelling all three words.
+export const STARS = 3;
+export const starsFor = (state) => (allPlaced(state) ? 2 : 1);
 export const fill = ({ word, sentence }) => sentence.replace('___', word);
 
 // Tries a word in a sentence. A word that is wrong, or already placed, changes nothing.

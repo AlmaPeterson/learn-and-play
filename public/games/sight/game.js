@@ -5,7 +5,7 @@ import { spell, stopSpelling } from '../../core/speller.js';
 import { read, write } from '../../core/storage.js';
 import { $, overlayOpen, picture, say } from '../../core/ui.js';
 import { hush, saySentence, sayWord, voiceOn } from '../../core/voice.js';
-import { allPlaced, fill, itemsOf, newGame, next, place, restore, shuffle, wordToSpell } from './rules.js';
+import { allPlaced, fill, itemsOf, newGame, next, place, restore, shuffle, STARS, starsFor, wordToSpell } from './rules.js';
 import { sets } from './sentences.js';
 
 const PLACE = 'sight-place';
@@ -14,7 +14,7 @@ let state = newGame();
 let rows = []; // { item, el, gap }
 let tiles = []; // { word, el }
 let selected = null; // the tapped word
-let busy = false; // all placed, about to spell
+let busy = false; // a sentence is being read, or the set is done
 let timer = null;
 
 const locked = () => busy || overlayOpen();
@@ -27,19 +27,21 @@ function save(after) {
 
 function drawProgress() {
   $('title').textContent = `Set ${state.set + 1} of ${sets.length}`;
-  const done = state.placed.length + state.spelled;
-  const total = itemsOf(state).length * 2; // each word is placed, then spelled
+  drawStars(starsFor(state));
+}
+
+function drawStars(stars) {
   const dots = document.createElement('div');
   dots.id = 'word-dots';
   dots.setAttribute('role', 'img');
-  dots.setAttribute('aria-label', `${done} of ${total} done`);
-  dots.textContent = '⭐'.repeat(done) + '☆'.repeat(total - done);
+  dots.setAttribute('aria-label', `${stars} of ${STARS} stars`);
+  dots.textContent = '⭐'.repeat(stars) + '☆'.repeat(STARS - stars);
   $('status').replaceChildren(dots);
 }
 
 function showSet() {
   if (allPlaced(state)) return showSpelling();
-  busy = false;
+  wait(false);
   selected = null;
   drawProgress();
   say('Drag each word to its sentence');
@@ -137,16 +139,23 @@ function tryWord(tile, row) {
   say(`Yes! ${fill(row.item)}`);
   playSound('right');
   app.rightAnswer(row.el);
-  const reading = saySentence(fill(row.item), 0.45);
-  if (allPlaced(state)) spellAfter(reading);
+  listen(saySentence(fill(row.item), 0.45));
 }
 
-// The last sentence is read to its end first. Without sound there is still time to read it.
-async function spellAfter(reading) {
-  busy = true;
+// The words wait until the sentence has been read, so children hear all of it.
+// Before spelling there is time to read the last one, even without sound.
+async function listen(reading) {
+  wait(true);
   const seconds = await reading;
   if (seconds === null) return; // the child left
-  timer = setTimeout(showSpelling, Math.max(2000, seconds * 1000 + 500));
+  timer = allPlaced(state)
+    ? setTimeout(showSpelling, Math.max(2000, seconds * 1000 + 500))
+    : setTimeout(() => wait(false), seconds * 1000);
+}
+
+function wait(on) {
+  busy = on;
+  $('sight-words').classList.toggle('waiting', on);
 }
 
 // ---- spelling, the same as in Special Sounds Spelling ----
@@ -168,10 +177,11 @@ function showSpelling() {
   });
 }
 
-function passed(event, after, wait) {
+function passed(event, after, delay) {
   const items = itemsOf(state);
   save(after);
-  if (event === 'word') { timer = setTimeout(showSpelling, wait); return; }
+  if (event === 'word') { timer = setTimeout(showSpelling, delay); return; }
+  drawStars(STARS);
   const won = event === 'finished';
   const earned = app.finishLevel(won);
   $('play').inert = true;
@@ -183,7 +193,7 @@ function passed(event, after, wait) {
     title: won ? 'You know them all!' : `You know ${items.length} more words!`,
     text: won ? 'You learned 100 sight words!' : `You learned: ${list(items)}.`,
     next: 'Next words',
-  }), wait);
+  }), delay);
 }
 
 export default {
@@ -191,7 +201,6 @@ export default {
   name: 'Sight Words',
   image: 'art/sight/splash.svg',
   color: '#e6e3fb',
-  minuteEachLevel: 'for every 3 words', // three sentences and three words to spell
   progress() { const s = restore(read(PLACE)); return s ? `Set ${s.set + 1} of ${sets.length}` : ''; },
   record: () => '',
   start(shared, fresh) {

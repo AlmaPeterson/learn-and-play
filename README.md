@@ -6,7 +6,7 @@ Owner: Alma Peterson. Purpose and scope: [docs/brief.md](docs/brief.md).
 - **Alphabet Animals:** learn three letters at a time with an animal for each. One mistake goes back to A B C.
 - **Word Match:** match words to pictures over 16 levels, and hear each word. Mistakes cost hearts, perfect rounds earn them.
 - **Special Sounds Spelling:** see and hear a word, then drag its letters into order. Five words for each of 18 sounds (br, spl, squ...), and a minute of fireworks after each sound.
-- **Sight Words:** drag three words into their sentences, hear them read, then spell the words. The first 100 sight words in 34 sets, easy ones first, and a minute of fireworks after each set.
+- **Sight Words:** drag three words into their sentences, hear them read, then spell the words. The first 100 sight words in 34 sets, easy ones first. Every 3 sets (9 words) earn a minute of fireworks.
 
 ## Run and test
 Needs Node 22+ and Python 3. There is nothing to install.

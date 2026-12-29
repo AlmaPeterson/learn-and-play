@@ -154,7 +154,7 @@ function openShop(game = null, result = '') {
   loadSong();
   showScreen('shop');
   const pay = sky.up.answers ? `${short(answerCoins(sky.up.answers))} coins` : 'a coin';
-  $('shop-result').textContent = result || `Every right answer gives you ${pay}. Every ${skyRules.levelsPerMinute} levels give you a minute of fireworks, and so does every special sound and every 3 sight words!`;
+  $('shop-result').textContent = result || `Every right answer gives you ${pay}. Every ${skyRules.levelsPerMinute} levels give you a minute of fireworks, and so does every special sound!`;
   $('shop-play').hidden = !sky.minutes;
   $('shop-play').textContent = `Play fireworks: ${minutesText(sky.minutes)}`;
   $('shop-play').onclick = () => startShow(game);

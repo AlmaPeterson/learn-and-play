@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { allPlaced, fill, newGame, next, place, restore, wordToSpell } from '../public/games/sight/rules.js';
+import { allPlaced, fill, newGame, next, place, restore, starsFor, wordToSpell } from '../public/games/sight/rules.js';
 import { sets } from '../public/games/sight/sentences.js';
 
 const FIRST_100 = `the of and a to in is you that it he was for on are as with his they I at be this have from or one had by words
@@ -32,6 +32,13 @@ test('a word only goes into its own sentence, once', () => {
   assert.ok(right);
   assert.deepEqual(state.placed, [first.word]);
   assert.deepEqual(place(state, first.word, first), { right: false, state });
+});
+
+test('a set starts with one star, and all three sentences earn the next', () => {
+  let s = newGame();
+  const stars = [starsFor(s)];
+  for (const item of sets[0]) { s = place(s, item.word, item).state; stars.push(starsFor(s)); }
+  assert.deepEqual(stars, [1, 1, 1, 2]);
 });
 
 test('a whole game places and spells every set, then starts over', () => {
