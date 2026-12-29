@@ -10,14 +10,17 @@ test('the offline file list is up to date (if not: npm run build)', () => {
 test('every game has what the app needs, and every word has a recording', async () => {
   // Just enough of a browser to load the games. They are played in a real one by hand.
   globalThis.window = { addEventListener() {} };
-  const { wordFile } = await import('../public/core/voice.js');
+  const { sentenceFile, wordFile } = await import('../public/core/voice.js');
   const { levels } = await import('../public/games/words/words.js');
   const { sounds } = await import('../public/games/spelling/sounds.js');
+  const { sets } = await import('../public/games/sight/sentences.js');
+  const { fill } = await import('../public/games/sight/rules.js');
   const { animals } = await import('../public/games/letters/letters.js');
-  const words = [...levels.flatMap((l) => l.items.map((i) => i.word)), ...sounds.flatMap((s) => s.words), ...Object.values(animals)];
+  const words = [...levels.flatMap((l) => l.items.map((i) => i.word)), ...sounds.flatMap((s) => s.words), ...Object.values(animals), ...sets.flat().map((i) => i.word)];
   for (const word of words) assert.ok(existsSync(new URL(`../public/voice/${wordFile(word)}.mp3`, import.meta.url)), `recording of ${word}`);
+  for (const item of sets.flat()) assert.ok(existsSync(new URL(`../public/voice/${sentenceFile(fill(item))}.mp3`, import.meta.url)), `recording of ${fill(item)}`);
   const { games } = await import('../public/games/index.js');
-  assert.deepEqual(games.map((g) => g.id), ['letters', 'words', 'spelling']);
+  assert.deepEqual(games.map((g) => g.id), ['letters', 'words', 'spelling', 'sight']);
   for (const game of games) {
     for (const part of ['progress', 'record', 'start', 'leave', 'skipLevel']) assert.equal(typeof game[part], 'function', `${game.id}.${part}`);
     assert.ok(game.name && game.color);

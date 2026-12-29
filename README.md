@@ -6,6 +6,7 @@ Owner: Alma Peterson. Purpose and scope: [docs/brief.md](docs/brief.md).
 - **Alphabet Animals:** learn three letters at a time with an animal for each. One mistake goes back to A B C.
 - **Word Match:** match words to pictures over 16 levels, and hear each word. Mistakes cost hearts, perfect rounds earn them.
 - **Special Sounds Spelling:** see and hear a word, then drag its letters into order. Five words for each of 18 sounds (br, spl, squ...), and a minute of fireworks after each sound.
+- **Sight Words:** drag three words into their sentences, hear them read, then spell the words. The first 100 sight words in 34 sets, easy ones first, and a minute of fireworks after each set.
 
 ## Run and test
 Needs Node 22+ and Python 3. There is nothing to install.
@@ -18,7 +19,7 @@ To try things without playing through, add `?test` to the address for buttons th
 
 ## Change it
 - Add a game: [docs/new-game-guide.md](docs/new-game-guide.md)
-- Words and levels: `public/games/words/words.js`. Animals: `public/games/letters/letters.js`. Spelling words: `public/games/spelling/sounds.js`
+- Words and levels: `public/games/words/words.js`. Animals: `public/games/letters/letters.js`. Spelling words: `public/games/spelling/sounds.js`. Sight words and sentences: `public/games/sight/sentences.js` (record new ones with `scripts/make_sight_voice.py`)
 - Voice: replace any `public/voice/word-cat.mp3` or `sound-a.mp3` with your own recording of the same name
 - Rules: `rules.js` in each game's folder
 - Levels per minute of playtime, prices and coins: `public/fireworks/sky.js`
@@ -33,10 +34,10 @@ Address: https://almapeterson.github.io/learn-and-play/ (published from `main` w
 To update, tap **Check for updates** on the home screen. To roll back, publish the earlier commit.
 
 ## How it fits together
-`app.js` is the home screen, coins and playtime. `core/` has what games share: the tap-and-drag board, sounds, messages, saving and offline play. Each folder in `games/` is one game, listed in `games/index.js`. `fireworks/` is the playtime game and shop. `sw.js` saves every file listed in the generated `precache.js`.
+`app.js` is the home screen, coins and playtime. `core/` has what games share: the tap-and-drag board, spelling a word, sounds, messages, saving and offline play. Each folder in `games/` is one game, listed in `games/index.js`. `fireworks/` is the playtime game and shop. `sw.js` saves every file listed in the generated `precache.js`.
 
 ## Credits
 - Song: our own short arrangement of the end of the 1812 Overture by Tchaikovsky (public domain), performed by `scripts/make_song.py` with the MuseScore General instruments (MIT, see `public/audio/LICENSE.txt`).
-- Letter sounds: [Letter Sounds](https://github.com/bblodget/Letter_Sounds) by Bob and Brandon Blodget (GPL 3.0, see `public/voice/LICENSE.txt`). The words were made with Kokoro (Apache 2.0), voice "Michael".
+- Letter sounds: [Letter Sounds](https://github.com/bblodget/Letter_Sounds) by Bob and Brandon Blodget (GPL 3.0, see `public/voice/LICENSE.txt`). The words and sentences were made with Kokoro (Apache 2.0), voice "Michael".
 - Pictures: many are our own (`scripts/draw_word_art.py`, `scripts/draw_letter_art.py`). Others by [OpenMoji](https://openmoji.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Special Sounds Spelling pictures combine and change OpenMoji pictures (`scripts/draw_spelling_art.py`) and are under the same license.
 - The superhero characters belong to Marvel and DC; this is a free fan-made learning app, not connected to them.

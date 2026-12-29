@@ -27,7 +27,7 @@ What the current games taught us. Update this whenever a decision should apply t
 - Only two fingers count at once in the fireworks.
 - Coins for right answers, confetti and a ta-da for each level, and a minute of playtime every 3 levels in any game.
 - Finishing the whole game adds an extra minute.
-- Levels should take about as long as in the other games (6 to 10 matches), so playtime is fair. A much longer level can earn its own minute (`minuteEachLevel: true`).
+- Levels should take about as long as in the other games (6 to 10 matches), so playtime is fair. A much longer level can earn its own minute (`minuteEachLevel: 'for each sound'`, the words shown on the home screen).
 
 **Rights and safety**
 - Art and sounds must be free to use, credited in the README. No worksheet pictures.
@@ -37,11 +37,11 @@ What the current games taught us. Update this whenever a decision should apply t
 ## Adding a game
 1. Make `public/games/NAME/` with `rules.js` (no screen code), the content, and `game.js`. Copy `letters/` as a start.
 2. `game.js` exports: `id`, `name`, `image`, `color`, `progress()`, `record()`, `start(app, fresh)`, `leave()`, `skipLevel()`.
-3. Use `core/`: `board.js` (tap and drag), `ui.js`, `feedback.js` (sounds), `voice.js` (words and letters), `storage.js` (saving).
+3. Use `core/`: `board.js` (tap and drag to connect two columns), `drag.js` (carry a tile to a place), `speller.js` (spell a word), `ui.js`, `feedback.js` (sounds), `voice.js` (words and letters), `storage.js` (saving).
 4. The app gives the game:
    - `rightAnswer(tile)` pays the coins.
    - `finishLevel(won)` counts the level. Call it as soon as the level is passed and saved.
    - `celebrate({ title, text, image, next, earned, won })` shows the message and playtime choice.
    - `message(...)` shows any other message.
-5. Put pictures in `public/art/NAME/`, and a recording of each word in `public/voice/word-NAME.mp3`. Add a flag in `flags.js` and the game to `games/index.js`.
+5. Put pictures in `public/art/NAME/`, and a recording of each word in `public/voice/word-NAME.mp3` (`scripts/make_sight_voice.py` shows how they are made). Add a flag in `flags.js` and the game to `games/index.js`.
 6. Test the rules, that every picture exists, and that a round is always fair. Add a decision note.

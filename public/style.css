@@ -69,7 +69,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 .tile.done::after { content: "✓"; color: #17603a; }
 .tile.wrong::after { content: "✗"; color: #b3202c; }
 @keyframes shake { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
-@media (prefers-reduced-motion: reduce) { .tile.wrong, .letter.wrong { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tile.wrong, .letter.wrong, .sentence-row.wrong, .sight-word.wrong { animation: none; } }
 #lines { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
 #lines line { stroke: #17803d; stroke-width: 7; stroke-linecap: round; }
 #lines line.dragging { stroke: #1d4ed8; }
@@ -150,6 +150,31 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 .letter.right { border-color: #17803d; background: #dcf7e3; cursor: default; }
 .letter.wrong { border-color: #b3202c; background: #fde2e4; animation: shake .4s; }
 #spell-button:not(.big) { font-size: 20px; padding: 8px 24px; min-height: 48px; }
+
+/* Sight Words */
+#sight { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 1000px; margin: 0 auto; }
+#sentences { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.sentence-row { position: relative; flex: 1 1 0; min-height: 0; max-height: 190px; padding: 8px 40px 8px 20px; display: flex; align-items: center; gap: 24px; text-align: left; }
+.sentence-row img { height: 100%; width: 16%; object-fit: contain; pointer-events: none; }
+.sentence { flex: 1; font-size: clamp(26px, 5.2vmin, 46px); line-height: 1.35; }
+.gap { display: inline-block; min-width: 3.4em; margin: 0 .1em; line-height: 1.15; text-align: center; border-bottom: 4px dashed #6a5fb0; }
+.gap:empty::before { content: "\200b"; }
+.gap.filled { min-width: 0; border-bottom: 4px solid #17803d; color: #17603a; font-weight: bold; }
+.sentence-row.target { border-color: #1d4ed8; border-style: dashed; background: #dbe7ff; }
+.sentence-row.done { border-color: #17803d; background: #dcf7e3; }
+.sentence-row.wrong, .sight-word.wrong { border-color: #b3202c; background: #fde2e4; animation: shake .4s; }
+.sentence-row.done::after, .sentence-row.wrong::after { position: absolute; top: 2px; right: 10px; font: bold 28px sans-serif; }
+.sentence-row.done::after { content: "✓"; color: #17603a; }
+.sentence-row.wrong::after { content: "✗"; color: #b3202c; }
+#sight-words { display: flex; justify-content: center; gap: 20px; }
+.word-home { flex: 1 1 0; max-width: 260px; height: clamp(64px, 12vh, 110px); }
+.sight-word { position: relative; width: 100%; height: 100%; padding: 0; font-size: clamp(30px, 6.4vmin, 56px); line-height: 1; touch-action: none; border-color: #6a5fb0; }
+.sight-word.selected { border-color: #1d4ed8; background: #dbe7ff; box-shadow: 0 0 0 5px #1d4ed8; }
+.sight-word.dragging { z-index: 3; border-color: #1d4ed8; background: #dbe7ff; }
+.clue { display: flex; align-items: center; justify-content: center; gap: 24px; }
+[data-game=sight] #spell-picture { max-width: 100%; }
+[data-game=sight] #spell-picture img { height: min(130px, 16vh); }
+.clue .sentence { flex: 0 1 auto; font-size: clamp(22px, 4.4vmin, 38px); text-align: left; }
 /* In front of the message, but taps pass through to the button. */
 #confetti { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
 
@@ -157,6 +182,9 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 #test button { font-size: 14px; padding: 4px 10px; min-height: 40px; border-width: 2px; border-radius: 10px; }
 /* The test buttons sit under the game, not on top of it. */
 body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
+
+/* An iPad held sideways: every game in one row, so none is off the screen. */
+@media (min-width: 900px) { #games { flex-wrap: nowrap; } }
 
 /* Small screens. Keep these last so they win over the rules above. */
 /* Phones held upright: title gets its own line, everything shrinks to fit. */
@@ -197,7 +225,15 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   #word-dots { font-size: 20px; }
   .slot, .letter { border-radius: 10px; border-width: 3px; }
   .slot .letter { top: -3px; left: -3px; }
-  /* Three games: two beside each other, then the rest. */
+  #sight { gap: 12px; }
+  #sentences { gap: 10px; }
+  .sentence-row { padding: 6px 24px 6px 10px; gap: 10px; max-height: 150px; border-width: 3px; border-radius: 14px; }
+  .sentence { font-size: clamp(19px, 5.6vw, 26px); }
+  .sentence-row.done::after, .sentence-row.wrong::after { font-size: 18px; right: 5px; }
+  #sight-words { gap: 8px; }
+  .sight-word { font-size: clamp(22px, 7vw, 32px); border-width: 3px; border-radius: 14px; }
+  .clue { gap: 12px; }
+  /* Two games beside each other, then the rest. */
   #games { flex-wrap: wrap; }
   .game-card { flex: 0 0 calc(50% - 5px); }
   .game-card img { height: 11vh; }
@@ -265,6 +301,15 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   .slot, .letter { border-radius: 12px; border-width: 3px; }
   .slot .letter { top: -3px; left: -3px; }
   #spell-button:not(.big) { font-size: 16px; padding: 2px 18px; min-height: 44px; }
+  #sight { gap: 8px; }
+  #sentences { gap: 5px; }
+  .sentence-row { padding: 2px 36px 2px 14px; gap: 14px; border-width: 3px; border-radius: 12px; }
+  .sentence-row img { width: 60px; }
+  .sentence { font-size: 22px; line-height: 1.2; }
+  .sentence-row.done::after, .sentence-row.wrong::after { font-size: 18px; }
+  .word-home { height: 52px; }
+  .sight-word { font-size: 28px; border-width: 3px; border-radius: 12px; }
+  .clue .sentence { font-size: 20px; }
   [data-game=letters] .column { gap: 8px; }
   [data-game=letters] .tile { font-size: 46px; padding: 3px; }
   .big { font-size: 22px; padding: 6px 32px; }

@@ -1,0 +1,145 @@
+// Spelling one word: see and hear it, then put its letters in order. Any game can use it.
+import { draggable, stopDrag } from './drag.js';
+import { playSound } from './feedback.js';
+import { check, scramble } from './letters.js';
+import { $, overlayOpen, say } from './ui.js';
+import { sayWord } from './voice.js';
+
+const MISSES_FOR_HELP = 2;
+let word = '';
+let show = null; // what the game gave to spell()
+let tiles = []; // { letter, el, home, slot: number or null, fixed }
+let misses = 0;
+let busy = false; // checking a finished word, or done with it
+let timer = null;
+
+const inSlot = (i) => tiles.find((t) => t.slot === i);
+
+// clue: what to show above the letters. blue: how many letters at the start are blue.
+// done(clueButton): the word was spelled right.
+export function spell({ word: next, clue, blue = 0, done }) {
+  stopSpelling();
+  word = next;
+  show = { clue, blue, done };
+  misses = 0;
+  $('spell').hidden = false;
+  $('spell-picture').onclick = () => { if (!busy) sayWord(word); };
+  showWord();
+}
+
+export function stopSpelling() {
+  clearTimeout(timer);
+  stopDrag();
+  busy = true;
+}
+
+// ---- first look: the whole word ----
+function showWord() {
+  stopDrag();
+  busy = false;
+  tiles = [];
+  say('Look, listen and remember');
+  $('spell-picture').replaceChildren(show.clue);
+  const whole = document.createElement('div');
+  whole.id = 'whole-word';
+  const start = document.createElement('b');
+  start.textContent = word.slice(0, show.blue);
+  whole.append(start, word.slice(show.blue));
+  $('slots').replaceChildren(whole);
+  $('tray').replaceChildren();
+  button('I’m ready!', () => { misses = 0; showLetters(); }, true);
+  sayWord(word);
+}
+
+function button(text, run, big) {
+  $('spell-button').textContent = text;
+  $('spell-button').classList.toggle('big', big);
+  $('spell-button').onclick = run;
+}
+
+// ---- spelling ----
+function showLetters() {
+  say('Put the letters in order');
+  $('slots').replaceChildren(...[...word].map((letter) => {
+    const slot = document.createElement('div');
+    slot.className = 'slot';
+    slot.dataset.letter = letter; // shown faintly after a few misses
+    return slot;
+  }));
+  const homes = [];
+  tiles = scramble(word).map((letter) => {
+    const el = document.createElement('button');
+    el.className = 'letter';
+    el.textContent = letter;
+    el.setAttribute('aria-label', `Letter ${letter}`);
+    const home = document.createElement('div'); // keeps its place in the tray while the letter is away
+    home.className = 'home';
+    home.append(el);
+    homes.push(home);
+    const tile = { letter, el, home, slot: null, fixed: false };
+    draggable(el, {
+      locked: () => busy || tile.fixed || overlayOpen(),
+      places: () => [...$('slots').children],
+      reach: [0.8, 0.9],
+      tap: () => tap(tile),
+      drop: (slot) => (slot >= 0 ? drop(tile, slot) : put(tile, null)),
+    });
+    return tile;
+  });
+  $('tray').replaceChildren(...homes);
+  help();
+  button('See the word again', showWord, false);
+}
+
+const help = () => $('slots').classList.toggle('help', misses >= MISSES_FOR_HELP);
+
+function put(tile, slot) {
+  tile.slot = slot;
+  (slot === null ? tile.home : $('slots').children[slot]).append(tile.el);
+}
+
+// A tap sends a letter to the first open place, or back again.
+function tap(tile) {
+  if (tile.slot !== null) return put(tile, null);
+  const open = [...word].findIndex((_, i) => !inSlot(i));
+  if (open === -1) return;
+  put(tile, open);
+  checkWord();
+}
+
+// Dropping on a letter that is not fixed trades places with it.
+function drop(tile, slot) {
+  const there = inSlot(slot);
+  if (there === tile || there?.fixed) return;
+  const from = tile.slot;
+  if (there) put(there, from);
+  put(tile, slot);
+  checkWord();
+}
+
+function checkWord() {
+  const letters = [...word].map((_, i) => inSlot(i)?.letter);
+  if (letters.includes(undefined)) return;
+  const right = check(word, letters);
+  busy = true;
+  for (const tile of tiles) if (right[tile.slot]) { tile.fixed = true; tile.el.classList.add('right'); }
+  if (right.every(Boolean)) {
+    say(`Yes! You spelled ${word}!`);
+    playSound('right');
+    sayWord(word, 0.35);
+    $('spell-button').onclick = null;
+    show.done($('spell-picture'));
+    return;
+  }
+  misses += 1;
+  playSound('wrong');
+  say('Almost! The green letters are right. Try the others again.');
+  const back = tiles.filter((t) => !t.fixed);
+  for (const { el } of back) el.classList.add('wrong');
+  timer = setTimeout(() => {
+    for (const tile of back) { tile.el.classList.remove('wrong'); put(tile, null); }
+    help();
+    busy = false;
+    sayWord(word);
+  }, 900);
+}

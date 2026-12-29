@@ -31,7 +31,7 @@ function showHome() {
     name.textContent = game.name;
     const wins = sky.wins[game.id];
     card.append(picture(game.image), name, line('place', game.progress() || 'Play'));
-    const records = [game.minuteEachLevel && flags.playtime && 'A minute of fireworks for each sound', wins && `🏆 Finished: ${wins}`, game.record()].filter(Boolean);
+    const records = [game.minuteEachLevel && flags.playtime && `A minute of fireworks ${game.minuteEachLevel}`, wins && `🏆 Finished: ${wins}`, game.record()].filter(Boolean);
     if (records.length) card.append(line('records', records.join(' · ')));
     card.style.background = game.color;
     card.addEventListener('click', () => choose(game));
@@ -71,7 +71,7 @@ function play(game, fresh = false) {
   current = game;
   document.body.style.background = game.color;
   $('play').dataset.game = game.id;
-  for (const id of ['learn', 'board', 'spell']) $(id).hidden = true;
+  for (const id of ['learn', 'board', 'spell', 'sight']) $(id).hidden = true;
   drawCoins();
   showScreen('play'); // first, so the game can measure its tiles
   game.start(shared, fresh);
@@ -154,7 +154,7 @@ function openShop(game = null, result = '') {
   loadSong();
   showScreen('shop');
   const pay = sky.up.answers ? `${short(answerCoins(sky.up.answers))} coins` : 'a coin';
-  $('shop-result').textContent = result || `Every right answer gives you ${pay}. Every ${skyRules.levelsPerMinute} levels give you a minute of fireworks, and so does every special sound!`;
+  $('shop-result').textContent = result || `Every right answer gives you ${pay}. Every ${skyRules.levelsPerMinute} levels give you a minute of fireworks, and so does every special sound and every 3 sight words!`;
   $('shop-play').hidden = !sky.minutes;
   $('shop-play').textContent = `Play fireworks: ${minutesText(sky.minutes)}`;
   $('shop-play').onclick = () => startShow(game);

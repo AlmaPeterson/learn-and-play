@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { check, newGame, next, restore, scramble, wordAt } from '../public/games/spelling/rules.js';
+import { check, scramble } from '../public/core/letters.js';
+import { newGame, next, restore, wordAt } from '../public/games/spelling/rules.js';
 import { artFor, sounds } from '../public/games/spelling/sounds.js';
 
 test('18 sounds, each with five words that start with it and have a picture', () => {
@@ -23,6 +24,11 @@ test('scrambled letters are the same letters, never already in order', () => {
     assert.notEqual(mixed.join(''), word);
     assert.deepEqual([...mixed].sort(), [...word].sort());
   }
+});
+
+test('a word with only one order does not get stuck', () => {
+  assert.deepEqual(scramble('a'), ['a']);
+  assert.deepEqual(scramble('I'), ['I']);
 });
 
 test('each place is checked by letter', () => {

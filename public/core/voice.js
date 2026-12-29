@@ -22,14 +22,17 @@ function clip(audio, name) {
 const soundFile = (letter) => `sound-${letter.toLowerCase()}`;
 // 'Ice cream' is in word-ice-cream.mp3
 export const wordFile = (word) => `word-${word.toLowerCase().replace(/ /g, '-')}`;
+// 'This is a cat.' is in sentence-this-is-a-cat.mp3
+export const sentenceFile = (text) => `sentence-${text.toLowerCase().replace(/[^a-z ]/g, '').replace(/ +/g, '-')}`;
 
+// Gives the seconds until it has all been said, or null if something else was said instead.
 async function play(names, delay = 0) {
   hush();
   const mine = turn;
   const audio = getAudio('voice');
-  if (!audio) return;
+  if (!audio) return 0;
   const buffers = await Promise.all(names.map((name) => clip(audio, name)));
-  if (mine !== turn) return; // something else was tapped while loading
+  if (mine !== turn) return null; // something else was tapped while loading
   let when = audio.currentTime + delay;
   for (const buffer of buffers.filter(Boolean)) {
     const source = audio.createBufferSource();
@@ -39,10 +42,12 @@ async function play(names, delay = 0) {
     playing.push(source);
     when += buffer.duration + GAP;
   }
+  return when - audio.currentTime;
 }
 
 export const saySound = (letter) => play([soundFile(letter)]);
 export const sayWord = (word, delay = 0) => play([wordFile(word)], delay);
+export const saySentence = (text, delay = 0) => play([sentenceFile(text)], delay);
 // "b ... bear" for each [letter, word]
 export const saySoundAndWord = (...pairs) => play(pairs.flatMap(([l, w]) => [soundFile(l), wordFile(w)]));
 
