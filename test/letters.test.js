@@ -12,9 +12,9 @@ test('every letter has an animal that starts with it, and a picture', () => {
   }
 });
 
-test('every letter has a recorded sound', () => {
+test('every letter has a recorded name and sound', () => {
   for (const letter of alphabet) {
-    assert.ok(existsSync(new URL(`../public/voice/sound-${letter.toLowerCase()}.mp3`, import.meta.url)), letter);
+    for (const kind of ['letter', 'sound']) assert.ok(existsSync(new URL(`../public/voice/${kind}-${letter.toLowerCase()}.mp3`, import.meta.url)), `${kind} ${letter}`);
   }
 });
 

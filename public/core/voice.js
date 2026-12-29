@@ -1,4 +1,4 @@
-// Says letter sounds and words, from recordings in voice/. The files are saved for offline play.
+// Says letter names, letter sounds and words, from recordings in voice/. The files are saved for offline play.
 import { getAudio } from './feedback.js';
 
 const GAP = 0.18; // seconds between clips
@@ -19,6 +19,7 @@ function clip(audio, name) {
   return clips.get(name);
 }
 
+const nameFile = (letter) => `letter-${letter.toLowerCase()}`;
 const soundFile = (letter) => `sound-${letter.toLowerCase()}`;
 // 'Ice cream' is in word-ice-cream.mp3
 export const wordFile = (word) => `word-${word.toLowerCase().replace(/ /g, '-')}`;
@@ -45,11 +46,12 @@ async function play(names, delay = 0) {
   return when - audio.currentTime;
 }
 
-export const saySound = (letter) => play([soundFile(letter)]);
+// "bee ... b"
+export const sayLetter = (letter) => play([nameFile(letter), soundFile(letter)]);
 export const sayWord = (word, delay = 0) => play([wordFile(word)], delay);
 export const saySentence = (text, delay = 0) => play([sentenceFile(text)], delay);
-// "b ... bear" for each [letter, word]
-export const saySoundAndWord = (...pairs) => play(pairs.flatMap(([l, w]) => [soundFile(l), wordFile(w)]));
+// "bee ... b ... bear" for each [letter, word]
+export const sayLetterAndWord = (...pairs) => play(pairs.flatMap(([l, w]) => [nameFile(l), soundFile(l), wordFile(w)]));
 
 // iPads mute web sounds in silent mode. Hearing the words is the point of these games, so play them anyway.
 export function voiceOn(on) {

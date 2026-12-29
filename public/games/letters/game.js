@@ -3,7 +3,7 @@ import { drawBoard, finishPair, markWrong } from '../../core/board.js';
 import { playSound } from '../../core/feedback.js';
 import { read, write } from '../../core/storage.js';
 import { $, picture, say } from '../../core/ui.js';
-import { hush, saySound, saySoundAndWord, sayWord, voiceOn } from '../../core/voice.js';
+import { hush, sayLetter, sayLetterAndWord, sayWord, voiceOn } from '../../core/voice.js';
 import { alphabet, animals, artFor } from './letters.js';
 import { answer, deal, levels, newGame, restore } from './rules.js';
 
@@ -13,7 +13,7 @@ let state = newGame();
 let timer = null;
 const names = (level) => levels[level].join(' ');
 const isFor = (letter) => `${letter} is for ${animals[letter]}`;
-const sayWithAnimal = (...letters) => saySoundAndWord(...letters.map((l) => [l, animals[l]]));
+const sayWithAnimal = (...letters) => sayLetterAndWord(...letters.map((l) => [l, animals[l]]));
 const both = (letter) => `${letter}${letter.toLowerCase()}`;
 
 function drawProgress() {
@@ -71,7 +71,7 @@ function startRound() {
       decorate: (tile, letter) => { tile.setAttribute('aria-label', `Picture: ${animals[letter]}`); tile.append(picture(artFor(letter))); },
     },
     connect,
-    touch: ({ side, item }) => (side === 'left' ? saySound(item) : sayWord(animals[item])),
+    touch: ({ side, item }) => (side === 'left' ? sayLetter(item) : sayWord(animals[item])),
   });
 }
 
