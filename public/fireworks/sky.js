@@ -59,6 +59,8 @@ export const upgradePrice = (key, level) => Math.round(upgrades[key].price * upg
 
 export const answerCoins = (level) => skyRules.coinPerAnswer + level; // for each right answer
 export const strengthAt = (level) => Math.round(level + 1.2 ** level);
+// A poke is as strong as the best firework owned, whichever is used, so children can pick their favorite.
+export const pokeStrength = (sky) => strengthAt(sky.up.strength) + Math.max(...sky.owned.map((i) => fireworkAt(i).power));
 export const sizeAt = (level) => 0.1 + 0.2 * (1 - 0.92 ** level); // how far an explosion reaches, as a share of the screen
 // Each thing in a chain is worth more than the one before.
 export const chainBonus = (worth, link) => Math.ceil(worth * 0.25 * Math.min(8, link - 1));
@@ -71,6 +73,20 @@ export function fireworkAt(i) {
   const more = i < base.length ? {} : { inner: base[(i * 3 + 1) % base.length].toLowerCase() };
   const name = i < base.length ? base[i] : `${extra[i % extra.length]} ${base[(i * 7) % base.length]} ${i - base.length + 1}`;
   return { name, shape, hue: (i * 67 + 45) % 360, power: i, price: i ? Math.round(25 * 1.5 ** i) : 0, ...more };
+}
+// What a firework can do, by its shape. Only the thing a finger pops does it, not the rest of the chain.
+// Lengths are shares of the screen, and times are in seconds.
+export const tricks = {
+  ring: { about: 'Its blast reaches far away', wide: 1.8, weak: 0.5 }, // how much farther, and how strong out there
+  star: { about: 'Pop, then hold and drag it!', points: 5, seconds: 2, speed: 1.2, size: 0.06, again: 0.3 }, // again: between hits on the same thing
+  heart: { about: 'Pulls things in, then BOOM!', seconds: 0.45, pull: 0.17, grows: 1.25, biggest: 0.22 }, // bigger things are not pulled
+};
+// Fireworks made of two shapes can do both tricks.
+export const tricksOf = ({ shape, inner }) => [...new Set([shape, inner])].filter((s) => tricks[s]);
+// How hard an explosion hits something this far from its middle. 0 is a miss.
+export function blastHit(distance, reach, strength, isRing) {
+  if (distance < reach) return strength;
+  return isRing && distance < reach * tricks.ring.wide ? Math.ceil(strength * tricks.ring.weak) : 0;
 }
 // The shop shows what you have and the next three.
 export const shopSize = (sky) => Math.max(...sky.owned) + 4;

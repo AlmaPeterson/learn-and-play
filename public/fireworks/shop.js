@@ -1,6 +1,6 @@
 // The firework shop: spend coins on upgrades and new fireworks.
 import { paintPreview } from './show.js';
-import { answerCoins, buyFirework, buyUpgrade, fireworkAt, shopSize, short, upgradePrice, upgrades, zoneAt } from './sky.js';
+import { answerCoins, buyFirework, buyUpgrade, fireworkAt, shopSize, short, tricks, tricksOf, upgradePrice, upgrades, zoneAt } from './sky.js';
 import { sprite } from './sprites.js';
 
 const $ = (id) => document.getElementById(id);
@@ -75,7 +75,8 @@ export function drawShop(sky, change) {
     picture.setAttribute('aria-hidden', 'true');
     paintPreview(picture, firework);
     box.append(picture, make('h3', '', firework.name));
-    if (!mix) box.append(make('p', '', `Power ${firework.power + 1}`));
+    for (const trick of mix ? [] : tricksOf(firework)) box.append(make('p', '', tricks[trick].about));
+    if (!mix) box.append(make('p', 'level', `Power ${firework.power + 1}`));
     const id = `fw-${i}`;
     if (sky.using === i) { box.classList.add('using'); box.append(make('p', 'have', '✓ Using')); }
     else if (mix || sky.owned.includes(i)) box.append(button(id, 'Use', null, true, () => act({ ...sky, using: i }, id)));
