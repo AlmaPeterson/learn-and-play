@@ -2,7 +2,7 @@
 Said as one sentence, "says sk" runs together, so each part is said by itself and joined with short pauses.
 Uses the letter names from make_letter_voice.py. Files that exist are kept, so to make one again, delete it first.
 Needs ffmpeg, node and the two Kokoro files described in make_sight_voice.py, in one folder.
-Run: uv run --python 3.12 --with kokoro-onnx --with faster-whisper scripts/make_spelling_voice.py FOLDER
+Run: uv run --python 3.12 --with kokoro-onnx --with faster-whisper --with praat-parselmouth scripts/make_spelling_voice.py FOLDER
 (then npm run build). Add 0/4, 1/4, 2/4 and 3/4 to share the work between four runs at once."""
 import json
 import re
@@ -12,15 +12,17 @@ from pathlib import Path
 
 import numpy as np
 import onnxruntime
+import parselmouth
 from faster_whisper import WhisperModel
 from kokoro_onnx import Kokoro
+from parselmouth.praat import call
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'public' / 'voice'
 RATE = 24000
 STEP = 120  # 5 ms
 LOUDNESS = 10 ** (-18.6 / 20)  # the same as the words
-# A short "uh" at the end, as teachers say them: these sounds cannot be said with no vowel at all.
+# Said with no "uh" at the end ("brrr", not "bruh"), as the owner asked.
 SOUNDS = dict(br='bɹ', dr='dɹ', pr='pɹ', gr='ɡɹ', sm='sm', sc='sk', sk='sk', sp='sp', cr='kɹ', tw='tw', spl='spl',
               spr='spɹ', scr='skɹ', squ='skw', sn='sn', sl='sl', str='stɹ', sw='sw')
 
@@ -63,25 +65,118 @@ def trim(sound):
     return sound
 
 def after_pause(sound):
-    """The part after the longest silence, which follows "Listen."."""
+    """The part after the first silence, which follows "Listen."."""
     loud = np.flatnonzero(np.abs(sound) > 0.02 * np.abs(sound).max())
-    return sound[loud[np.diff(loud).argmax() + 1] - 240:loud[-1] + 240]
+    gaps = np.diff(loud)
+    long = np.flatnonzero(gaps > RATE * 0.05)
+    return sound[loud[(long[0] if len(long) else gaps.argmax()) + 1] - 240:loud[-1] + 240]
 
 def say(phonemes, speed):
     sound, _ = kokoro.create(f'lˈɪsən. {phonemes}', voice='am_michael', speed=speed, lang='en-us', is_phonemes=True)
     sound = after_pause(np.asarray(sound).squeeze())
     return sound * LOUDNESS / np.sqrt(np.mean(sound ** 2))
 
-def clean_start(sound, hiss, strict=0.35):
-    """The voice adds a murmur in front ("a-br"). Cuts to the hiss of an S, or to the silence before other letters.
-    A higher "strict" waits for a purer hiss."""
+def clean_start(sound, hiss):
+    """The voice adds a murmur in front ("a-br"). Cuts to the hiss of an S, or to the silence before other letters."""
     if hiss:
         high, low = levels(sound, 4000, 12000), levels(sound, 100, 2500)
-        run = first_run((high > 0.25 * high.max()) & (high > strict * low), 8)
+        run = first_run((high > 0.25 * high.max()) & (high > 0.35 * low), 8)
         return trim(sound[max(0, run[0] - 2) * STEP:]) if run else None
     middle = levels(sound, 800, 6000)
     run = first_run(middle < 0.06 * middle.max(), 5)
     return trim(sound[max(0, run[1] - 3) * STEP:]) if run and run[1] < 60 else None
+
+def decibels(sound, low, high):
+    loud = levels(sound, low, high)
+    return 20 * np.log10(loud / loud.max() + 1e-5)
+
+def fade(sound, end):
+    sound = sound.copy()
+    sound[:96] *= np.linspace(0, 1, 96)
+    sound[-int(RATE * end):] *= np.linspace(1, 0, int(RATE * end)) ** 1.5
+    return sound
+
+def vowel_start(sound):
+    run = first_run((decibels(sound, 800, 3500) > -14) & (decibels(sound, 80, 500) > -12), 5)
+    return run[0] if run else None
+
+def from_hiss(sound):
+    high, low = levels(sound, 4000, 12000), levels(sound, 100, 2500)
+    run = first_run((high > 0.25 * high.max()) & (high > 0.7 * low), 8)
+    return (sound[max(0, run[0] - 2) * STEP:], sound[max(0, run[0] - 2) * STEP:(run[1] + 1) * STEP]) if run else (None, None)
+
+def puff(letter):
+    """The whispered start of P, T or K, with no voice."""
+    for speed in (0.8, 0.7, 0.9, 0.6, 1.0):
+        sound = say(f'{letter}ˈʌ.', speed)
+        voice = first_run(decibels(sound, 80, 400) > -14, 6)
+        air = sound[:voice[0] * STEP] if voice else sound[:0]
+        if RATE * 0.035 < len(air) < RATE * 0.15 and levels(air, 1500, 11000).max() > 0.01:
+            return fade(air * 0.35 / np.abs(air).max(), 0.02)
+    return None
+
+def with_r(phonemes, speed):
+    """br, str: ends in a held R."""
+    sound = say(f'{phonemes}ˈɜɹ.', speed)
+    if phonemes[0] in 'pk':  # nothing to cut: these start with a puff of air
+        start = sound if levels(sound[:RATE // 10], 2000, 11000).max() > 0.01 else None
+    else:
+        start = clean_start(sound, phonemes[0] == 's')
+    run = first_run(decibels(start, 80, 4000) > -8, 5) if start is not None else None
+    return fade(start[:run[0] * STEP + int(0.26 * RATE)], 0.12) if run else None
+
+def with_hum(phonemes, speed):
+    """sm, sw: said slowly, cut just before the vowel, and the M, N, L or W held a little longer."""
+    if phonemes == 'tw':
+        sound, air = say('wˈʌ.', speed), puff('t')
+        if air is None:
+            return None
+    else:
+        sound, air = from_hiss(say(f'{phonemes}ˈʌ.', speed))[0], np.zeros(0)
+        if sound is None:
+            return None
+    end = vowel_start(sound)
+    if end is None:
+        return None
+    voice = decibels(sound, 80, 500)
+    start = end
+    while start > 0 and voice[start - 1] > -20:
+        start -= 1
+    start, end = (start + 2) * STEP, (end - 3) * STEP
+    if end - start < RATE * 0.045:
+        return None
+    hum = sound[start:end].astype(float)
+    wanted = 0.12 if phonemes[-1] == 'w' else 0.2
+    hum = call(parselmouth.Sound(hum, RATE), 'Lengthen (overlap-add)', 75, 300, min(3, max(1.01, wanted * RATE / len(hum)))).values[0]
+    if len(air):
+        return np.concatenate([air, fade(hum, 0.07)])
+    mix = np.linspace(0, 1, 60)
+    head = sound[:start + 60].copy()
+    head[-60:] = head[-60:] * (1 - mix) + hum[:60] * mix
+    return fade(np.concatenate([head, hum[60:]]), 0.07)
+
+def with_puff(phonemes, speed):
+    """sp, sk: an S, then a whispered P or K."""
+    hiss, air = from_hiss(say(f'{phonemes}ˈʌ.', speed))[1], puff(phonemes[1])
+    return None if hiss is None or air is None else np.concatenate([fade(hiss, 0.02), quiet(0.06), air, quiet(0.03)])
+
+def no_uh(blend, phonemes):
+    """Checks the last part: an R has a low third resonance, a hum a low first one, and a puff no voice."""
+    voice, end = parselmouth.Sound(np.pad(blend.astype(float), 2400), RATE), len(blend) / RATE + 0.1
+    if phonemes in ('sp', 'sk'):
+        tail = blend[-int(0.09 * RATE):]
+        return levels(tail, 80, 400).max() < levels(tail, 400, 11000).max()
+    formants = voice.to_formant_burg(maximum_formant=5000)
+    middle = lambda n: np.nanmedian([formants.get_value_at_time(n, t) for t in np.arange(end - 0.17, end - 0.06, 0.01)])
+    return middle(3) < 2000 if phonemes[-1] == 'ɹ' else middle(1) < 480
+
+def make_blend(phonemes, speed):
+    how = with_r if phonemes[-1] == 'ɹ' else with_puff if phonemes in ('sp', 'sk') else with_hum
+    blend = how(phonemes, speed)
+    if blend is None or not no_uh(blend, phonemes):
+        return None
+    start = blend[:RATE // 10]  # an S must still be there
+    return blend if phonemes[0] != 's' or levels(start, 4000, 12000).mean() > 0.7 * levels(start, 100, 2500).mean() else None
 
 def load(name):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(OUT / f'{name}.mp3'), '-ac', '1', '-ar', str(RATE), '-f', 'f32le', '-'],
@@ -94,10 +189,8 @@ def heard(sound):
     return ' '.join(s.text for s in ears.transcribe(audio, language='en', beam_size=5, temperature=0, max_new_tokens=40)[0]).strip()
 
 def right(text, sound, word):
-    """The letters and "says" come first, then something that starts like the sound, then "in" and the word."""
-    text = re.sub('[^a-z]', '', text.lower())
-    start = {'sc': 's[ck]', 'sk': 's[ck]', 'squ': 's[qk]', 'cr': '[ck]r', 'scr': 's[ck]r'}.get(sound, sound)
-    return re.fullmatch(f'{sound}says{start}.*in{word}', text)
+    """The letters and "says" come first, and "in" and the word last. The sound itself is checked by no_uh()."""
+    return re.fullmatch(f'{sound}says.*in{word}', re.sub('[^a-z]', '', text.lower()))
 
 quiet = lambda seconds: np.zeros(int(RATE * seconds), np.float32)
 
@@ -115,8 +208,8 @@ in_ = small_word('in', 'ˈɪn.', False)
 def record(sound, word):
     path = OUT / f'blend-{sound}.mp3'
     takes = []
-    for speed, strict in ((0.85, 0.35), (0.85, 1), (0.75, 1), (0.95, 1), (0.8, 1.5), (0.9, 1.5), (0.7, 1)):
-        blend = clean_start(say(f'ˈ{SOUNDS[sound]}ʌ.', speed), sound[0] == 's', strict)
+    for speed in (0.6, 0.7, 0.65, 0.75, 0.55, 0.8):
+        blend = make_blend(SOUNDS[sound], speed)
         if blend is None:
             continue
         letters = [part for letter in sound for part in (trim(load(f'letter-{letter}')), quiet(0.1))]
@@ -125,6 +218,9 @@ def record(sound, word):
         if right(takes[-1][1], sound, word):
             break
     else:
+        if not takes:
+            print(f'FAILED {path.stem}: no take without a vowel', flush=True)
+            return
         print(f'CHECK BY EAR {path.stem}: heard {[text for _, text, _ in takes]}', flush=True)
         takes.append(takes[0])
     print(f'{path.stem}: {takes[-1][1]} ({takes[-1][2]:.2f}s)', flush=True)

@@ -19,6 +19,7 @@ What the current games taught us. Update this whenever a decision should apply t
 - Show whole words, not first letters or short forms (hamburger, airplane). Teaching letters is the exception.
 - Never rely on color or sound alone; add a mark or words. Respect Reduce Motion.
 - A letter says its name, then its sound, then the word ("bee, b, bear"). Leave out the word when it would give the answer away. The sound matches the start of the picture's name.
+- Blends have no "uh" at the end: "brrr", not "bruh".
 - Say words out loud, so children link the sound, spelling and picture. Tapping a picture says its word.
 - One voice everywhere: a low male voice (Kokoro "Michael"), to go with the letter sounds. Check each word with an English speech recognizer: some voices mumble single words.
 - The owner picks voices by ear.
