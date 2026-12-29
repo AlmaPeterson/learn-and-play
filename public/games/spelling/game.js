@@ -1,4 +1,4 @@
-// Special Sounds: see and hear a word, then put its letters in order. Five words for each sound.
+// Special Sounds Spelling: see and hear a word, then put its letters in order. Five words for each sound.
 import { playSound } from '../../core/feedback.js';
 import { read, write } from '../../core/storage.js';
 import { $, overlayOpen, picture, say } from '../../core/ui.js';
@@ -225,7 +225,7 @@ window.addEventListener('pointercancel', (event) => { if (drag?.id === event.poi
 
 export default {
   id: 'spelling',
-  name: 'Special Sounds',
+  name: 'Special Sounds Spelling',
   image: 'art/spelling/splash.svg',
   color: '#fdf1d6',
   minuteEachLevel: true, // five words to spell is a long level

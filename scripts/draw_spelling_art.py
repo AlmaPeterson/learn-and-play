@@ -1,4 +1,4 @@
-"""Makes the Special Sounds pictures from OpenMoji parts (scripts/openmoji/) and our own drawings.
+"""Makes the Special Sounds Spelling pictures from OpenMoji parts (scripts/openmoji/) and our own drawings.
 Run: python3 scripts/draw_spelling_art.py (then npm run build)."""
 import re
 from pathlib import Path

@@ -1,4 +1,4 @@
-# 002: Special Sounds, a spelling game (2026-12-28)
+# 002: Special Sounds Spelling, a spelling game (2026-12-28)
 
 Asked for by the owner: for each special sound on a phonics chart, spell five common words, then play for a minute.
 

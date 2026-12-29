@@ -5,7 +5,7 @@ Owner: Alma Peterson. Purpose and scope: [docs/brief.md](docs/brief.md).
 
 - **Alphabet Animals:** learn three letters at a time with an animal for each. One mistake goes back to A B C.
 - **Word Match:** match words to pictures over 16 levels, and hear each word. Mistakes cost hearts, perfect rounds earn them.
-- **Special Sounds:** see and hear a word, then drag its letters into order. Five words for each of 18 sounds (br, spl, squ...), and a minute of fireworks after each sound.
+- **Special Sounds Spelling:** see and hear a word, then drag its letters into order. Five words for each of 18 sounds (br, spl, squ...), and a minute of fireworks after each sound.
 
 ## Run and test
 Needs Node 22+ and Python 3. There is nothing to install.
@@ -38,5 +38,5 @@ To update, tap **Check for updates** on the home screen. To roll back, publish t
 ## Credits
 - Song: our own short arrangement of the end of the 1812 Overture by Tchaikovsky (public domain), performed by `scripts/make_song.py` with the MuseScore General instruments (MIT, see `public/audio/LICENSE.txt`).
 - Letter sounds: [Letter Sounds](https://github.com/bblodget/Letter_Sounds) by Bob and Brandon Blodget (GPL 3.0, see `public/voice/LICENSE.txt`). The words were made with Kokoro (Apache 2.0), voice "Michael".
-- Pictures: many are our own (`scripts/draw_word_art.py`, `scripts/draw_letter_art.py`). Others by [OpenMoji](https://openmoji.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Special Sounds pictures combine and change OpenMoji pictures (`scripts/draw_spelling_art.py`) and are under the same license.
+- Pictures: many are our own (`scripts/draw_word_art.py`, `scripts/draw_letter_art.py`). Others by [OpenMoji](https://openmoji.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Special Sounds Spelling pictures combine and change OpenMoji pictures (`scripts/draw_spelling_art.py`) and are under the same license.
 - The superhero characters belong to Marvel and DC; this is a free fan-made learning app, not connected to them.

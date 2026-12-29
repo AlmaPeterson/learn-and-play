@@ -132,7 +132,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 [data-game=letters] .column { gap: 18px; }
 [data-game=letters] .tile { max-height: 300px; padding: 6px; font-size: clamp(40px, 13vmin, 110px); line-height: 1; }
 
-/* Special Sounds */
+/* Special Sounds Spelling */
 #word-dots { flex: 1; font-size: 26px; white-space: nowrap; }
 #spell { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 10px; }
 #spell-picture { flex: 0 1 auto; padding: 8px 24px; min-height: 0; }
