@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import {
-  answerCoins, blastHit, buyFirework, buyUpgrade, chainBonus, coinsFor, earn, fireworkAt, hitsFor, levelsToGo, minutesText, newSky, passLevel, pokeStrength, restoreSky, shopSize, short, sizeAt, spendMinute, strengthAt, things, tricksOf, upgradePrice, upgrades, zoneAt,
+  answerCoins, blastHit, buyFirework, buyUpgrade, chainBonus, coinsFor, earn, fireworkAt, hitsFor, levelsToGo, minutesText, newSky, passLevel, pokeStrength, rainbowBonus, restoreSky, shopSize, short, sizeAt, spendMinute, strengthAt, things, tricks, tricksOf, upgradePrice, upgrades, zoneAt,
 } from '../public/fireworks/sky.js';
 
 test('buying takes the coins and never goes below zero', () => {
@@ -114,8 +114,11 @@ test('higher and bigger things are tougher', () => {
   for (const kind of ['balloon', 'kite', 'bird']) assert.equal(things[kind].hits, 1, kind); // easy for beginners
 });
 
-test('ring, star and heart have a trick, and mixed fireworks can have two', () => {
-  assert.deepEqual([0, 1, 2, 3, 4].map((i) => tricksOf(fireworkAt(i))), [[], ['ring'], ['star'], ['heart'], []]);
+test('every firework but Classic has a trick, and mixed fireworks can have two', () => {
+  assert.deepEqual(tricksOf(fireworkAt(0)), []);
+  for (let i = 1; i < 10; i++) assert.deepEqual(tricksOf(fireworkAt(i)), [fireworkAt(i).shape]);
+  for (let i = 10; i < 80; i++) assert.ok(tricksOf(fireworkAt(i)).length, fireworkAt(i).name);
+  for (const trick of Object.values(tricks)) assert.ok(trick.about);
   assert.deepEqual(tricksOf({ shape: 'star', inner: 'heart' }), ['star', 'heart']);
   assert.deepEqual(tricksOf({ shape: 'star', inner: 'star' }), ['star']);
 });
@@ -130,4 +133,9 @@ test('a poke is as strong as the best firework owned, whichever is used', () => 
 test('only a ring reaches past the explosion, and it is weaker there', () => {
   assert.deepEqual([blastHit(50, 100, 10, false), blastHit(150, 100, 10, false)], [10, 0]);
   assert.deepEqual([blastHit(50, 100, 10, true), blastHit(150, 100, 10, true), blastHit(190, 100, 10, true)], [10, 5, 0]);
+});
+
+test('a rainbow pays double for each new kind of thing after the first', () => {
+  const seen = new Set();
+  assert.deepEqual(['kite0', 'kite0', 'balloon1', 'balloon2', 'balloon1'].map((kind) => rainbowBonus(3, seen, kind)), [0, 0, 3, 3, 0]);
 });

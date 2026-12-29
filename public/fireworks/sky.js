@@ -74,12 +74,18 @@ export function fireworkAt(i) {
   const name = i < base.length ? base[i] : `${extra[i % extra.length]} ${base[(i * 7) % base.length]} ${i - base.length + 1}`;
   return { name, shape, hue: (i * 67 + 45) % 360, power: i, price: i ? Math.round(25 * 1.5 ** i) : 0, ...more };
 }
-// What a firework can do, by its shape. Only the thing a finger pops does it, not the rest of the chain.
+// What a firework can do, by its shape. Classic has no trick. Only the thing a finger pops does it, not the rest of the chain.
 // Lengths are shares of the screen, and times are in seconds.
 export const tricks = {
   ring: { about: 'Its blast reaches far away', wide: 1.8, weak: 0.5 }, // how much farther, and how strong out there
-  star: { about: 'Pop, then hold and drag it!', points: 5, seconds: 2, speed: 1.2, size: 0.06, again: 0.3 }, // again: between hits on the same thing
+  star: { about: 'Touch and drag it to pop 3 things!', points: 3, speed: 2.5, size: 0.065, again: 0.3 }, // again: between hits on the same thing
   heart: { about: 'Pulls things in, then BOOM!', seconds: 0.45, pull: 0.17, grows: 1.25, biggest: 0.22 }, // bigger things are not pulled
+  crackle: { about: 'Little pops keep popping!', pops: 5, every: 0.18, size: 0.5 }, // size: next to the first explosion
+  willow: { about: 'Sparks rain down and pop things', sparks: 5, fall: 0.55 },
+  rainbow: { about: 'Extra coins for popping different things' },
+  spiral: { about: 'Spins things until they pop', seconds: 0.8, pull: 0.12, turn: 7 },
+  saturn: { about: 'A moon circles around and pops things', seconds: 2.5, far: 0.2, turn: 6, size: 0.035, hits: 4, again: 0.3, most: 2 }, // most: moons at once
+  giant: { about: 'One huge, slow explosion', seconds: 0.8, grows: 1.7 },
 };
 // Fireworks made of two shapes can do both tricks.
 export const tricksOf = ({ shape, inner }) => [...new Set([shape, inner])].filter((s) => tricks[s]);
@@ -87,6 +93,12 @@ export const tricksOf = ({ shape, inner }) => [...new Set([shape, inner])].filte
 export function blastHit(distance, reach, strength, isRing) {
   if (distance < reach) return strength;
   return isRing && distance < reach * tricks.ring.wide ? Math.ceil(strength * tricks.ring.weak) : 0;
+}
+// Rainbow: each new kind of thing in a chain pays double. seen: the kinds popped so far.
+export function rainbowBonus(worth, seen, kind) {
+  const extra = seen.size && !seen.has(kind) ? worth : 0;
+  seen.add(kind);
+  return extra;
 }
 // The shop shows what you have and the next three.
 export const shopSize = (sky) => Math.max(...sky.owned) + 4;
