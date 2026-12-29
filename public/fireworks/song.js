@@ -1,9 +1,10 @@
 // The winning song (a recording made by scripts/make_song.py) and the firework sounds, made in code.
 import { getAudio } from '../core/feedback.js';
+import { noteFor, waitForPulse } from './music.js';
 
-const SONG_VOLUME = 0.55;
+const SONG_VOLUME = 0.18; // about half as loud to the ear as the 0.55 it was at first
 let recording = null; // promise of the decoded song
-let song = null; // { out, source } once playing
+let song = null; // { out, source, audio, from, skipped, length } once playing
 let wanted = 0; // changes when the song is stopped, so a late download does not start it
 let noise = null;
 
@@ -57,9 +58,37 @@ export async function startSong({ delay = 0, loop = false, minutes = 1 } = {}) {
   out.gain.value = SONG_VOLUME;
   source.connect(out).connect(audio.destination);
   const from = Math.max(audio.currentTime, asked + delay);
-  source.start(from, (buffer.duration - (length % buffer.duration)) % buffer.duration);
+  const skipped = (buffer.duration - (length % buffer.duration)) % buffer.duration;
+  source.start(from, skipped);
   if (!loop) source.stop(from + length);
-  song = { out, source, audio };
+  song = { out, source, audio, from, skipped, length: buffer.duration };
+}
+
+// How many seconds into the recording we are, or null if it is not playing.
+function songPlace() {
+  if (!song || song.audio.currentTime < song.from) return null;
+  return (song.skipped + song.audio.currentTime - song.from) % song.length;
+}
+
+// Seconds until an explosion should happen, to be in time with the song. Without the song, just the usual wait.
+export function inTime(usual, atLeast = usual) {
+  const place = songPlace();
+  return place === null ? usual : waitForPulse(place, atLeast);
+}
+
+let lastNote = 0, together = 0;
+// Something popped: play a note that fits the song. Each one in a chain climbs higher.
+export function popNote(step, chained) {
+  const place = songPlace();
+  if (place === null) return coin(chained);
+  const { audio } = song;
+  const now = audio.currentTime;
+  together = now - lastNote < 0.05 ? together + 1 : 0;
+  if (together > 2) return; // three notes at once are enough
+  lastNote = now;
+  const key = noteFor(place, step);
+  note(audio, audio.destination, key, now, 0.5, 'triangle', 0.17);
+  note(audio, audio.destination, key + 12, now, 0.3, 'sine', 0.05);
 }
 
 export function stopSong() {

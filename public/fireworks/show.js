@@ -1,5 +1,5 @@
 // The firework game itself: minutes of tapping the sky. Rules and prices are in sky.js.
-import { boom, coin } from './song.js';
+import { boom, inTime, popNote } from './song.js';
 import { loadSprites, sprite } from './sprites.js';
 import { blastHit, chainBonus, coinsFor, fireworkAt, hitsFor, pokeStrength, rainbowBonus, short, sizeAt, skyRules, things, tricks, tricksOf, zoneAt } from './sky.js';
 
@@ -8,7 +8,8 @@ const between = (a, b) => a + Math.random() * (b - a);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const facesLeft = ['bird', 'comet'];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const FUSE = 0.14; // seconds for an explosion to spread to what it touches
+const FUSE = 0.14; // seconds for an explosion to spread to what it touches. With the song on, it waits for the beat:
+const SHORTEST = 0.08;
 const FINALE = 3.5;
 
 // Where each spark of a firework goes: [x, y] with 1 as the edge of the burst, and a hue.
@@ -177,9 +178,9 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
     if (small) burst(f.x, f.y, f.size * 0.6, firework, 0.4);
     else {
       const pulls = does.includes('heart'), spins = does.includes('spiral'), ring = does.includes('ring'), waits = pulls || spins;
-      const blast = { x: f.x, y: f.y, reach, wait: FUSE, chain, ring };
-      if (spins) { const pull = reach + tricks.spiral.pull * unit; Object.assign(blast, { reach: pull, wait: tricks.spiral.seconds, pull, spins, small: true, late: firework }); }
-      if (pulls) Object.assign(blast, { reach: reach * tricks.heart.grows, wait: tricks.heart.seconds, pull: reach + tricks.heart.pull * unit, pulls, small: false, late: firework });
+      const blast = { x: f.x, y: f.y, reach, wait: inTime(FUSE, SHORTEST), chain, ring };
+      if (spins) { const pull = reach + tricks.spiral.pull * unit; Object.assign(blast, { reach: pull, wait: inTime(tricks.spiral.seconds), pull, spins, small: true, late: firework }); }
+      if (pulls) Object.assign(blast, { reach: reach * tricks.heart.grows, wait: inTime(tricks.heart.seconds), pull: reach + tricks.heart.pull * unit, pulls, small: false, late: firework });
       blast.full = blast.wait;
       blasts.push(blast);
       burst(f.x, f.y, waits ? reach * 0.4 : reach, firework, waits ? 0.4 : 1);
@@ -189,7 +190,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
     if (f.kind === 'double') {
       doubleUntil = clock + skyRules.doubleSeconds;
       words.push({ text: 'Double coins!', x: f.x, y: f.y, age: 0, big: true });
-      coin(true);
+      for (const step of [0, 2, 4]) popNote(step, true);
       return;
     }
     chain.links += 1;
@@ -201,7 +202,8 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
     chain.won += won;
     coins += won;
     $('sky-coins').textContent = short(coins);
-    coin(chain.links > 1);
+    chain.step ??= Math.floor(Math.random() * 3);
+    popNote(chain.step + chain.links - 1, chain.links > 1);
     if (chain.links === 1) { words.push(chain.word = { text: `+${short(won)}`, x: f.x, y: f.y, age: 0 }); return; }
     // One message for the whole chain, which grows as it spreads.
     words = words.filter((w) => w !== chain.word);
@@ -215,7 +217,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
       const { pops, every, size } = tricks.crackle;
       for (let i = 1; i <= pops; i++) {
         const a = between(0, Math.PI * 2), far = reach * between(0.7, 1.4);
-        blasts.push({ x: x + Math.cos(a) * far, y: y + Math.sin(a) * far, reach: reach * size, wait: FUSE + every * i, chain, late: firework });
+        blasts.push({ x: x + Math.cos(a) * far, y: y + Math.sin(a) * far, reach: reach * size, wait: inTime(FUSE + every * i), chain, late: firework });
       }
     }
     if (does.includes('willow')) {

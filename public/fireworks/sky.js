@@ -7,7 +7,7 @@ export const skyRules = {
   climbSeconds: 30, coinPerAnswer: 1, doubleSeconds: 5,
   // How hard it is to tap things:
   groups: 0.15, // how often small things arrive as a group, ready for a chain
-  pace: 1.9, // how fast everything moves
+  pace: 1.5, // how fast everything moves
   rush: 0.5, // how much faster by the end of the minute
   climb: 0.06, // how much faster in each higher zone, up to 10 zones
 };
@@ -80,7 +80,7 @@ export const tricks = {
   ring: { about: 'Its blast reaches far away', wide: 1.8, weak: 0.5 }, // how much farther, and how strong out there
   star: { about: 'Touch and drag it to pop 3 things!', points: 3, speed: 2.5, size: 0.065, again: 0.3 }, // again: between hits on the same thing
   heart: { about: 'Pulls things in, then BOOM!', seconds: 0.45, pull: 0.17, grows: 1.25, biggest: 0.22 }, // bigger things are not pulled
-  crackle: { about: 'Little pops keep popping!', pops: 5, every: 0.18, size: 0.5 }, // size: next to the first explosion
+  crackle: { about: 'Little pops keep popping!', pops: 5, every: 0.15, size: 0.5 }, // size: next to the first explosion
   willow: { about: 'Sparks rain down and pop things', sparks: 5, fall: 0.55 },
   rainbow: { about: 'Extra coins for popping different things' },
   spiral: { about: 'Spins things until they pop', seconds: 0.8, pull: 0.12, turn: 7 },
