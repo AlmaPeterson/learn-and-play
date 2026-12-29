@@ -76,9 +76,17 @@ export function inTime(usual, atLeast = usual) {
   return place === null ? usual : waitForPulse(place, atLeast);
 }
 
+const NOTE_VOLUME = 0.11; // for the notes that pops play
+// Where the song is as we hear it. Speakers are a little behind, wireless ones more, if the iPad can tell us.
+export function heardPlace() {
+  const place = songPlace();
+  return place === null ? null : place - (song.audio.outputLatency || song.audio.baseLatency || 0);
+}
+
 let lastNote = 0, together = 0;
 // Something popped: play a note that fits the song. Each one in a chain climbs higher.
-export function popNote(step, chained) {
+// strong: tapped on the beat.
+export function popNote(step, chained, strong = false) {
   const place = songPlace();
   if (place === null) return coin(chained);
   const { audio } = song;
@@ -87,8 +95,9 @@ export function popNote(step, chained) {
   if (together > 2) return; // three notes at once are enough
   lastNote = now;
   const key = noteFor(place, step);
-  note(audio, audio.destination, key, now, 0.5, 'triangle', 0.17);
-  note(audio, audio.destination, key + 12, now, 0.3, 'sine', 0.05);
+  note(audio, audio.destination, key, now, 0.5, 'triangle', NOTE_VOLUME);
+  note(audio, audio.destination, key + 12, now, 0.3, 'sine', NOTE_VOLUME * 0.3);
+  if (strong) for (const higher of [4, 7]) note(audio, audio.destination, noteFor(place, step + higher), now + 0.02 * higher, 0.6, 'triangle', NOTE_VOLUME * 0.7);
 }
 
 export function stopSong() {

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BEAT, chordAt, noteFor, waitForPulse } from '../public/fireworks/music.js';
+import { BEAT, cannons, chordAt, nextRing, noteFor, onBeat, waitForPulse } from '../public/fireworks/music.js';
 
 const at = (beat) => (beat + 0.01) * BEAT;
 
@@ -39,4 +39,20 @@ test('chains wait for the beat, but never long', () => {
     assert.ok(Math.abs(pulses - Math.round(pulses)) < 1e-6);
     assert.ok(wait >= 0.0799 && wait < 0.08 + BEAT / 4 + 1e-6);
   }
+});
+
+test('rings close every second beat, and stop before the song does', () => {
+  assert.deepEqual([0, 3, 4, 5.5, 6, 101, 102, 108].map((beat) => nextRing(beat * BEAT)), [4, 4, 6, 6, 8, 102, null, null]);
+});
+
+test('a tap a little early or late is on the beat', () => {
+  assert.deepEqual([-0.4, -0.2, 0, 0.2, 0.4].map((off) => onBeat(10, 10 * BEAT + off)), [false, true, true, true, false]);
+});
+
+test('gold rings match the cannons in the recording', () => {
+  const song = readFileSync(new URL('../scripts/make_song.py', import.meta.url), 'utf8');
+  const bars = [...song.match(/^FINALE = \[([\s\S]*?)^\]/m)[1].matchAll(/\(([\d, ]+)\)\),$/gm)].map((m) => m[1].split(',').map(Number));
+  assert.equal(bars.length, 6);
+  const shots = bars.flatMap((bar, i) => bar.map((beat) => i * 4 + beat));
+  assert.deepEqual([...cannons], [...shots.map((b) => 36 + b), 60, ...shots.map((b) => 80 + b)]);
 });

@@ -29,3 +29,18 @@ export function noteFor(place, step) {
 
 // Seconds to wait, at least this long, so that something happens in time with the song.
 export const waitForPulse = (place, atLeast) => Math.ceil((place + atLeast) / PULSE - 1e-6) * PULSE - place;
+
+// Rings close in on a thing and touch it on the beat. All in beats, except early and late, in seconds.
+export const ringRules = { every: 2, first: 4, last: 102, early: 0.22, late: 0.25 };
+// When the recording's cannons fire.
+const shots = [0, 2, 4, 6, 8, 11, 12, 14, 16, 18, 20, 21, 22];
+export const cannons = new Set([...shots.map((b) => 36 + b), 60, ...shots.map((b) => 80 + b)]);
+// The beat the next ring closes on, or null near the end of the song.
+export function nextRing(place) {
+  const { every, first, last } = ringRules;
+  const beat = Math.max(first, (Math.floor(place / BEAT / every + 1e-6) + 1) * every);
+  return beat > last ? null : beat;
+}
+export const secondsTo = (beat, place) => beat * BEAT - place;
+// Was a tap now close enough? A little early or late still counts.
+export const onBeat = (beat, place) => secondsTo(beat, place) <= ringRules.early && secondsTo(beat, place) >= -ringRules.late;

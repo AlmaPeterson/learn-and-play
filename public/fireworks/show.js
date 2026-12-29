@@ -1,5 +1,7 @@
 // The firework game itself: minutes of tapping the sky. Rules and prices are in sky.js.
-import { boom, inTime, popNote } from './song.js';
+import { flags } from '../flags.js';
+import { cannons, nextRing, onBeat, secondsTo } from './music.js';
+import { boom, heardPlace, inTime, popNote } from './song.js';
 import { loadSprites, sprite } from './sprites.js';
 import { blastHit, chainBonus, coinsFor, fireworkAt, hitsFor, pokeStrength, rainbowBonus, short, sizeAt, skyRules, things, tricks, tricksOf, zoneAt } from './sky.js';
 
@@ -88,6 +90,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
   let width, height, unit, scale;
   let flying = [], blasts = [], taps = [], rings = [], sparks = [], glows = [], words = [];
   let star = null, spent = null; // the star being dragged, and the finger whose star ran out
+  let beats = [], lastRing = null, heard = null; // rings closing in on the beat, and where the song is
   let embers = [], moons = [], waves = []; // for Willow, Saturn and Giant
   let clock = 0, last = null, frame = 0, begun = false, nextThing = 0.01, nextDouble = 9, doubleUntil = 0;
   let finaleShot = 0, zone = -1;
@@ -162,19 +165,20 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
     rings.push({ x, y, reach: 26, age: 0 });
     const firework = nextFirework(), chain = { links: 0, won: 0, word: null };
     const does = tricksOf(firework);
-    if (f) { f.safe = f.age + tricks.star.again; hurt(f, firework, chain, { does }); }
+    if (f) { f.safe = f.age + tricks.star.again; hurt(f, firework, chain, { does, beat: takeRing(f) }); }
     // The star comes to any touch, and stays until its points are used or the finger is lifted.
     if (!star && down.has(finger) && does.includes('star')) star = { finger, firework, chain, x, y, points: tricks.star.points, age: 0 };
   }
 
   // chain: everything set off by the same tap. does: the tricks this explosion can do.
   // small: popped by a point of the star, so it does not set off anything else.
-  function hurt(f, firework, chain, { hit = strength, does = [], small = false } = {}) {
-    f.hp -= hit;
+  function hurt(f, firework, chain, { hit = strength, does = [], small = false, beat = null } = {}) {
+    f.hp -= beat ? hit * 2 : hit; // on the beat is twice as strong
+    if (beat) cheer(f, beat, chain);
     f.shake = 0.25;
     if (f.hp > 0) return;
     f.gone = 0.001;
-    const reach = sizeAt(sky.up.size) * unit * (firework.shape === 'giant' ? 1.2 : 1) + f.size * 0.25;
+    const reach = sizeAt(sky.up.size) * unit * (firework.shape === 'giant' ? 1.2 : 1) * (beat?.cannon ? 1.3 : 1) + f.size * 0.25;
     if (small) burst(f.x, f.y, f.size * 0.6, firework, 0.4);
     else {
       const pulls = does.includes('heart'), spins = does.includes('spiral'), ring = does.includes('ring'), waits = pulls || spins;
@@ -198,16 +202,65 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
     const worth = f.coins * (clock < doubleUntil ? 2 : 1);
     const extra = chain.seen ? rainbowBonus(worth, chain.seen, f.kind + f.look) : 0;
     if (extra) chain.rainbow = true;
-    const won = worth + chainBonus(worth, chain.links) + extra;
+    const won = worth * (beat ? 2 : 1) + chainBonus(worth, chain.links) + extra;
     chain.won += won;
     coins += won;
     $('sky-coins').textContent = short(coins);
     chain.step ??= Math.floor(Math.random() * 3);
-    popNote(chain.step + chain.links - 1, chain.links > 1);
-    if (chain.links === 1) { words.push(chain.word = { text: `+${short(won)}`, x: f.x, y: f.y, age: 0 }); return; }
+    popNote(chain.step + chain.links - 1, chain.links > 1, Boolean(beat));
+    if (chain.links === 1) { words.push(chain.word = { text: `${chain.cheer || ''}+${short(won)}`, x: f.x, y: f.y, age: 0, big: Boolean(chain.cheer) }); return; }
     // One message for the whole chain, which grows as it spreads.
     words = words.filter((w) => w !== chain.word);
-    words.push(chain.word = { text: `${chain.rainbow ? 'Rainbow! ' : ''}${chain.links} in a chain! +${short(chain.won)}`, x: f.x, y: f.y, age: 0, big: true });
+    words.push(chain.word = { text: `${chain.cheer || ''}${chain.rainbow ? 'Rainbow! ' : ''}${chain.links} in a chain! +${short(chain.won)}`, x: f.x, y: f.y, age: 0, big: true });
+  }
+
+  // ---- playing on the beat ----
+  function moveBeats() {
+    const before = heard;
+    heard = flags.beatRings && begun && clock < seconds ? heardPlace() : null;
+    if (heard === null || heard < before) { beats = []; lastRing = null; } // no song, or it started again
+    if (heard === null) return;
+    beats = beats.filter((b) => !b.f.gone && (onBeat(b.beat, heard) || secondsTo(b.beat, heard) > 0));
+    const beat = nextRing(heard), left = beat === null ? 0 : secondsTo(beat, heard);
+    // Enough time to see it coming, and something that will still be here by then.
+    if (beat === null || beat === lastRing || left < 0.7) return;
+    const stays = (f) => {
+      const x = f.x + f.vx * pace(f) * left, y = f.y + f.vy * pace(f) * left;
+      return [f.x, x].every((v) => v > 50 && v < width - 50) && [f.y, y].every((v) => v > 90 && v < height - 40);
+    };
+    const free = flying.filter((f) => !f.gone && f.kind !== 'double' && stays(f) && !beats.some((b) => b.f === f));
+    if (!free.length) return;
+    const easy = free.filter((f) => f.hp <= strength * 2);
+    lastRing = beat;
+    beats.push({ f: pick(easy.length ? easy : free), beat, all: left, cannon: cannons.has(beat) });
+  }
+  // The ring on this thing, if it was hit on the beat. Too early or late is only a normal hit.
+  function takeRing(f) {
+    const ring = beats.find((b) => b.f === f && onBeat(b.beat, heard));
+    if (ring) beats = beats.filter((b) => b !== ring);
+    return ring || null;
+  }
+  function cheer(f, { cannon }, chain) {
+    chain.cheer = cannon ? 'Cannon! ' : 'On the beat! ';
+    if (cannon) boom(1.8);
+    for (let i = 0; i < 14 && sparks.length < most; i++) {
+      const a = i * Math.PI / 7;
+      sparks.push({ x: f.x, y: f.y, vx: Math.cos(a) * unit * 0.8, vy: Math.sin(a) * unit * 0.8, hue: 48, age: 0, life: 0.6 });
+    }
+    if (f.hp <= 0) return;
+    popNote(0, false, true);
+    words.push({ text: chain.cheer.trim(), x: f.x, y: f.y, age: 0, big: true });
+  }
+  // A still circle on the thing, and one that closes until they meet.
+  function paintRing(x, y, r, open, cannon) {
+    pen.strokeStyle = cannon ? '#ffd027' : '#fff';
+    pen.globalAlpha = 0.6;
+    pen.lineWidth = cannon ? 6 : 3;
+    pen.beginPath(); pen.arc(x, y, r, 0, 7); pen.stroke();
+    pen.globalAlpha = 1 - open * 0.5;
+    pen.lineWidth = (cannon ? 9 : 5) + (open ? 0 : 4);
+    pen.beginPath(); pen.arc(x, y, r * (1 + open * 1.4), 0, 7); pen.stroke();
+    pen.globalAlpha = 1;
   }
 
   // Tricks that go on after the first explosion.
@@ -292,7 +345,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
         if (!star.points || !touching(f, star.x, star.y, rule.size * unit * 0.7)) continue;
         f.safe = f.age + rule.again;
         star.points -= 1;
-        hurt(f, star.firework, star.chain, { small: true });
+        hurt(f, star.firework, star.chain, { small: true, beat: takeRing(f) });
       }
     }
     if (finger && star.points && clock < seconds) return;
@@ -315,6 +368,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
     const here = Math.floor(altitude() + 0.0001);
     if (here !== zone) { zone = here; $('sky-zone').textContent = zoneAt(zone).name; }
     $('sky-time').textContent = left > 0 ? timeText(Math.ceil(left)) : 'Finale!';
+    moveBeats();
     if (left > 0) {
       if (begun) nextThing -= dt;
       if (!begun && taps.length) { begun = true; onBegin(); }
@@ -419,6 +473,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
       if (points) paintStar(x, y, size * 0.4, points, 0);
       if (t < tap + gap * 2 + 0.3) { pen.fillStyle = '#fff'; pen.font = `${size * 0.6}px sans-serif`; pen.fillText('👆', x, y + size * 0.75); }
     } else if (t < tap + 0.3) {
+      if (flags.beatRings && t < tap) paintRing(width / 2 - size * 1.25, y, size * 0.62, 1 - t / tap, false);
       pen.fillStyle = '#fff';
       pen.font = `${size * 0.6}px sans-serif`;
       pen.fillText('👆', width / 2 - size * 1.25, y + size * (t < tap - 0.15 ? 0.85 : 0.6));
@@ -524,6 +579,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
       pen.strokeStyle = `hsl(${s.hue} 95% ${s.age < 0.15 ? 90 : 68}%)`;
       pen.beginPath(); pen.moveTo(s.x - s.vx * 0.11, s.y - s.vy * 0.11); pen.lineTo(s.x, s.y); pen.stroke();
     }
+    for (const b of beats) paintRing(b.f.x, b.f.y, b.f.size * 0.62, Math.max(0, secondsTo(b.beat, heard) / b.all), b.cannon);
     drawTricks();
     pen.textAlign = 'center';
     pen.lineJoin = 'round';
