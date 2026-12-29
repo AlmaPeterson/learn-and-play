@@ -1,0 +1,101 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import {
+  answerCoins, buyFirework, buyUpgrade, chainBonus, coinsFor, earn, fireworkAt, hitsFor, levelsToGo, minutesText, newSky, passLevel, restoreSky, shopSize, short, sizeAt, spendMinute, strengthAt, things, upgradePrice, upgrades, zoneAt,
+} from '../public/fireworks/sky.js';
+
+test('buying takes the coins and never goes below zero', () => {
+  assert.equal(buyUpgrade(newSky(), 'height'), null);
+  const rich = earn(newSky(), 100);
+  const next = buyUpgrade(rich, 'height');
+  assert.equal(next.coins, 100 - upgradePrice('height', 0));
+  assert.equal(next.up.height, 1);
+  assert.equal(rich.up.height, 0); // the old state is not changed
+});
+
+test('a new firework is used right away and cannot be bought twice', () => {
+  const next = buyFirework(earn(newSky(), 1000), 1);
+  assert.equal(next.using, 1);
+  assert.deepEqual(next.owned, [0, 1]);
+  assert.equal(buyFirework(next, 1), null);
+  assert.equal(buyFirework(earn(newSky(), 1e9), shopSize(newSky())), null);
+});
+
+test('the sky and the shop never run out', () => {
+  const names = new Set(), fireworks = new Set();
+  for (let n = 0; n < 80; n++) {
+    const zone = zoneAt(n);
+    names.add(zone.name);
+    for (const kind of zone.has) {
+      assert.ok(things[kind].zone <= n, `${kind} in ${zone.name}`);
+      assert.ok(hitsFor(kind, n) >= 1 && Number.isFinite(coinsFor(kind, n)));
+    }
+    fireworks.add(fireworkAt(n).name);
+    if (n) assert.ok(fireworkAt(n).price > fireworkAt(n - 1).price);
+    for (const key of Object.keys(upgrades)) assert.ok(upgradePrice(key, n + 1) > upgradePrice(key, n));
+    assert.ok(strengthAt(n + 1) > strengthAt(n) && sizeAt(n + 1) > sizeAt(n));
+  }
+  assert.equal(names.size, 80);
+  assert.equal(fireworks.size, 80);
+});
+
+test('strength keeps up with the sky when both are upgraded', () => {
+  for (let n = 0; n < 60; n++) for (const kind of zoneAt(n).has) assert.ok(hitsFor(kind, n) / strengthAt(n) <= 4, `${kind} at ${n}`);
+});
+
+test('bursts have a biggest size', () => {
+  let sky = earn(newSky(), Number.MAX_SAFE_INTEGER);
+  for (let i = 0; i < upgrades.size.top; i++) sky = buyUpgrade(sky, 'size');
+  assert.equal(buyUpgrade(sky, 'size'), null);
+});
+
+test('every third level earns a minute, and minutes add up when saved', () => {
+  let sky = newSky();
+  const earned = [];
+  for (let i = 0; i < 7; i++) { const r = passLevel(sky); sky = r.sky; earned.push(r.earned); }
+  assert.deepEqual(earned, [0, 0, 1, 0, 0, 1, 0]);
+  assert.deepEqual([sky.minutes, sky.steps, levelsToGo(sky)], [2, 1, 2]);
+});
+
+test('finishing a whole game earns an extra minute and counts the win', () => {
+  const early = passLevel(newSky(), 'words');
+  assert.deepEqual([early.earned, early.sky.minutes, early.sky.steps, early.sky.wins.words], [1, 1, 1, 1]);
+  const third = passLevel({ ...newSky(), steps: 2, wins: { words: 1 } }, 'letters');
+  assert.deepEqual([third.earned, third.sky.steps], [2, 0]);
+  assert.deepEqual(third.sky.wins, { words: 1, letters: 1 });
+});
+
+test('a minute is used and paid for on its own, so the rest stay saved', () => {
+  const sky = spendMinute({ ...newSky(), minutes: 3, coins: 5 }, 50);
+  assert.deepEqual([sky.minutes, sky.coins, sky.best], [2, 55, 50]);
+  assert.equal(spendMinute(newSky(), 0).minutes, 0);
+  assert.deepEqual([minutesText(1), minutesText(3)], ['1 minute', '3 minutes']);
+});
+
+test('saving keeps everything, and damaged parts fall back', () => {
+  const sky = buyFirework(earn(passLevel({ ...newSky(), steps: 1 }, 'words').sky, 500), 2);
+  assert.deepEqual(restoreSky(JSON.stringify(sky)), sky);
+  for (const bad of [null, '', '{', '5', 'null', '[]']) assert.deepEqual(restoreSky(bad), newSky());
+  const mended = restoreSky('{"coins":-5,"minutes":3,"steps":3,"wins":{"words":2,"letters":-1},"up":{"height":"x","size":999,"strength":4},"owned":[2,2,-1,"a"],"using":7}');
+  assert.deepEqual(mended, { ...newSky(), minutes: 3, wins: { words: 2 }, up: { strength: 4, height: 0, size: 0, answers: 0 }, owned: [0, 2] });
+});
+
+test('longer chains pay more, up to a limit', () => {
+  assert.deepEqual([1, 2, 3, 9, 50].map((n) => chainBonus(4, n)), [0, 1, 2, 8, 8]);
+});
+
+test('big numbers are short', () => {
+  assert.deepEqual([0, 950, 1234, 34000, 5600000].map(short), ['0', '950', '1.2K', '34K', '5.6M']);
+});
+
+test('every flying picture exists', () => {
+  for (const name of ['kite', 'bird', 'cloud', 'plane', 'helicopter', 'rocket', 'satellite', 'ufo', 'comet']) {
+    assert.ok(existsSync(new URL(`../public/art/sky-${name}.svg`, import.meta.url)), name);
+  }
+});
+
+test('each More coins upgrade adds one coin per right answer', () => {
+  assert.deepEqual([0, 1, 2, 10].map(answerCoins), [1, 2, 3, 11]);
+  assert.equal(buyUpgrade(earn(newSky(), 25), 'answers').up.answers, 1);
+});

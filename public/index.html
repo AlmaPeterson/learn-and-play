@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Learn &amp; Play</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dff1fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Learn &amp; Play">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home" class="screen">
+  <h1>Learn &amp; Play</h1>
+  <div id="games"></div>
+  <div id="playtime">
+    <p><span id="stars" aria-hidden="true"></span> <span id="stars-text"></span></p>
+    <div class="row"><button id="to-show"></button><button id="to-shop"></button></div>
+  </div>
+  <div id="about">
+    <p id="offline" class="small" role="status"></p>
+    <button id="update" hidden>Check for updates</button>
+    <p class="small">Some pictures: openmoji.org, CC BY-SA 4.0</p>
+  </div>
+</main>
+
+<main id="play" class="screen" hidden>
+  <header>
+    <button id="quit" aria-label="Go to the home screen">Home</button>
+    <div id="status"></div>
+    <div id="title"></div>
+    <div id="coins" role="img" hidden><span class="coin" aria-hidden="true"></span><span id="coin-count"></span></div>
+  </header>
+  <p id="message" role="status"></p>
+  <section id="learn" hidden>
+    <div id="learn-cards"></div>
+    <button id="ready" class="big">I’m ready!</button>
+  </section>
+  <section id="board">
+    <div id="left" class="column"></div>
+    <div id="right" class="column"></div>
+    <svg id="lines" aria-hidden="true"></svg>
+  </section>
+</main>
+
+<main id="shop" class="screen" hidden>
+  <div id="shop-top"><h1>Firework shop</h1><div id="shop-coins" role="img"></div></div>
+  <p id="shop-result" role="status"></p>
+  <div id="shop-list">
+    <h2>Upgrades</h2>
+    <div id="upgrades" class="cards"></div>
+    <h2>Get new fireworks</h2>
+    <div id="fireworks" class="cards"></div>
+  </div>
+  <div id="shop-buttons"><button id="shop-play" class="big"></button><button id="shop-home"></button></div>
+</main>
+
+<main id="show" hidden>
+  <canvas id="sky" tabindex="0" aria-label="The night sky. Tap things to blow them up, or press Space."></canvas>
+  <div id="sky-bar"><div id="sky-time"></div><div id="sky-zone"></div><div><span class="coin" aria-hidden="true"></span><span id="sky-coins"></span></div><button id="stop">Stop</button></div>
+</main>
+
+<div id="overlay" hidden>
+  <div role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+    <img id="overlay-picture" alt="" hidden>
+    <h2 id="overlay-title"></h2>
+    <p id="overlay-text"></p>
+    <div class="row"><button id="overlay-first" class="big"></button><button id="overlay-second"></button></div>
+  </div>
+</div>
+<div id="test" hidden>
+  <span>Test: not saved</span>
+  <button id="test-skip">Skip level</button><button id="test-minute">+1 minute</button><button id="test-coins">+1000 coins</button>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

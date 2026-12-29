@@ -1,0 +1,40 @@
+# Learn & Play
+
+Learning games for children on iPads, in one app that works without internet. Finishing 3 levels, in any game, earns a minute of fireworks to play now or save.
+Owner: Alma Peterson. Purpose and scope: [docs/brief.md](docs/brief.md).
+
+- **Alphabet Animals:** learn three letters at a time with an animal for each. One mistake goes back to A B C.
+- **Word Match:** match words to pictures over 16 levels. Mistakes cost hearts, perfect rounds earn them.
+
+## Run and test
+Needs Node 22+ and Python 3. There is nothing to install.
+
+    npm start    # play at http://localhost:8082
+    npm test
+    npm run build    # after ANY change in public/: refreshes the offline file list
+
+To try things without playing through, add `?test` to the address for buttons that skip a level and add minutes or coins. Nothing is saved.
+
+## Change it
+- Add a game: [docs/new-game-guide.md](docs/new-game-guide.md)
+- Words and levels: `public/games/words/words.js`. Animals: `public/games/letters/letters.js`
+- Rules: `rules.js` in each game's folder
+- Levels per minute of playtime, prices and coins: `public/fireworks/sky.js`
+- Turn features or whole games off: `public/flags.js`
+
+## Put it on an iPad (needs Wi-Fi once)
+Address: https://almapeterson.github.io/learn-and-play/ (published from `main` when tests pass)
+1. Open the address in Safari. Tap Share, then Add to Home Screen.
+2. While still on Wi-Fi, open it **from the new icon** and wait for "Ready to play without internet".
+3. Turn on airplane mode and open it again to check.
+
+To update, tap **Check for updates** on the home screen. To roll back, publish the earlier commit.
+
+## How it fits together
+`app.js` is the home screen, coins and playtime. `core/` has what games share: the tap-and-drag board, sounds, messages, saving and offline play. Each folder in `games/` is one game, listed in `games/index.js`. `fireworks/` is the playtime game and shop. `sw.js` saves every file listed in the generated `precache.js`.
+
+## Credits
+- Song: our own short arrangement of the end of the 1812 Overture by Tchaikovsky (public domain), performed by `scripts/make_song.py` with the MuseScore General instruments (MIT, see `public/audio/LICENSE.txt`).
+- Letter sounds: [Letter Sounds](https://github.com/bblodget/Letter_Sounds) by Bob and Brandon Blodget (GPL 3.0, see `public/voice/LICENSE.txt`). Animal names were made with Kokoro (Apache 2.0).
+- Pictures: many are our own (`scripts/draw_word_art.py`, `scripts/draw_letter_art.py`). Others by [OpenMoji](https://openmoji.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- The superhero characters belong to Marvel and DC; this is a free fan-made learning app, not connected to them.
