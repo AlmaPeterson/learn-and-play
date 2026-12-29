@@ -29,8 +29,14 @@ SKY = p('M4 8H96V92H4Z', '#a9defa')
 CLOUD = 'M{x} {y}q-10 0 -10 -8q0 -8 9 -8q3 -9 13 -7q9 -3 11 6q9 0 9 8q0 9 -10 9Z'
 def cloud(x, y): return p(CLOUD.format(x=x, y=y), '#fff')
 
+# A blue vase snapped in two along a zigzag, with the top tipping off and bits on the floor.
+VASE = (p('M17 56L27 47L34 58L43 46L51 58L60 47L69 55Q71 74 56 86V93H30V86Q15 74 17 56Z', '#3a8fd6') + ln('M22 71Q43 78 64 71', 4, '#fbd434')
+    + '<g transform="translate(13 -9) rotate(24 43 34)">' + p('M17 56L27 47L34 58L43 46L51 58L60 47L69 55Q67 40 54 33V22H32V33Q19 40 17 56Z', '#3a8fd6') + p('M27 14H59V23H27Z', '#fbd434') + '</g>'
+    + p('M72 93L78 79L87 93Z', '#3a8fd6') + p('M90 84L98 80L97 90Z', '#3a8fd6') + p('M4 93L8 82L17 93Z', '#3a8fd6')
+    + ln('M8 46L2 42M14 36L9 29M22 25L20 16', 3.5, '#d22f27'))
+
 P = {
-    'brown': om('brown'), 'break': om('brokenheart'), 'brain': ours('brain'),
+    'brown': om('brown'), 'break': VASE, 'brain': ours('brain'),
     'bring': om('run', -20, -4, 108) + om('gift', 50, 14, 52),
     'brother': om('boy', -20, -10, 92) + om('boy', 38, 28, 74),
     'drop': om('drop'), 'draw': ln('M8 84Q20 66 30 82T54 80', 5, '#d22f27') + om('crayon', 14, -10, 96, 0),
