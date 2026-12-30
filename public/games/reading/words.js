@@ -220,7 +220,43 @@ export const pages = {
       "quill",
       "pack"
     ]
+  ],
+  "sh, th, ch, wh": [
+    [
+      "ship",
+      "shop",
+      "shell",
+      "shed",
+      "shut"
+    ],
+    [
+      "fish",
+      "dish",
+      "wish",
+      "cash",
+      "hush"
+    ],
+    [
+      "chin",
+      "chip",
+      "chick",
+      "chop",
+      "chess"
+    ],
+    [
+      "bath",
+      "path",
+      "moth",
+      "math",
+      "thin"
+    ],
+    [
+      "whip",
+      "whisk",
+      "thick",
+      "chest"
+    ]
   ]
 };
 // Never in the same round, because both could be right.
-export const notTogether = [["hat","cap"],["man","dad"],["van","cab"],["nap","lap"],["cat","lap"],["sob","sad"],["dog","wag"],["log","ax"],["hot","mad"],["cop","man"],["jog","man"],["pig","hog"],["bin","can"],["in","box"],["in","bin"],["hit","bat"],["sit","lap"],["sit","man"],["sip","pop"],["lid","pot"],["dip","mix"],["kid","nap"],["kid","mom"],["kid","dad"],["kid","sit"],["kid","sip"],["big","rat"],["six","dot"],["run","jog"],["run","man"],["rug","mat"],["cup","mug"],["cup","sip"],["cup","win"],["pup","dog"],["pup","wag"],["bug","buzz"],["cut","rip"],["gum","pop"],["hug","mom"],["hug","dad"],["mud","dig"],["up","lip"],["up","nod"],["men","man"],["men","cop"],["men","tug"],["men","dad"],["vet","dog"],["vet","pup"],["vet","wag"],["vet","man"],["vet","men"],["vet","pet"],["pet","cat"],["pet","lap"],["beg","dog"],["beg","pup"],["beg","wag"],["beg","sit"],["beg","pet"],["beg","vet"],["ten","dot"],["red","dot"],["wed","man"],["wed","men"],["wed","mom"],["wed","dad"],["wed","hug"],["fell","run"],["fell","jog"],["fell","man"],["yes","nod"],["yes","up"],["yell","mad"],["yell","sob"],["wet","kid"],["wet","sad"],["bed","nap"],["bed","cot"],["egg","pan"],["duck","quack"],["back","pack"],["back","kid"],["sack","bag"],["pack","bag"],["sack","pack"],["tack","pin"],["sick","sad"],["sick","hot"],["sick","sob"],["quick","run"],["quick","jog"],["quick","jet"],["quiz","yes"],["quiz","pad"],["quill","pen"],["kick","leg"],["tack","pad"],["cat","quick"]];
+export const notTogether = [["hat","cap"],["man","dad"],["van","cab"],["nap","lap"],["cat","lap"],["sob","sad"],["dog","wag"],["log","ax"],["hot","mad"],["cop","man"],["jog","man"],["pig","hog"],["bin","can"],["in","box"],["in","bin"],["hit","bat"],["sit","lap"],["sit","man"],["sip","pop"],["lid","pot"],["dip","mix"],["kid","nap"],["kid","mom"],["kid","dad"],["kid","sit"],["kid","sip"],["big","rat"],["six","dot"],["run","jog"],["run","man"],["rug","mat"],["cup","mug"],["cup","sip"],["cup","win"],["pup","dog"],["pup","wag"],["bug","buzz"],["cut","rip"],["gum","pop"],["hug","mom"],["hug","dad"],["mud","dig"],["up","lip"],["up","nod"],["men","man"],["men","cop"],["men","tug"],["men","dad"],["vet","dog"],["vet","pup"],["vet","wag"],["vet","man"],["vet","men"],["vet","pet"],["pet","cat"],["pet","lap"],["beg","dog"],["beg","pup"],["beg","wag"],["beg","sit"],["beg","pet"],["beg","vet"],["ten","dot"],["red","dot"],["wed","man"],["wed","men"],["wed","mom"],["wed","dad"],["wed","hug"],["fell","run"],["fell","jog"],["fell","man"],["yes","nod"],["yes","up"],["yell","mad"],["yell","sob"],["wet","kid"],["wet","sad"],["bed","nap"],["bed","cot"],["egg","pan"],["duck","quack"],["back","pack"],["back","kid"],["sack","bag"],["pack","bag"],["sack","pack"],["tack","pin"],["sick","sad"],["sick","hot"],["sick","sob"],["quick","run"],["quick","jog"],["quick","jet"],["quiz","yes"],["quiz","pad"],["quill","pen"],["kick","leg"],["tack","pad"],["cat","quick"],["ship","sub"],["ship","dock"],["shop","bag"],["shed","hut"],["shut","mat"],["fish","cod"],["wish","well"],["hush","lip"],["hush","sip"],["chin","lip"],["chip","dip"],["chick","hen"],["chick","duck"],["chick","quack"],["chop","cut"],["chop","ax"],["bath","tub"],["bath","wet"],["bath","kid"],["path","hill"],["moth","bug"],["moth","buzz"],["math","quiz"],["math","six"],["math","ten"],["whisk","mix"],["chest","box"],["thin","thick"],["dish","pan"],["wish","kid"]];

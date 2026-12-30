@@ -7,7 +7,7 @@ Owner: Alma Peterson. Purpose and scope: [docs/brief.md](docs/brief.md).
 - **Word Match:** match words to pictures over 16 levels, and hear each word. Mistakes cost hearts, perfect rounds earn them.
 - **Special Sounds Spelling:** see and hear a word, then drag its letters into order. Five words for each of 18 sounds (br, spl, squ...), and a minute of fireworks after each sound.
 - **Sight Words:** drag three words into their sentences, hear them read, then spell the words. The first 100 sight words in 34 sets, easy ones first. Every 3 sets (9 words) earn a minute of fireworks.
-- **Level Reading:** match words to pictures, starting with short vowels. A grown-up says which level to play. Each child has a name, and a page for grown-ups shows their speed and missed words. Ten words earn a star, and five stars a minute of fireworks. So far: all five short vowels, and ck and qu.
+- **Level Reading:** match words to pictures, starting with short vowels. A grown-up says which level to play. Each child has a name, and a page for grown-ups shows their speed and missed words. Ten words earn a star, and five stars a minute of fireworks. So far: all five short vowels, and ck, qu, sh, th, ch and wh.
 
 ## Run and test
 Needs Node 22+ and Python 3. There is nothing to install.
@@ -23,7 +23,7 @@ To try things without playing through, add `?test` to the address for buttons th
 ## Change it
 - Add a game: [docs/new-game-guide.md](docs/new-game-guide.md)
 - Words and levels: `public/games/words/words.js`. Animals: `public/games/letters/letters.js`. Spelling words: `public/games/spelling/sounds.js`. Sight words and sentences: `public/games/sight/sentences.js` (record new ones with `scripts/make_sight_voice.py`)
-- Reading words: `words/our-words.txt`. `python3 words/make-page.py` makes a page to print and check. A new word needs a picture (`scripts/draw_reading_art.py`) and a recording (`scripts/make_reading_voice.py`); `npm test` says what is missing
+- Reading words: `words/our-words.txt`. `python3 words/make-page.py` makes a page to print and check. A new word needs a picture (`scripts/draw_reading_art.py`) and a recording (`scripts/make_reading_voice.py`; `make_reading_sounds.py` made sh, ch and th); `npm test` says what is missing
 - Voice: replace any `public/voice/word-cat.mp3` or `sound-a.mp3` with your own recording of the same name
 - Rules: `rules.js` in each game's folder
 - Levels per minute of playtime, prices and coins: `public/fireworks/sky.js`

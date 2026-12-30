@@ -51,8 +51,9 @@ async function play(names, delay = 0) {
 // "bee ... b"
 export const sayLetter = (letter) => play([nameFile(letter), soundFile(letter)]);
 export const sayWord = (word, delay = 0) => play([wordFile(word)], delay);
-// The recordings for sounding out a word. ck, qu and the two letters at the end of doll each make one sound.
-export const soundFiles = (word) => [...word.replace(/ck/g, 'k').replace(/qu/g, 'q').replace(/(.)\1/g, '$1')].map(soundFile);
+// The recordings for sounding out a word. sh, ck and the two letters at the end of doll each make one sound.
+const PAIRS = { ck: 'k', qu: 'q', wh: 'w', sh: 'sh', ch: 'ch', th: 'th' };
+export const soundFiles = (word) => word.match(/ck|qu|wh|sh|ch|th|(.)\1|./g).map((part) => soundFile(PAIRS[part] || part[0]));
 // "c ... a ... t ... cat"
 export const soundOut = (word, delay = 0) => play([...soundFiles(word), wordFile(word)], delay);
 // "B, R, says br, in ... brown"
