@@ -1,6 +1,6 @@
 // The firework game itself: minutes of tapping the sky. Rules and prices are in sky.js.
 import { flags } from '../flags.js';
-import { cannons, nextRing, onBeat, secondsTo } from './music.js';
+import { BEAT, cannons, nextRing, notesAt, onBeat, ringRules, secondsTo, windowLight } from './music.js';
 import { boom, heardPlace, inTime, popNote } from './song.js';
 import { loadSprites, sprite } from './sprites.js';
 import { blastHit, chainBonus, coinsFor, fireworkAt, hitsFor, pokeStrength, rainbowBonus, short, sizeAt, skyRules, things, tricks, tricksOf, zoneAt } from './sky.js';
@@ -217,13 +217,14 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
   // ---- playing on the beat ----
   function moveBeats() {
     const before = heard;
-    heard = flags.beatRings && begun && clock < seconds ? heardPlace() : null;
+    heard = begun ? heardPlace() : null;
     if (heard === null || heard < before) { beats = []; lastRing = null; } // no song, or it started again
-    if (heard === null) return;
+    if (clock >= seconds) beats = [];
+    if (heard === null || !flags.beatRings || clock >= seconds) return;
     beats = beats.filter((b) => !b.f.gone && (onBeat(b.beat, heard) || secondsTo(b.beat, heard) > 0));
     const beat = nextRing(heard), left = beat === null ? 0 : secondsTo(beat, heard);
     // Enough time to see it coming, and something that will still be here by then.
-    if (beat === null || beat === lastRing || left < 0.7) return;
+    if (beat === null || beat === lastRing || left < 0.7 || left > ringRules.apart * BEAT + 0.02) return;
     const stays = (f) => {
       const x = f.x + f.vx * pace(f) * left, y = f.y + f.vy * pace(f) * left;
       return [f.x, x].every((v) => v > 50 && v < width - 50) && [f.y, y].every((v) => v > 90 && v < height - 40);
@@ -251,6 +252,23 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
     popNote(0, false, true);
     words.push({ text: chain.cheer.trim(), x: f.x, y: f.y, age: 0, big: true });
   }
+  // The tune as small stars, going across once for each line. High notes are higher.
+  function paintTune() {
+    if (heard === null || !flags.skySong) return;
+    for (const { at, key, age, left } of notesAt(heard)) {
+      const x = width * (0.08 + 0.84 * (at % 4) / 4), y = height * (0.66 - (key - 58) / 31 * 0.5);
+      const waiting = age < 0;
+      const r = Math.max(9, unit * 0.022) * (waiting ? 0.45 : calm.matches ? 0.8 : 0.7 + left * 0.6);
+      pen.globalAlpha = waiting ? 0.4 * (1 + age) : 0.95 * left;
+      pen.fillStyle = waiting ? '#9fb8ff' : '#e6f0ff';
+      pen.beginPath();
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, far = i % 2 ? r * 0.35 : r; pen.lineTo(x + Math.cos(a) * far, y + Math.sin(a) * far); }
+      pen.closePath();
+      pen.fill();
+    }
+    pen.globalAlpha = 1;
+  }
+
   // A still circle on the thing, and one that closes until they meet.
   function paintRing(x, y, r, open, cannon) {
     pen.strokeStyle = cannon ? '#ffd027' : '#fff';
@@ -512,14 +530,23 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
     // The town drops away as the sky climbs.
     const drop = a * height * 0.5;
     if (drop < height * 0.2) {
-      for (const [x, h, w] of town) {
+      const dance = heard !== null && flags.skySong; // the windows light up with the drums
+      for (const [i, [x, h, w]] of town.entries()) {
         const top = height * (1 - h) + drop;
         pen.fillStyle = '#0a1130';
         pen.fillRect(x * width - 1, top, width / 16 + 2, height);
         pen.fillStyle = '#ffd97a';
-        for (let k = 0; k < 3; k++) if ((w * 10 + k) % 3 > 1) pen.fillRect(x * width + width / 64 * (k + 0.4), top + 10 + k * 9, 5, 6);
+        for (let k = 0; k < 3; k++) {
+          if (!dance) { if ((w * 10 + k) % 3 > 1) pen.fillRect(x * width + width / 64 * (k + 0.4), top + 10 + k * 9, 5, 6); continue; }
+          for (let row = 0; row < 3; row++) {
+            pen.globalAlpha = 0.12 + 0.88 * windowLight(heard, i, row * 3 + k);
+            pen.fillRect(x * width + width / 64 * (k + 0.7), top + 8 + row * 13, 6, 8);
+          }
+        }
+        pen.globalAlpha = 1;
       }
     }
+    paintTune();
     for (const f of flying) {
       const image = sprite(f.kind, f.look);
       const leaves = things[f.kind]?.leaves;

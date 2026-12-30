@@ -8,6 +8,7 @@ export const flags = {
   // Shared by every game
   playtime: true, // coins, the firework game and saved minutes
   beatRings: true, // rings in the firework game that close in time with the song
+  skySong: true, // stars for the tune and windows for the drums, behind the fireworks
   dragToConnect: true,
   sounds: true,
   voice: true,

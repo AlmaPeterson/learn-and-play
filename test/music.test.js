@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BEAT, cannons, chordAt, nextRing, noteFor, onBeat, waitForPulse } from '../public/fireworks/music.js';
+import { BEAT, cannons, chordAt, lines, nextRing, noteFor, notesAt, onBeat, ringBeats, tune, waitForPulse, windowLight } from '../public/fireworks/music.js';
 
 const at = (beat) => (beat + 0.01) * BEAT;
 
@@ -41,8 +41,45 @@ test('chains wait for the beat, but never long', () => {
   }
 });
 
-test('rings close every second beat, and stop before the song does', () => {
-  assert.deepEqual([0, 3, 4, 5.5, 6, 101, 102, 108].map((beat) => nextRing(beat * BEAT)), [4, 4, 6, 6, 8, 102, null, null]);
+test('the tune is the same as in the recording', () => {
+  const song = readFileSync(new URL('../scripts/make_song.py', import.meta.url), 'utf8');
+  const run = (...keys) => keys.map((k) => [k, 0.25]);
+  const gallop = (k) => [[0, 0.25], [k, 0.125], [k, 0.125]];
+  for (const [name, line] of Object.entries(lines)) {
+    const python = song.match(new RegExp(`^${name} = (.*)$`, 'm'))[1];
+    const js = python.replace(/(?<![a-z])\((\d+), ([\d.]+)\)/g, '[$1, $2]').replaceAll('*', '...');
+    assert.deepEqual(line, new Function('run', 'gallop', `return ${js}`)(run, gallop), name);
+    assert.equal(line.reduce((sum, [, beats]) => sum + beats, 0), 4, name);
+  }
+  assert.ok(tune.every((n, i) => !i || n.at > tune[i - 1].at));
+  assert.ok(tune.every((n) => n.key >= 58 && n.key <= 89));
+});
+
+test('rings close on main notes and cannons, never too close together', () => {
+  for (let i = 1; i < ringBeats.length; i++) {
+    const gap = ringBeats[i] - ringBeats[i - 1];
+    assert.ok(gap >= 2 && gap <= 3, `${ringBeats[i - 1]} to ${ringBeats[i]}`);
+  }
+  for (const beat of [7, 11, 15, 19, 47, 58, 91, 102]) assert.ok(ringBeats.includes(beat), `beat ${beat}`);
+  assert.equal(nextRing(0), ringBeats[0]);
+  assert.equal(nextRing(ringBeats[3] * BEAT), ringBeats[4]);
+  assert.equal(nextRing(103 * BEAT), null);
+});
+
+test('notes show one beat early, and light up when they sound', () => {
+  const main = (place) => notesAt(place).find((n) => n.at === 7);
+  assert.equal(main(5.9 * BEAT), undefined);
+  assert.ok(main(6.1 * BEAT).age < 0);
+  assert.ok(main(7.01 * BEAT).age > 0 && main(7.01 * BEAT).left > 0.9);
+  assert.equal(main(8.8 * BEAT), undefined);
+  for (let beat = 0; beat < 108; beat += 0.1) assert.ok(notesAt(beat * BEAT).length <= 14);
+});
+
+test('some windows light on each beat, but never all', () => {
+  for (let beat = 0; beat < 100; beat++) {
+    const lit = Array.from({ length: 144 }, (_, i) => windowLight(at(beat), Math.floor(i / 9), i % 9)).filter((light) => light > 0).length;
+    assert.ok(lit > 20 && lit < 120, `${lit} at ${beat}`);
+  }
 });
 
 test('a tap a little early or late is on the beat', () => {
