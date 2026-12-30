@@ -2,6 +2,7 @@
 // Each item: word (names the picture), art or color, and optionally
 // label (what the left tile shows, if not the word) and yes (what to say when it is right).
 // always: true means the item is in every game, not just some of them.
+// A level's card shows its first picture, or cover if given.
 // A level can have a hint if "Tap or drag a word to its picture" does not fit.
 // Every level needs at least 10 items (2 rounds of 5).
 import { flags } from '../../flags.js';
@@ -82,6 +83,7 @@ export const levels = [
   },
   flags.countingLevel && {
     name: 'Counting',
+    cover: 'count-3',
     hint: 'Match the number to the apples',
     items: Array.from({ length: 10 }, (_, i) => ({ word: String(i + 1), art: `count-${i + 1}` })),
   },

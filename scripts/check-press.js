@@ -30,6 +30,8 @@ try {
   await fresh();
   await presses(card, {}, 1, 'a tap on a game counts once');
   await b.until(`!document.getElementById('play').hidden`, 'and opens it');
+  await presses('.category', {}, 1, 'a tap on a category counts once');
+  await b.until(`!document.getElementById('board').hidden`, 'and starts it');
   await presses('#left .tile', {}, 1, 'a tap on a tile counts once');
   assert.ok(await b.run(`!!document.querySelector('#left .tile.selected')`));
   await presses('#left .tile', { hold: 1500 }, 1, 'a long press on a tile counts once');

@@ -8,20 +8,31 @@ export const rules = {
 };
 
 // streak: right answers in a row. missed: a mistake was made this round.
-// peak: the most hearts reached so far in this game. lap: times all levels were finished.
+// peak: the most hearts reached so far in this game. lap: times all categories were finished.
+// category: the name of the one being played, or null while picking. done: names of the finished ones.
 export const newGame = () => ({
-  level: 0, lap: 0, health: rules.startHealth, streak: 0, missed: false, peak: rules.startHealth,
+  category: null, done: [], lap: 0, health: rules.startHealth, streak: 0, missed: false, peak: rules.startHealth,
 });
 
 // Saved numbers above this are treated as damaged.
 const SANE_MAX = 9999;
 
-// After the last level a new game begins. Only lap (times finished) carries over.
-export function nextLevel(state, levelCount) {
-  if (state.level + 1 >= levelCount) return { ...newGame(), lap: state.lap + 1 };
-  return { ...nextRound(state), level: state.level + 1 };
+export const pick = (state, category) => ({ ...nextRound(state), category });
+
+// Marks the category as done. Playing one again counts it once, so medals come only from new ones.
+// After the last category a new game begins, with nothing marked. Only lap (times finished) carries over.
+export function finishCategory(state, count) {
+  const isNew = !state.done.includes(state.category);
+  const done = isNew ? [...state.done, state.category] : state.done;
+  const won = done.length >= count;
+  return {
+    state: won ? { ...newGame(), lap: state.lap + 1 } : { ...nextRound(state), category: null, done },
+    finished: done.length,
+    medal: isNew ? medalFor(done.length, count) : null,
+    won,
+  };
 }
-// A medal for each third of the levels. finished counts levels done in this lap.
+// A medal for each third of the categories. finished counts the ones done in this lap.
 export function medalFor(finished, levelCount) {
   if (finished === levelCount) return 'gold';
   if (finished === Math.round(levelCount / 3)) return 'bronze';
@@ -36,7 +47,8 @@ export const nextRound = (state) => ({ ...state, streak: 0, missed: false });
 export function answer(state, correct) {
   if (!correct) {
     const health = state.health - 1;
-    if (health <= 0) return { state: newGame(), event: 'gameover' };
+    // Only the hearts start over: the same category begins again, and finished ones stay finished.
+    if (health <= 0) return { state: { ...newGame(), category: state.category, done: state.done, lap: state.lap }, event: 'gameover' };
     return { state: { ...state, health, streak: 0, missed: true }, event: 'wrong' };
   }
   const streak = state.streak + 1;
@@ -81,18 +93,26 @@ export function dealLevel(items, lookalikes = [], random = Math.random) {
 }
 
 // Saved data may be missing, damaged, or from an older version.
-export function restore(text, levelCount) {
+// Until 2026-12-30 the levels came in a fixed order and only a number was saved: the ones before it are done.
+export function restore(text, levels, placeText = null) {
   try {
     const s = JSON.parse(text);
     const whole = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
     if (
-      s && whole(s.level, 0, SANE_MAX) && whole(s.health, 1, SANE_MAX) &&
+      s && (Array.isArray(s.done) || whole(s.level, 0, SANE_MAX)) && whole(s.health, 1, SANE_MAX) &&
       whole(s.streak, 0, rules.streakForHeart)
     ) {
       const peak = whole(s.peak, s.health, SANE_MAX) ? s.peak : Math.max(s.health, rules.startHealth);
       const lap = whole(s.lap, 0, SANE_MAX) ? s.lap : 0;
-      // Levels may have been removed since this was saved.
-      return { level: Math.min(s.level, levelCount - 1), lap, health: s.health, streak: s.streak, missed: s.missed === true, peak };
+      const names = levels.map((l) => l.name);
+      let { category, done } = s;
+      if (!Array.isArray(done)) {
+        const level = findLevel(placeText, levels, Math.min(s.level, levels.length - 1));
+        category = names[level];
+        done = names.slice(0, level);
+      }
+      // Categories may have been removed since this was saved.
+      return { category: names.includes(category) ? category : null, done: names.filter((n) => done.includes(n)), lap, health: s.health, streak: s.streak, missed: s.missed === true, peak };
     }
   } catch { /* fall through */ }
   return null;
@@ -119,7 +139,7 @@ export function unpackPlace(text, items) {
   return null;
 }
 
-// Levels may be added or moved by an update. Finds the level the saved words belong to.
+// For games saved as a level number. Finds the level the saved words belong to.
 export function findLevel(placeText, levels, level) {
   const fits = (l) => unpackPlace(placeText, l.items) !== null;
   if (fits(levels[level])) return level;

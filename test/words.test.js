@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import {
-  answer, clash, dealLevel, findLevel, medalFor, newGame, nextLevel, nextRound, packPlace, restore, restoreBest, rules, unpackPlace,
+  answer, clash, dealLevel, findLevel, finishCategory, medalFor, newGame, nextRound, packPlace, pick, restore, restoreBest, rules, unpackPlace,
 } from '../public/games/words/rules.js';
 import { levels, lookalikes } from '../public/games/words/words.js';
 
@@ -11,7 +11,7 @@ test('all five right in a round adds a heart and restarts the count', () => {
   const events = [];
   for (let i = 0; i < 5; i++) { const r = answer(s, true); s = r.state; events.push(r.event); }
   assert.deepEqual(events, ['right', 'right', 'right', 'right', 'heart']);
-  assert.deepEqual(s, { level: 0, lap: 0, health: rules.startHealth + 1, streak: 0, missed: false, peak: rules.startHealth + 1 });
+  assert.deepEqual(s, { category: null, done: [], lap: 0, health: rules.startHealth + 1, streak: 0, missed: false, peak: rules.startHealth + 1 });
 });
 
 test('a wrong answer costs a heart and breaks the streak', () => {
@@ -64,9 +64,9 @@ test('one mistake in a round means no heart, even across rounds', () => {
   assert.equal(rules.streakForHeart, rules.pairsPerRound);
 });
 
-test('losing the last heart goes back to level 1 with full starting health', () => {
-  const r = answer({ level: 5, health: 1, streak: 0, peak: 12 }, false);
-  assert.deepEqual(r, { state: newGame(), event: 'gameover' });
+test('losing the last heart starts the category again and keeps the finished ones', () => {
+  const r = answer({ category: 'Food', done: ['Colors'], lap: 1, health: 1, streak: 0, peak: 12 }, false);
+  assert.deepEqual(r, { state: { ...newGame(), category: 'Food', done: ['Colors'], lap: 1 }, event: 'gameover' });
 });
 
 test('sounds found in both words clash', () => {
@@ -92,19 +92,41 @@ for (const level of levels) {
 }
 
 test('damaged or out-of-range saves are ignored', () => {
-  for (const bad of [null, '', '{', '[]', '{"level":-1,"health":3,"streak":0}', '{"level":0,"health":0,"streak":0}']) {
-    assert.equal(restore(bad, levels.length), null);
+  for (const bad of [null, '', '{', '[]', '{"level":-1,"health":3,"streak":0}', '{"done":[],"health":0,"streak":0}', '{"done":"x","health":3,"streak":0}']) {
+    assert.equal(restore(bad, levels), null);
   }
-  assert.deepEqual(restore('{"level":1,"health":8,"streak":2}', levels.length), { level: 1, lap: 0, health: 8, streak: 2, missed: false, peak: 8 });
-  const good = { level: 1, lap: 2, health: 3, streak: 2, missed: true, peak: 10 };
-  assert.deepEqual(restore(JSON.stringify(good), levels.length), good);
+  const good = { category: 'Food', done: ['Colors', 'Fruits'], lap: 2, health: 3, streak: 2, missed: true, peak: 10 };
+  assert.deepEqual(restore(JSON.stringify(good), levels), good);
+  const gone = restore(JSON.stringify({ ...good, category: 'Gone', done: ['Gone', 'Fruits', 'Fruits'] }), levels);
+  assert.deepEqual(gone, { ...good, category: null, done: ['Fruits'] });
 });
 
-test('finishing the last level starts a new game and counts the win', () => {
-  const n = levels.length;
-  const s = nextLevel({ level: n - 1, lap: 0, health: 14, streak: 0, missed: true, peak: 16 }, n);
-  assert.deepEqual(s, { ...newGame(), lap: 1 });
-  assert.equal(nextLevel({ ...s, health: 3 }, n).health, 3);
+test('categories can be done in any order, and a repeat counts once', () => {
+  let s = { ...newGame(), health: 4, peak: 6 };
+  for (const name of ['School', 'Colors', 'School']) s = finishCategory(pick(s, name), levels.length).state;
+  assert.deepEqual(s, { ...newGame(), done: ['School', 'Colors'], health: 4, peak: 6 });
+});
+
+test('medals come only from newly finished categories', () => {
+  const done = levels.slice(0, 5).map((l) => l.name);
+  const sixth = finishCategory({ ...newGame(), done, category: levels[9].name }, levels.length);
+  assert.equal(sixth.medal, 'bronze');
+  assert.equal(finishCategory(pick(sixth.state, levels[0].name), levels.length).medal, null);
+});
+
+test('finishing the last category starts a new game with nothing marked and counts the win', () => {
+  const [last, ...others] = levels.map((l) => l.name);
+  const r = finishCategory({ ...newGame(), done: others, category: last, health: 14, peak: 16 }, levels.length);
+  assert.equal(r.won, true);
+  assert.equal(r.medal, 'gold');
+  assert.deepEqual(r.state, { ...newGame(), lap: 1 });
+});
+
+test('a game saved as a level number keeps its place, and the levels before it are done', () => {
+  const food = levels.findIndex((l) => l.name === 'Food');
+  const place = packPlace(dealLevel(levels[food].items, lookalikes), 0, []);
+  const s = restore('{"level":3,"lap":1,"health":8,"streak":2}', levels, place);
+  assert.deepEqual(s, { category: 'Food', done: levels.slice(0, food).map((l) => l.name), lap: 1, health: 8, streak: 2, missed: false, peak: 8 });
 });
 
 test('a saved game finds its level again after levels are added', () => {
@@ -130,7 +152,7 @@ test('all four seasons are in every Seasons game', () => {
   }
 });
 
-test('medals come after levels 6, 13 and 19', () => {
+test('medals come after 6, 13 and 19 categories', () => {
   assert.equal(levels.length, 19);
   const won = Array.from({ length: 19 }, (_, i) => [i + 1, medalFor(i + 1, 19)]).filter(([, m]) => m);
   assert.deepEqual(won, [[6, 'bronze'], [13, 'silver'], [19, 'gold']]);
@@ -141,8 +163,8 @@ test('medals come after levels 6, 13 and 19', () => {
 });
 
 test('a game saved on a removed level moves to the last level and keeps its hearts', () => {
-  const s = restore('{"level":20,"lap":1,"health":12,"streak":0,"peak":15}', levels.length);
-  assert.equal(s.level, levels.length - 1);
+  const s = restore('{"level":20,"lap":1,"health":12,"streak":0,"peak":15}', levels);
+  assert.equal(s.category, levels.at(-1).name);
   assert.equal(s.health, 12);
 });
 

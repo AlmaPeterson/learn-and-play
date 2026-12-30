@@ -63,7 +63,7 @@ function play(game, fresh = false) {
   remember('play', game);
   document.body.style.background = game.color;
   $('play').dataset.game = game.id;
-  for (const id of ['learn', 'board', 'spell', 'sight', 'reading']) $(id).hidden = true;
+  for (const id of ['learn', 'categories', 'board', 'spell', 'sight', 'reading']) $(id).hidden = true;
   drawCoins();
   showScreen('play'); // first, so the game can measure its tiles
   game.start(shared, fresh);

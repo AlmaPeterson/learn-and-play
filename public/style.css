@@ -79,6 +79,20 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 /* iPads held upright: three rows of games. */
 @media (orientation: portrait) and (min-width: 601px) { .game-card img { height: 11vh; } }
 
+/* Word Match: picking a category. Finished ones are green with a check mark. */
+#categories { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-rows: minmax(min-content, 1fr); gap: 12px; }
+.category { position: relative; padding: 8px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.category img, .category .swatch { height: min(90px, 11vh); max-width: 100%; }
+.category .swatch { aspect-ratio: 1; border-radius: 50%; border: 3px solid #17324d; }
+.category b { font-size: 22px; line-height: 1.1; }
+.category.done { border-color: #17803d; background: #bfeccb; }
+.category.done::after { content: "✓"; position: absolute; top: 6px; right: 6px; width: 38px; height: 38px; border-radius: 50%;
+  background: #17803d; color: #fff; font: bold 28px/38px sans-serif; }
+
+#to-categories svg { display: block; width: 28px; height: 28px; fill: #17603a; }
+@media (min-width: 900px) { #categories { grid-template-columns: repeat(7, 1fr); } .category b { font-size: 19px; } }
+
 /* Level Reading: who is playing, the levels, and the page for grown-ups */
 #reading { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px; }
 .head-button { padding: 8px 20px; min-height: 48px; }
@@ -274,6 +288,11 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   .animals { gap: 6px; }
   .animal { padding: 3px; }
   .animal img { width: 12vw; height: 12vw; }
+  #categories { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .category { padding: 6px 2px; }
+  .category img, .category .swatch { height: 60px; }
+  .category b { font-size: 16px; }
+  .category.done::after { top: 2px; right: 2px; width: 26px; height: 26px; font-size: 18px; line-height: 26px; }
   .child-cards { gap: 10px; }
   .child-card { width: calc(50% - 8px); }
   .reading-star, .reading-star span { height: 24px; background-size: 24px 24px; }
@@ -351,6 +370,10 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   #reading-bar { gap: 2px; }
   #reading-bar::after { font-size: 22px; margin-left: 0; }
   .head-button { padding: 2px 14px; min-height: 44px; border-width: 3px; }
+  #categories { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+  .category img, .category .swatch { height: 52px; }
+  .category b { font-size: 15px; }
+  .category.done::after { top: 2px; right: 2px; width: 26px; height: 26px; font-size: 18px; line-height: 26px; }
   .child-card { width: 150px; padding: 8px; }
   .child-card img, .plus { height: 80px; line-height: 80px; }
   .child-card b { font-size: 20px; }
