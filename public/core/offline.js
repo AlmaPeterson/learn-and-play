@@ -1,10 +1,12 @@
 // Saves the game for offline play and runs the update button.
 const READY = '✓ Ready to play without internet';
+const NEWEST_SHOWS = 4000; // ms that "newest version" stays after a check
 
 export function startOffline(status, button) {
   if (!('serviceWorker' in navigator)) return;
   const workers = navigator.serviceWorker;
   let updating = false;
+  let backToReady = 0; // timer
 
   // Reload once the new version has taken over, but only if someone asked for it.
   workers.addEventListener('controllerchange', () => { if (updating) location.reload(); });
@@ -36,6 +38,7 @@ export function startOffline(status, button) {
   };
 
   async function update(registration) {
+    clearTimeout(backToReady);
     button.disabled = true;
     updating = true;
     status.textContent = 'Checking for updates…';
@@ -47,7 +50,10 @@ export function startOffline(status, button) {
     }
     if (registration.waiting) return useNew(registration.waiting);
     if (registration.installing) status.textContent = 'Getting the new version…';
-    else finish('✓ You have the newest version');
+    else {
+      finish('✓ You have the newest version');
+      backToReady = setTimeout(() => { status.textContent = READY; }, NEWEST_SHOWS);
+    }
   }
 
   status.textContent = 'Getting ready for offline play…';

@@ -48,9 +48,7 @@ function showHome() {
     card.addEventListener('click', () => choose(game));
     return card;
   }));
-  $('playtime').hidden = !flags.playtime;
-  drawStars($('stars'));
-  $('to-show').hidden = !sky.minutes;
+  $('playtime').hidden = !flags.playtime || !sky.minutes;
   $('to-show').textContent = `Fireworks: ${minutesText(sky.minutes)}`;
   showScreen('home');
 }
