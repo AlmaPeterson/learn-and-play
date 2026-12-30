@@ -66,7 +66,7 @@ export default {
   name: 'Special Sounds Spelling',
   image: 'art/spelling/splash.svg',
   color: '#fdf1d6',
-  minuteEachLevel: 'for each sound', // five words to spell is a long level
+  minuteEachLevel: true, // five words to spell is a long level
   progress() { const s = restore(read(PLACE)); return s ? `Sound: ${sounds[s.level].sound}` : ''; },
   record: () => '',
   start(shared, fresh) {

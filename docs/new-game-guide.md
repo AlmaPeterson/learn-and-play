@@ -28,7 +28,7 @@ What the current games taught us. Update this whenever a decision should apply t
 - Only two fingers count at once in the fireworks.
 - Coins for right answers, confetti and a ta-da for each level, and a minute of playtime every 3 levels in any game.
 - Finishing the whole game adds an extra minute.
-- Levels should take about as long as in the other games (6 to 10 matches), so playtime is fair. A much longer level can earn its own minute (`minuteEachLevel: 'for each sound'`, the words shown on the home screen).
+- Levels should take about as long as in the other games (6 to 10 matches), so playtime is fair. A much longer level can earn its own minute (`minuteEachLevel: true`).
 
 **Rights and safety**
 - Art and sounds must be free to use, credited in the README. No worksheet pictures.

@@ -31,7 +31,7 @@ function showHome() {
     name.textContent = game.name;
     const wins = sky.wins[game.id];
     card.append(picture(game.image), name, line('place', game.progress() || 'Play'));
-    const records = [game.minuteEachLevel && flags.playtime && `A minute of fireworks ${game.minuteEachLevel}`, wins && `🏆 Finished: ${wins}`, game.record()].filter(Boolean);
+    const records = [wins && `🏆 Finished: ${wins}`, game.record()].filter(Boolean);
     if (records.length) card.append(line('records', records.join(' · ')));
     card.style.background = game.color;
     card.addEventListener('click', () => choose(game));
