@@ -86,7 +86,7 @@ export function fireworkAt(i) {
 // Lengths are shares of the screen, and times are in seconds.
 export const tricks = {
   ring: { wide: 1.8, weak: 0.5 }, // Its blast reaches far away. how much farther, and how strong out there
-  star: { points: 3, speed: 2.5, size: 0.065, again: 0.3 }, // Touch and drag it to pop 3 things. again: between hits on the same thing
+  star: { speed: 1.2, size: 0.065, again: 0.3, chain: 4 }, // Keep a finger down and it follows, popping what it touches. speed: screens a second. again: between hits on the same thing. chain: then a new chain starts, so it does not pay more and more
   heart: { seconds: 0.45, pull: 0.17, grows: 1.25, biggest: 0.22 }, // Pulls things in, then BOOM. bigger things are not pulled
   crackle: { pops: 5, every: 0.15, size: 0.5 }, // Little pops keep popping. size: next to the first explosion
   willow: { sparks: 5, fall: 0.55 }, // Sparks rain down and pop things

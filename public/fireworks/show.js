@@ -94,7 +94,7 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
   const pokeHit = pokeStrength(sky), explosionHit = blastStrength(sky);
   let width, height, unit, scale;
   let flying = [], blasts = [], taps = [], rings = [], sparks = [], glows = [], words = [];
-  let star = null, spent = null; // the star being dragged, and the finger whose star ran out
+  let star = null; // the star following a finger
   let heard = null, bump = null; // where the song is, and what its beat looks like now
   let coming = []; // fast things about to fly in
   let embers = [], moons = [], waves = []; // for Willow, Saturn and Giant
@@ -190,13 +190,13 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
     const firework = nextFirework(), chain = { links: 0, won: 0, word: null };
     const does = tricksOf(firework);
     if (f) { f.safe = f.age + tricks.star.again; hurt(f, firework, chain, { hit: pokeHit, does, beat: takeBeat(f) }); }
-    // The star comes to any touch, and stays until its points are used or the finger is lifted.
-    if (!star && down.has(finger) && does.includes('star')) star = { finger, firework, chain, x, y, points: tricks.star.points, age: 0 };
+    // The star comes to any touch, and stays until the finger is lifted.
+    if (!star && down.has(finger) && does.includes('star')) star = { finger, firework, chain, x, y, age: 0 };
   }
 
   // chain: everything set off by the same tap. does: the tricks this explosion can do.
   // hit: how hard. A finger, and the star it drags, hit as a poke. Everything else is an explosion.
-  // small: popped by a point of the star, so it does not set off anything else.
+  // small: popped by the star, so it does not set off anything else.
   function hurt(f, firework, chain, { hit = explosionHit, does = [], small = false, beat = null } = {}) {
     f.hp -= hit;
     f.shake = 0.25;
@@ -407,7 +407,7 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
     }
   }
 
-  // The star flies after the finger. Each point can hit one thing.
+  // The star flies after the finger, but only so fast, and pops what it touches.
   function moveStar(dt) {
     const rule = tricks.star, finger = down.get(star.finger);
     star.age += dt;
@@ -418,14 +418,13 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
       star.y += dy * go;
       if (sparks.length < most) sparks.push({ x: star.x, y: star.y, vx: between(-50, 50), vy: between(-50, 50), hue: 48, age: 0, life: 0.5 });
       for (const f of flying) {
-        if (!star.points || !touching(f, star.x, star.y, rule.size * unit * 0.7)) continue;
+        if (!touching(f, star.x, star.y, rule.size * unit * 0.7)) continue;
         f.safe = f.age + rule.again;
-        star.points -= 1;
+        if (star.chain.links >= rule.chain) star.chain = { links: 0, won: 0, word: null, seen: star.chain.seen && new Set() };
         hurt(f, star.firework, star.chain, { hit: pokeHit, small: true, beat: takeBeat(f) });
       }
     }
-    if (finger && star.points && clock < seconds) return;
-    if (finger && !star.points) spent = { finger: star.finger, age: 0 };
+    if (finger && clock < seconds) return;
     // After a quick tap the star was hardly there, so it just goes.
     if (star.age > 0.25) burst(star.x, star.y, unit * 0.12, star.firework, 0.7);
     star = null;
@@ -498,7 +497,6 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
     }
     moveTricks(dt);
     if (star) moveStar(dt);
-    if (spent && (spent.age += dt) && (!down.has(spent.finger) || clock >= seconds)) spent = null;
     // Only what has passed the far side is dropped; the rest of a group may still be on its way in.
     flying = flying.filter((f) => f.gone < 0.9 && (f.vx >= 0 || f.x > -f.size) && (f.vx <= 0 || f.x < width + f.size)
       && (f.vy >= 0 || f.y > -f.size) && (f.vy <= 0 || f.y < height + f.size));
@@ -549,18 +547,19 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
         pen.globalAlpha = 1;
       }
     });
-    say(drags ? 'Drag the star to pop things!' : 'Tap things to blow them up!', height * 0.22, big, '#ffd027');
+    say(drags ? 'Hold and scribble!' : 'Tap things to blow them up!', height * 0.22, big, '#ffd027');
     if (drags) {
       const x = width / 2 + Math.max(-2, Math.min(1, (t - tap) / gap - 1)) * size * 1.25;
-      const points = 3 - Math.max(0, Math.min(3, Math.floor((t - tap) / gap) + 1));
-      if (points) paintStar(x, y, size * 0.4, points, 0);
-      if (t < tap + gap * 2 + 0.3) { pen.fillStyle = '#fff'; pen.font = `${size * 0.6}px sans-serif`; pen.fillText('👆', x, y + size * 0.75); }
+      paintStar(x, y, size * 0.4, 0);
+      pen.fillStyle = '#fff';
+      pen.font = `${size * 0.6}px sans-serif`;
+      pen.fillText('👆', x, y + size * 0.75); // the finger stays down
     } else if (t < tap + 0.3) {
       pen.fillStyle = '#fff';
       pen.font = `${size * 0.6}px sans-serif`;
       pen.fillText('👆', width / 2 - size * 1.25, y + size * (t < tap - 0.15 ? 0.85 : 0.6));
     }
-    if (t > tap + gap * 2 + 0.3) say('3 in a chain!', y + big / 3, big);
+    if (t > tap + gap * 2 + 0.3) say('3 in a chain!', y + (drags ? size * 0.9 + big : big / 3), big);
     pen.font = `bold ${big * 0.8}px "Chalkboard SE", "Comic Neue", sans-serif`;
     const half = pen.measureText('Tap to start').width / 2 + big * 0.6;
     pen.fillStyle = '#17603a';
@@ -685,29 +684,17 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
     if (clock < doubleUntil) { pen.font = 'bold 24px "Chalkboard SE", sans-serif'; pen.fillText(`Double coins! ${Math.ceil(doubleUntil - clock)}`, width / 2, height - (bump ? drumSize() * 2.9 + 24 : 24)); }
   }
 
-  // A star with only the points it can still use, over a faint whole one.
-  function paintStar(x, y, r, points, turn) {
-    const all = tricks.star.points;
+  function paintStar(x, y, r, turn) {
     const at = (n, far) => { const a = n * Math.PI / 5 - Math.PI / 2; return [Math.cos(a) * r * far, Math.sin(a) * r * far]; };
     pen.save();
     pen.globalAlpha = 1;
     pen.translate(x, y);
     pen.rotate(turn);
-    for (const [left, color] of [[5, 'rgba(255,228,92,.35)'], [Math.ceil(points / all * 5), '#ffe45c']]) {
-      pen.fillStyle = color;
-      pen.beginPath();
-      for (let i = 0; i < 5; i++) {
-        if (i < left) pen.lineTo(...at(i * 2, 1));
-        pen.lineTo(...at(i * 2 + 1, 0.5));
-      }
-      pen.closePath();
-      pen.fill();
-    }
-    pen.fillStyle = '#17324d';
-    pen.rotate(-turn);
-    pen.textAlign = 'center';
-    pen.font = `bold ${r * 0.8}px "Chalkboard SE", "Comic Neue", sans-serif`;
-    pen.fillText(points, 0, r * 0.28); // how many more it can pop
+    pen.fillStyle = '#ffe45c';
+    pen.beginPath();
+    for (let i = 0; i < 5; i++) { pen.lineTo(...at(i * 2, 1)); pen.lineTo(...at(i * 2 + 1, 0.5)); }
+    pen.closePath();
+    pen.fill();
     pen.restore();
   }
 
@@ -731,19 +718,7 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
       pen.beginPath(); pen.arc(w.x, w.y, w.r, 0, 7); pen.stroke();
     }
     pen.globalAlpha = 1;
-    if (star) paintStar(star.x, star.y, tricks.star.size * unit, star.points, calm.matches ? 0 : Math.sin(star.age * 5) * 0.3);
-    // Still dragging with no star: show a finger lifting and touching again.
-    const finger = spent && spent.age > 0.4 && down.get(spent.finger);
-    if (!finger) return;
-    const x = Math.max(110, Math.min(width - 110, finger.x)), y = Math.max(170, finger.y - 70);
-    pen.textAlign = 'center';
-    pen.fillStyle = '#fff';
-    pen.font = '52px sans-serif';
-    pen.fillText('👆', x, y - 24 - Math.abs(Math.sin(spent.age * 5)) * 22);
-    pen.font = 'bold 24px "Chalkboard SE", "Comic Neue", sans-serif';
-    pen.lineJoin = 'round'; pen.lineWidth = 6; pen.strokeStyle = '#0a1130';
-    pen.strokeText('Lift and touch again!', x, y + 8);
-    pen.fillText('Lift and touch again!', x, y + 8);
+    if (star) paintStar(star.x, star.y, tricks.star.size * unit, calm.matches ? 0 : Math.sin(star.age * 5) * 0.3);
   }
 
   function step(now) {
