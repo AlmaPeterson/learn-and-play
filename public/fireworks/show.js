@@ -558,16 +558,6 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
       pen.fillText('👆', width / 2 - size * 1.25, y + size * (t < tap - 0.15 ? 0.85 : 0.6));
     }
     if (t > tap + gap * 2 + 0.3) say('3 in a chain!', y + big / 3, big);
-    const small = Math.min(26, width / 22, height / 19);
-    const line = height * 0.63;
-    say('Catch the gold star for double coins', line, small);
-    put('double', width / 2 - pen.measureText('Catch the gold star for double coins').width / 2 - small * 0.8, line - small * 0.35, small * 1.5);
-    say('Big things need more taps', line + small * 1.5, small);
-    const [trick] = sky.using === 'mix' ? [] : tricksOf(fireworkAt(sky.using));
-    // The third line takes turns.
-    if (beat && Math.floor(lesson / (BEAT * 7)) % 2 === 0) say('Pop when the ball lands for more coins!', line + small * 3, small, '#ffd027');
-    else if (trick) say(`Your ${trick}: ${tricks[trick].about}`, line + small * 3, small, '#ffd027');
-    else if (sky.using === 'mix') say('Fireworks can do different tricks!', line + small * 3, small, '#ffd027');
     pen.font = `bold ${big * 0.8}px "Chalkboard SE", "Comic Neue", sans-serif`;
     const half = pen.measureText('Tap to start').width / 2 + big * 0.6;
     pen.fillStyle = '#17603a';

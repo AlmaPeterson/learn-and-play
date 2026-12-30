@@ -82,15 +82,15 @@ export function fireworkAt(i) {
 // What a firework can do, by its shape. Classic has no trick. Only the thing a finger pops does it, not the rest of the chain.
 // Lengths are shares of the screen, and times are in seconds.
 export const tricks = {
-  ring: { about: 'Its blast reaches far away', wide: 1.8, weak: 0.5 }, // how much farther, and how strong out there
-  star: { about: 'Touch and drag it to pop 3 things!', points: 3, speed: 2.5, size: 0.065, again: 0.3 }, // again: between hits on the same thing
-  heart: { about: 'Pulls things in, then BOOM!', seconds: 0.45, pull: 0.17, grows: 1.25, biggest: 0.22 }, // bigger things are not pulled
-  crackle: { about: 'Little pops keep popping!', pops: 5, every: 0.15, size: 0.5 }, // size: next to the first explosion
-  willow: { about: 'Sparks rain down and pop things', sparks: 5, fall: 0.55 },
-  rainbow: { about: 'Extra coins for popping different things' },
-  spiral: { about: 'Spins things until they pop', seconds: 0.8, pull: 0.12, turn: 7 },
-  saturn: { about: 'A moon circles around and pops things', seconds: 2.5, far: 0.2, turn: 6, size: 0.035, hits: 4, again: 0.3, most: 2 }, // most: moons at once
-  giant: { about: 'One huge, slow explosion', seconds: 0.8, grows: 1.7 },
+  ring: { wide: 1.8, weak: 0.5 }, // Its blast reaches far away. how much farther, and how strong out there
+  star: { points: 3, speed: 2.5, size: 0.065, again: 0.3 }, // Touch and drag it to pop 3 things. again: between hits on the same thing
+  heart: { seconds: 0.45, pull: 0.17, grows: 1.25, biggest: 0.22 }, // Pulls things in, then BOOM. bigger things are not pulled
+  crackle: { pops: 5, every: 0.15, size: 0.5 }, // Little pops keep popping. size: next to the first explosion
+  willow: { sparks: 5, fall: 0.55 }, // Sparks rain down and pop things
+  rainbow: {}, // Extra coins for popping different things
+  spiral: { seconds: 0.8, pull: 0.12, turn: 7 }, // Spins things until they pop
+  saturn: { seconds: 2.5, far: 0.2, turn: 6, size: 0.035, hits: 4, again: 0.3, most: 2 }, // A moon circles around and pops things. most: moons at once
+  giant: { seconds: 0.8, grows: 1.7 }, // One huge, slow explosion
 };
 // Fireworks made of two shapes can do both tricks.
 export const tricksOf = ({ shape, inner }) => [...new Set([shape, inner])].filter((s) => tricks[s]);

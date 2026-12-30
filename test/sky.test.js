@@ -118,7 +118,6 @@ test('every firework but Classic has a trick, and mixed fireworks can have two',
   assert.deepEqual(tricksOf(fireworkAt(0)), []);
   for (let i = 1; i < 10; i++) assert.deepEqual(tricksOf(fireworkAt(i)), [fireworkAt(i).shape]);
   for (let i = 10; i < 80; i++) assert.ok(tricksOf(fireworkAt(i)).length, fireworkAt(i).name);
-  for (const trick of Object.values(tricks)) assert.ok(trick.about);
   assert.deepEqual(tricksOf({ shape: 'star', inner: 'heart' }), ['star', 'heart']);
   assert.deepEqual(tricksOf({ shape: 'star', inner: 'star' }), ['star']);
 });
