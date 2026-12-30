@@ -96,7 +96,7 @@ export function keepBeat() {
   song.drummed = at;
   const big = cannons.has(beat);
   // Through the song's own volume, so the drum fades out with it.
-  drum(audio, out, at, big ? 260 : 340, big ? 0.4 : 0.16, DRUM_VOLUME * (big ? 1.5 : 1) / SONG_VOLUME);
+  drum(audio, out, at, big ? 260 : 340, big ? 0.4 : 0.16, DRUM_VOLUME * (big ? 1.1 : 1) / SONG_VOLUME);
 }
 
 // A tone that falls quickly in pitch sounds like a drum. Not too low, or small speakers lose it.
