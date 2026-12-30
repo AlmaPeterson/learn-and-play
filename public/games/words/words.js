@@ -140,7 +140,7 @@ export const levels = [
   flags.beachLevel && {
     name: 'Beach',
     items: [
-      ...pics('crab wave palm-tree bucket shovel sandcastle starfish beach-ball sunglasses swimsuit towel'),
+      ...pics('crab wave palm-tree bucket shovel sandcastle starfish beach-ball sunglasses shorts towel'),
       ...named({ shell: 'reading/shell', umbrella: 'beach-umbrella', 'flip-flops': 'flip-flops' }),
     ],
   },
