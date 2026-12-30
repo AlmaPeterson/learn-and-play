@@ -131,8 +131,9 @@ M['tambourine'] = c(50, 50, 42, '#c98546') + c(50, 50, 32, '#fbf3df') + ''.join(
 PK = '#f58a1f'
 M['pumpkin'] = p('M46 28Q44 14 54 6L62 10Q55 18 56 28Z', '#55a63a') + e(24, 60, 18, 28, PK) + e(76, 60, 18, 28, PK) + e(36, 60, 18, 32, PK) + e(64, 60, 18, 32, PK) + e(50, 60, 16, 34, '#fb9a3c')
 M['truck'] = p('M4 24H62V72H4Z', '#5ba7dd') + p('M62 38H80L95 54V72H62Z', '#e0453a') + p('M68 44H78L86 54H68Z', '#d8f1fb') + ln('M4 62H62', 2.5) + p('M90 60h5v6h-5z', '#fbd434') + ''.join(c(x, 74, 10, '#434957') + c(x, 74, 4, '#d5dae2') for x in (20, 44, 78))
-# The same school bus as in Level Reading (draw_reading_art.py).
+# The same school bus and open box as in Level Reading (draw_reading_art.py).
 M['bus'] = p('M4 22Q4 16 10 16H74Q80 16 80 22V44H92Q97 45 97 52V76H4Z', '#fbb516') + ''.join(p(f'M{x} 26h14v16h-14z', '#cfeaf8') for x in (10, 28, 46)) + p('M64 26H76V72H64Z', '#cfeaf8') + ln('M4 52H64M4 60H64', 3) + c(24, 78, 10, '#4b4f57') + c(24, 78, 3.5, '#fff') + c(80, 78, 10, '#4b4f57') + c(80, 78, 3.5, '#fff') + c(94, 60, 2.5, '#fff')
+M['box'] = p('M14 42L50 30L86 42L50 56Z', '#8a5a2b') + p('M14 42L50 56V96L14 80Z', '#d9a05a') + p('M86 42L50 56V96L86 80Z', '#c08c4c') + p('M14 42L50 56L36 66L2 52Z', '#eec48a') + p('M86 42L50 56L64 66L98 52Z', '#eec48a') + p('M14 42L50 30L40 14L6 26Z', '#eec48a') + p('M86 42L50 30L60 14L94 26Z', '#eec48a')
 
 for medal, rim, face in (('bronze', '#a8622a', '#d98f4e'), ('silver', '#9aa3ad', '#dde2e8'), ('gold', '#e0a21b', '#fbd434')):
     M[f'medal-{medal}'] = p('M20 2H42L58 40L42 48Z', '#d9402f') + p('M80 2H58L42 40L58 48Z', '#3a7fd0') + c(50, 66, 31, rim) + c(50, 66, 23, face) + star(50, 67, 15, '#fff')
