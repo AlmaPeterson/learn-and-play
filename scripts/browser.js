@@ -34,6 +34,8 @@ export async function openBrowser(name, home, debug) {
     open: async () => { await send('Page.navigate', { url: home }); await sleep(400); },
     press: (what) => run(`(() => { const el = document.querySelector(${JSON.stringify(what)}); if (!el || el.closest('[hidden]')) throw new Error('not there: ${what.replace(/'/g, '"')}'); el.click(); })()`),
     mouse: async (type, x, y) => send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 }),
+    // type: touchStart, touchMove or touchEnd. points: every finger still down, as { x, y, id }.
+    touch: (type, points = []) => send('Input.dispatchTouchEvent', { type, touchPoints: points }),
     until: async (code, what, tries = 80) => {
       for (let i = 0; i < tries; i++) { if (await run(code).catch(() => false)) return console.log(`✓ ${name}: ${what}`); await sleep(100); }
       throw new Error(`Did not happen: ${what}. The page says: ${await run('document.body.innerText')}`);

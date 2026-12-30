@@ -3,6 +3,7 @@
 import { endDrag } from './core/board.js';
 import { playSound, startConfetti } from './core/feedback.js';
 import { startOffline } from './core/offline.js';
+import { easyPresses } from './core/press.js';
 import { stayInGame } from './core/stay.js';
 import { read, testing, write } from './core/storage.js';
 import { $, overlayOpen, picture, showOverlay, showScreen } from './core/ui.js';
@@ -106,6 +107,7 @@ function comeBack(text) {
 
 // ---- start ----
 stayInGame();
+easyPresses();
 // back is the game to return to, or null for the home screen.
 setUpFireworks({
   leave: leaveGame,

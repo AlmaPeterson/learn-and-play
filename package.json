@@ -8,7 +8,8 @@
     "build": "node scripts/make-reading-words.js && node scripts/make-precache.js",
     "test": "node --test",
     "check": "node scripts/check-reading.js",
-    "check-offline": "node scripts/check-offline.js"
+    "check-offline": "node scripts/check-offline.js",
+    "check-press": "node scripts/check-press.js"
   },
   "engines": { "node": ">=22" }
 }

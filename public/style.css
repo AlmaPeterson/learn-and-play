@@ -10,6 +10,9 @@ button {
   font: inherit; color: inherit; background: #fff; border: 4px solid #8fb4cc;
   border-radius: 20px; touch-action: manipulation; cursor: pointer;
 }
+button.pressed { filter: brightness(.85); } /* shows a finger that holds that the button feels it */
+/* No scrolling from these, so a finger that slides a little still presses them. */
+header button, .big, #overlay-second, #to-show, #shop-home, #stop, #spell-picture { touch-action: none; }
 button:focus-visible { outline: 5px solid #17324d; outline-offset: 3px; }
 .big { background: #17603a; border-color: #17603a; color: #fff; font-size: 32px; padding: 16px 48px; }
 .screen {
@@ -44,6 +47,9 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 #count { font-size: 30px; font-weight: bold; min-width: 1.3em; text-align: right; }
 #update { font-size: 20px; padding: 8px 24px; min-height: 48px; }
 #update.ready { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+/* While updating, the button is the progress bar. --done is how much is saved. */
+#update.updating { min-width: min(320px, 80vw); border-color: #1d4ed8; color: #17324d; cursor: default; font-variant-numeric: tabular-nums;
+  background: linear-gradient(#a9c5ff, #a9c5ff) no-repeat 0 0 / var(--done, 0%) 100% #fff; transition: background-size .2s; }
 #message { min-height: 40px; margin: 8px 0; text-align: center; font-size: 28px; }
 
 #board { position: relative; flex: 1; min-height: 0; display: flex; justify-content: space-between;

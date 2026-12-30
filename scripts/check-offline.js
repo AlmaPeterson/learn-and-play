@@ -26,6 +26,29 @@ async function comesBack(b, site, how) {
 }
 
 const parts = {
+  async progress(b, site) {
+    site.version = 2;
+    site.slow = true;
+    await b.run(`window.seen = []; new MutationObserver(() => { const el = document.getElementById('update'); seen.push(parseInt(el.textContent.replace(/\\D/g, '') || -1)); sessionStorage.seen = JSON.stringify(seen); }).observe(document.getElementById('update'), { childList: true })`);
+    await b.press('#update');
+    await b.until(`document.querySelector('#update.updating:disabled')?.textContent.startsWith('Updating…')`, 'the button becomes a progress bar');
+    await b.until(`parseInt(document.querySelector('#update.updating').style.getPropertyValue('--done')) > 20`, 'the bar fills');
+    if (process.env.PICTURE) await b.picture(process.env.PICTURE);
+    await b.until(`!window.seen && ${status(READY)}`, 'the new version opens', 300);
+    const seen = JSON.parse(await b.run('sessionStorage.seen')).filter((n) => n >= 0);
+    assert.ok(seen.length > 20 && seen.every((n, i) => !i || n >= seen[i - 1]) && seen.at(-1) === 100, `goes up to 100: ${seen}`);
+    assert.equal(await b.run(`document.getElementById('update').textContent`), 'Check for updates');
+  },
+  async failedUpdate(b, site) {
+    site.version = 2;
+    site.broken = true;
+    await b.press('#update');
+    await b.until(status('did not finish'), 'a failed update says so', 200);
+    assert.equal(await b.run(`document.getElementById('update').textContent`), 'Check for updates');
+    assert.equal(await b.run(`document.getElementById('update').disabled`), false);
+    await b.open();
+    await b.until(status(READY), 'and the old version still works');
+  },
   some: (b, site) => comesBack(b, site, lose),
   everything: (b, site) => comesBack(b, site, loseAll),
   async noInternet(b, site) {
@@ -53,10 +76,15 @@ const parts = {
 
 const done = await Promise.all(Object.entries(parts).map(async ([name, part], i) => {
   const [port, debug] = [8551 + i, 8571 + i];
-  const site = { version: 1, away: false };
+  const site = { version: 1, away: false, slow: false, broken: false };
   const server = await serve(port, {
     folder: '/learn-and-play',
-    before: (request) => { if (site.away) request.socket.destroy(); return site.away; },
+    before: (request, response) => {
+      if (site.away) request.socket.destroy();
+      if (site.broken && request.url.endsWith('zebra.svg')) { response.writeHead(500).end(); return true; }
+      return site.away;
+    },
+    wait: () => (site.slow ? 20 : 0),
     change: (path, body) => (site.version === 2 && path === '/precache.js' ? String(body).replace(/"version": "/, '"version": "new') : body),
   });
   site.stop = () => { server.closeAllConnections(); server.close(); };

@@ -1,9 +1,10 @@
 // Two columns of tiles to connect, by tapping or dragging. Any matching game can use it.
 // A choice is { side: 'left' or 'right', item, tile }.
 import { flags } from '../flags.js';
+import { cancelPress } from './press.js';
 import { $, overlayOpen } from './ui.js';
 
-const DRAG_DISTANCE = 10; // fingers wobble, so a small movement still counts as a tap
+const DRAG_DISTANCE = 16; // fingers wobble, more so when they hold, so a small movement still counts as a tap
 let onConnect = () => {};
 let onTouch = () => {};
 let selected = null;
@@ -99,6 +100,7 @@ function moveDrag(event) {
   if (!drag.moved) {
     if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < DRAG_DISTANCE) return;
     drag.moved = true;
+    cancelPress(drag.id);
     drag.choice.tile.classList.add('selected');
     onTouch(drag.choice);
   }

@@ -1,7 +1,8 @@
 // Picks a tile up and drops it on a place. A small slip of the finger still counts as a tap.
 import { flags } from '../flags.js';
+import { cancelPress } from './press.js';
 
-const DRAG_DISTANCE = 10; // fingers wobble
+const DRAG_DISTANCE = 16; // fingers wobble, more so when they hold
 let drag = null; // { el, id, x, y, moved, ...what the game gave }
 let ignoreClicksUntil = 0;
 
@@ -22,6 +23,7 @@ function move(event) {
   if (!drag.moved) {
     if (Math.hypot(x, y) < DRAG_DISTANCE) return;
     drag.moved = true;
+    cancelPress(drag.id);
     drag.el.classList.add('dragging');
     drag.lift();
   }

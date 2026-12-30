@@ -5,6 +5,7 @@ What the current games taught us. Update this whenever a decision should apply t
 ## Rules for every game
 **Playing**
 - Tapping and dragging both work. Small finger slips count as taps.
+- Children hold buttons instead of tapping. A long press, or a finger that slides a little, counts when it is lifted (`core/press.js` does this for every `<button>`).
 - Children press everything at the edges of the screen. The app fills the screen, and if it closes anyway, opening it offers the same spot. So save after every right answer, not only after a level.
 - "Keep going" returns to where the child was, and leaving cannot be used to gain anything.
 - Never two fair answers in one round. Position and color never give the answer away.

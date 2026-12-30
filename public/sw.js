@@ -5,9 +5,28 @@ const CACHE = PREFIX + self.PRECACHE.version;
 
 self.addEventListener('install', (event) => {
   // All or nothing: if one file fails, the old version stays in use.
-  event.waitUntil(caches.open(CACHE).then((cache) =>
-    cache.addAll(self.PRECACHE.files.map((f) => new Request(f, { cache: 'reload' })))));
+  event.waitUntil(saveAll().catch(async (error) => {
+    await caches.delete(CACHE);
+    throw error;
+  }));
 });
+
+// Tells the open pages how far it is, for the progress bar.
+async function saveAll() {
+  const { files } = self.PRECACHE;
+  const cache = await caches.open(CACHE);
+  const pages = await self.clients.matchAll({ includeUncontrolled: true });
+  let saved = 0;
+  let told = -1;
+  await Promise.all(files.map(async (f) => {
+    await cache.add(new Request(f, { cache: 'reload' }));
+    saved += 1;
+    const percent = Math.floor(saved / files.length * 100);
+    if (percent === told) return;
+    told = percent;
+    for (const page of pages) page.postMessage({ updated: percent });
+  }));
+}
 
 // Sent when someone taps the update button.
 self.addEventListener('message', (event) => {
