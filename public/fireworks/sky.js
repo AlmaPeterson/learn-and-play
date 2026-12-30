@@ -10,10 +10,14 @@ export const skyRules = {
   pace: 1.5, // how fast everything moves
   rush: 0.5, // how much faster by the end of the minute
   climb: 0.06, // how much faster in each higher zone, up to 10 zones
+  warning: 1, // seconds a picture shows at the edge before something fast flies in
 };
+// The zooming rocket comes to every zone. In seconds: the first one, the wait between them, and how long it takes to cross.
+export const zoomRules = { first: [6, 9], every: [13, 19], crosses: 1.1 };
 
 // coins and hits are for the first zone a thing appears in. size is a share of the screen.
 // hits is how many pokes it takes at first. leaves: flies out of the explosion, so no animal is hurt.
+// warns: so fast that a picture shows where it will come in. oneTap: never gets tougher.
 export const things = {
   balloon: { zone: 0, coins: 1, hits: 1, size: 0.13, speed: 0.1 },
   kite: { zone: 0, coins: 2, hits: 1, size: 0.14, speed: 0.16 },
@@ -21,14 +25,15 @@ export const things = {
   cloud: { zone: 2, coins: 3, hits: 4, size: 0.2, speed: 0.1 },
   plane: { zone: 2, coins: 4, hits: 4, size: 0.15, speed: 0.3 },
   helicopter: { zone: 3, coins: 5, hits: 5, size: 0.15, speed: 0.16 },
-  rocket: { zone: 4, coins: 6, hits: 6, size: 0.15, speed: 0.34 },
+  rocket: { zone: 4, coins: 6, hits: 6, size: 0.15, speed: 0.34, warns: true },
   satellite: { zone: 4, coins: 5, hits: 5, size: 0.13, speed: 0.13 },
   ufo: { zone: 5, coins: 14, hits: 12, size: 0.16, speed: 0.28 },
   moon: { zone: 5, coins: 20, hits: 20, size: 0.34, speed: 0.1 },
   planet: { zone: 6, coins: 16, hits: 20, size: 0.25, speed: 0.13 },
-  comet: { zone: 6, coins: 9, hits: 8, size: 0.14, speed: 0.42 },
+  comet: { zone: 6, coins: 9, hits: 8, size: 0.14, speed: 0.42, warns: true },
   star: { zone: 4, coins: 4, hits: 3, size: 0.1, speed: 0.12 },
   galaxy: { zone: 8, coins: 28, hits: 36, size: 0.3, speed: 0.1 },
+  zoomer: { zone: 0, coins: 8, hits: 1, size: 0.15, warns: true, oneTap: true }, // its speed is in zoomRules
 };
 
 const zones = [
@@ -46,7 +51,7 @@ const deepSpace = ['galaxy', 'planet', 'planet', 'star', 'comet', 'ufo', 'rocket
 export const zoneAt = (n) => zones[n] || { name: `Galaxy ${n - zones.length + 1}`, has: deepSpace };
 
 export const coinsFor = (kind, zone) => Math.round(things[kind].coins * 1.3 ** Math.max(0, zone - things[kind].zone));
-export const hitsFor = (kind, zone) => Math.ceil(things[kind].hits * 1.2 ** Math.max(0, zone - things[kind].zone));
+export const hitsFor = (kind, zone) => things[kind].oneTap ? 1 : Math.ceil(things[kind].hits * 1.2 ** Math.max(0, zone - things[kind].zone));
 
 const SIZE_TOP = 25; // explosions would fill the screen after this
 export const upgrades = {

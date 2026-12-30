@@ -90,8 +90,19 @@ function galaxy(pen, n) {
   disc(pen, 0, 0, 13, '#fff');
 }
 
+// Light behind things when the sky bumps with the song.
+function glow(pen, color) {
+  const light = pen.createRadialGradient(0, 0, 20, 0, 0, 100);
+  light.addColorStop(0, `rgba(${color},.95)`);
+  light.addColorStop(0.55, `rgba(${color},.55)`);
+  light.addColorStop(1, `rgba(${color},0)`);
+  pen.fillStyle = light;
+  pen.fillRect(-100, -100, 200, 200);
+}
+
 // Returns a canvas, or null while a picture is still loading.
 export function sprite(kind, look = 0) {
+  if (kind === 'zoomer') return sprite('rocket');
   const key = `${kind}${look}`;
   if (painted.has(key)) return painted.get(key);
   let out;
@@ -107,6 +118,7 @@ export function sprite(kind, look = 0) {
     if (kind === 'moon') moon(pen);
     if (kind === 'planet') planet(pen, look);
     if (kind === 'galaxy') galaxy(pen, look);
+    if (kind === 'glow') glow(pen, look ? '255,208,39' : '255,255,255');
     out = c;
   }
   painted.set(key, out);

@@ -143,3 +143,27 @@ export function coin(big = false) {
   note(audio, audio.destination, big ? 88 : 83, lastCoin, 0.1, 'triangle', 0.16);
   note(audio, audio.destination, big ? 95 : 88, lastCoin + 0.07, 0.25, 'triangle', 0.16);
 }
+
+let lastWhoosh = 0;
+// Rushing air that rises as something fast comes near. The usual fast things share one every few seconds,
+// because constant whooshing would not be noticed. big: the zooming rocket, which always has one.
+export function whoosh(big = false) {
+  const audio = getAudio();
+  if (!audio || (!big && audio.currentTime - lastWhoosh < 5)) return;
+  const now = lastWhoosh = audio.currentTime;
+  const source = audio.createBufferSource();
+  const filter = audio.createBiquadFilter();
+  const gain = audio.createGain();
+  source.buffer = hiss(audio);
+  source.loop = true;
+  filter.type = 'bandpass';
+  filter.Q.value = 2;
+  filter.frequency.setValueAtTime(300, now);
+  filter.frequency.exponentialRampToValueAtTime(2200, now + 1);
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(big ? 0.16 : 0.07, now + 0.9);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
+  source.connect(filter).connect(gain).connect(audio.destination);
+  source.start(now);
+  source.stop(now + 1.45);
+}

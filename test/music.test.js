@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BEAT, cannons, chordAt, lines, nextRing, noteFor, notesAt, onBeat, ringBeats, tune, waitForPulse, windowLight } from '../public/fireworks/music.js';
+import { BEAT, bonusBeats, bonusNow, bumpAt, cannons, chordAt, lines, nextBonus, noteFor, notesAt, onBeat, tune, waitForPulse, windowLight } from '../public/fireworks/music.js';
 
 const at = (beat) => (beat + 0.01) * BEAT;
 
@@ -55,15 +55,15 @@ test('the tune is the same as in the recording', () => {
   assert.ok(tune.every((n) => n.key >= 58 && n.key <= 89));
 });
 
-test('rings close on main notes and cannons, never too close together', () => {
-  for (let i = 1; i < ringBeats.length; i++) {
-    const gap = ringBeats[i] - ringBeats[i - 1];
-    assert.ok(gap >= 2 && gap <= 3, `${ringBeats[i - 1]} to ${ringBeats[i]}`);
+test('bonus beats are main notes and cannons, never too close together', () => {
+  for (let i = 1; i < bonusBeats.length; i++) {
+    const gap = bonusBeats[i] - bonusBeats[i - 1];
+    assert.ok(gap >= 2 && gap <= 3, `${bonusBeats[i - 1]} to ${bonusBeats[i]}`);
   }
-  for (const beat of [7, 11, 15, 19, 47, 58, 91, 102]) assert.ok(ringBeats.includes(beat), `beat ${beat}`);
-  assert.equal(nextRing(0), ringBeats[0]);
-  assert.equal(nextRing(ringBeats[3] * BEAT), ringBeats[4]);
-  assert.equal(nextRing(103 * BEAT), null);
+  for (const beat of [7, 11, 15, 19, 47, 58, 91, 102]) assert.ok(bonusBeats.includes(beat), `beat ${beat}`);
+  assert.equal(nextBonus(0), bonusBeats[0]);
+  assert.equal(nextBonus(bonusBeats[3] * BEAT), bonusBeats[4]);
+  assert.equal(nextBonus(103 * BEAT), null);
 });
 
 test('notes show one beat early, and light up when they sound', () => {
@@ -86,7 +86,22 @@ test('a tap a little early or late is on the beat', () => {
   assert.deepEqual([-0.4, -0.2, 0, 0.2, 0.4].map((off) => onBeat(10, 10 * BEAT + off)), [false, true, true, true, false]);
 });
 
-test('gold rings match the cannons in the recording', () => {
+test('the sky is biggest on each bonus beat, and still in between', () => {
+  for (const beat of bonusBeats) {
+    const size = (off) => bumpAt(beat * BEAT + off).size;
+    assert.ok(size(0) > 0.99 && size(-0.01) > 0.9, `beat ${beat}`);
+    assert.ok(size(-0.3) < size(-0.1) && size(0.1) < size(0));
+    assert.equal(size(-0.7), 0);
+    assert.equal(size(0.3), 0);
+    assert.equal(bumpAt(beat * BEAT - 0.1).gold, cannons.has(beat));
+    assert.equal(bumpAt(beat * BEAT + 0.1).gold, cannons.has(beat));
+    assert.equal(bonusNow(beat * BEAT - 0.1), beat);
+    assert.equal(bonusNow(beat * BEAT + 0.4), null);
+  }
+  assert.equal(bumpAt(0).size, 0);
+});
+
+test('gold bumps match the cannons in the recording', () => {
   const song = readFileSync(new URL('../scripts/make_song.py', import.meta.url), 'utf8');
   const bars = [...song.match(/^FINALE = \[([\s\S]*?)^\]/m)[1].matchAll(/\(([\d, ]+)\)\),$/gm)].map((m) => m[1].split(',').map(Number));
   assert.equal(bars.length, 6);

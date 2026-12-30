@@ -139,3 +139,10 @@ test('a rainbow pays double for each new kind of thing after the first', () => {
   const seen = new Set();
   assert.deepEqual(['kite0', 'kite0', 'balloon1', 'balloon2', 'balloon1'].map((kind) => rainbowBonus(3, seen, kind)), [0, 0, 3, 3, 0]);
 });
+
+test('the zooming rocket pops with one tap in every zone, and the fastest things warn', () => {
+  for (const zone of [0, 5, 30]) assert.equal(hitsFor('zoomer', zone), 1);
+  assert.ok(coinsFor('zoomer', 5) > coinsFor('zoomer', 0));
+  const fastest = Object.values(things).filter((t) => t.speed > 0.3);
+  assert.ok(fastest.length && fastest.every((t) => t.warns));
+});

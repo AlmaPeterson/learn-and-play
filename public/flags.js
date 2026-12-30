@@ -7,7 +7,9 @@ export const flags = {
   sightGame: true,
   // Shared by every game
   playtime: true, // coins, the firework game and saved minutes
-  beatRings: true, // rings in the firework game that close in time with the song
+  beatBonus: true, // the firework sky bumps with the song, and a tap on the beat is worth more
+  fastWarnings: true, // a picture at the edge before something fast flies in
+  zoomingRocket: true, // a rare, very fast rocket worth many coins
   skySong: true, // stars for the tune and windows for the drums, behind the fireworks
   dragToConnect: true,
   sounds: true,
