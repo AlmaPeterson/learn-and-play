@@ -221,3 +221,61 @@ whisk | a kitchen whisk
 thick | a thick book, with arrows
 chest | a treasure chest
 not with: ship sub, ship dock, shop bag, shed hut, shut mat, fish cod, wish well, hush lip, hush sip, chin lip, chip dip, chick hen, chick duck, chick quack, chop cut, chop ax, bath tub, bath wet, bath kid, path hill, moth bug, moth buzz, math quiz, math six, math ten, whisk mix, chest box, thin thick, dish pan, wish kid
+
+[Blends with l and s]
+flag | a red flag on a pole
+clock | a clock
+block | a toy block with a letter
+plug | an electric plug
+plum | a purple plum with a leaf
+
+sled | a wooden sled on snow
+slug | a slug
+clap | two hands clapping
+clam | a clam with a pearl
+cliff | a steep cliff by the sea
+
+stop | a red stop sign with a hand on it
+step | a foot going up stairs
+stick | a stick from a tree
+swim | someone swimming
+glass | a glass of water
+
+nest | a bird's nest
+vest | an orange safety vest
+desk | a school desk
+mask | a costume mask
+fist | a closed fist
+
+skip | a child skipping with a rope
+spill | a carton of juice tipped over
+spin | an ice skater spinning
+smell | a nose smelling a flower
+snack | popcorn and a cookie
+not with: block box, block brick, plum fig, clam shell, cliff hill, stop hush, stick log, stick whip, swim wet, swim bath, swim kid, swim tub, glass cup, glass mug, glass jug, glass sip, spill cup, spill glass, spill jug, spill mud, nest egg, fist hit, skip hop, skip run, skip jog, skip kid, skip cut, spin top, spin run, smell bud, snack chip, snack dish, snack bag, slug bug, vest vet
+
+[Blends with r]
+crab | a red crab
+drum | a drum with sticks
+frog | a green frog
+truck | a truck
+crib | a baby's crib
+
+brick | one red brick
+brush | a hairbrush
+dress | a pretty dress
+grass | tall green grass
+trap | a mouse trap with cheese
+
+track | a train track
+trash | a pile of trash
+drip | a dripping faucet
+grin | a face with a big grin
+cross | a wooden cross
+
+grill | a barbecue grill with smoke
+crack | an egg with a crack in it
+drop | a drop of water
+drill | a power drill
+trip | someone tripping over a rock
+not with: drum tap, truck van, truck bus, truck cab, crib bed, crib cot, crib nap, brick rock, dress doll, trap rat, trash bin, trash can, trash bag, trash sack, trash mud, drip wet, drip drop, grin nod, grin hum, crack egg, crack nest, drill gun, trip fell, trip run, trip jog, trip man, trip rock, trip kick, grass hill

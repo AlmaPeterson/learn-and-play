@@ -64,6 +64,11 @@ const parts = {
     await head(b, 'Levels');
     await pick(b, 'sh, th, ch, wh');
     await b.until(`${wordsLeft}.sort().join() === 'shed,shell,ship,shop,shut' && [...document.querySelectorAll('#right img')].every((i) => i.naturalWidth > 0)`, 'sh, th, ch and wh can be picked');
+    for (const [page, first] of [['Blends with l and s', 'block,clock,flag,plug,plum'], ['Blends with r', 'crab,crib,drum,frog,truck']]) {
+      await head(b, 'Levels');
+      await pick(b, page);
+      await b.until(`${wordsLeft}.sort().join() === '${first}' && [...document.querySelectorAll('#right img')].every((i) => i.naturalWidth > 0)`, `${page} can be picked`);
+    }
     await head(b, 'Levels');
     await pick(b, 'All mixed');
     await b.until(`${wordsLeft}.length === 5 && ${text('Level 1 mixed')}`, 'and all mixed');

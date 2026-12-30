@@ -39,11 +39,11 @@ test('the words are up to date, and each has a picture and recordings', async ()
 test('there are 8 levels, and every page with words is in one', () => {
   assert.equal(levels.length, 8);
   for (const page of Object.keys(pages)) assert.ok(findPage(page), page);
-  assert.equal(findPage('Blends with r'), null); // not made yet
+  assert.equal(findPage('Long a'), null); // not made yet
 });
 
 test('the other short vowel words can be learned too, and all mixed', () => {
-  for (const [page, count] of [['Short o', 26], ['Short i', 25], ['Short u', 25], ['Short e', 22], ['ck, qu', 20], ['sh, th, ch, wh', 24], ['Level 1 mixed', 170]]) {
+  for (const [page, count] of [['Short o', 26], ['Short i', 25], ['Short u', 25], ['Short e', 22], ['ck, qu', 20], ['sh, th, ch, wh', 24], ['Blends with l and s', 25], ['Blends with r', 20], ['Level 1 mixed', 215]]) {
     const words = findPage(page).sets.flat();
     assert.equal(words.length, count);
     let progress = startPage(newProgress(), page, dice());

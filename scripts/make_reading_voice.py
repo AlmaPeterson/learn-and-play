@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'public' / 'voice'
 RATE = 24000
 LOUDNESS = 10 ** (-18.6 / 20)  # the same as the other words
-SAME = {'chick': {'chic'}, 'shed': {'shedd'}, 'chop': {'chopp'}, 'path': {'pathe'}, 'sack': {'sac'}, 'dock': {'doc'}, 'pack': {'pac'}, 'tack': {'tac'}, 'lock': {'loch', 'locke'}, 'wed': {'wedd'}, 'red': {'read'}, 'ten': {'10'}, 'jet': {'jett'}, 'gem': {'jem'}, 'sun': {'son'}, 'bun': {'bunn'}, 'bud': {'budd'}, 'buzz': {'buz'}, 'six': {'6'}, 'fin': {'finn'}, 'mitt': {'mit'}, 'cot': {'caught'}, 'ax': {'axe', 'acts'}, 'mat': {'matt'}, 'tap': {'tapp'}, 'ram': {'rahm'}, 'wag': {'wagg'}, 'lap': {'lapp'}}
+SAME = {'plum': {'plumb'}, 'grill': {'grille'}, 'chick': {'chic'}, 'shed': {'shedd'}, 'chop': {'chopp'}, 'path': {'pathe'}, 'sack': {'sac'}, 'dock': {'doc'}, 'pack': {'pac'}, 'tack': {'tac'}, 'lock': {'loch', 'locke'}, 'wed': {'wedd'}, 'red': {'read'}, 'ten': {'10'}, 'jet': {'jett'}, 'gem': {'jem'}, 'sun': {'son'}, 'bun': {'bunn'}, 'bud': {'budd'}, 'buzz': {'buz'}, 'six': {'6'}, 'fin': {'finn'}, 'mitt': {'mit'}, 'cot': {'caught'}, 'ax': {'axe', 'acts'}, 'mat': {'matt'}, 'tap': {'tapp'}, 'ram': {'rahm'}, 'wag': {'wagg'}, 'lap': {'lapp'}}
 # A few words only come out clearly when the sounds are spelled out for the voice. Short vowels only, so far.
 SOUNDS = {'a': 'ˈæ', 'e': 'ˈɛ', 'i': 'ˈɪ', 'o': 'ˈɑ', 'u': 'ˈʌ', 'c': 'k', 'j': 'ʤ', 'r': 'ɹ', 'x': 'ks', 'g': 'ɡ', 'y': 'j'}
 sounds = lambda word: ''.join(SOUNDS.get(letter, letter) for letter in re.sub(r'(.)\1', r'\1', word.replace('ck', 'k').replace('qu', 'kw').replace('sh', 'ʃ').replace('ch', 'ʧ').replace('th', 'θ').replace('wh', 'w')))
