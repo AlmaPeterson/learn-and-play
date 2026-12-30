@@ -7,7 +7,7 @@ Owner: Alma Peterson. Purpose and scope: [docs/brief.md](docs/brief.md).
 - **Word Match:** pick one of 19 categories, such as fruits, animals and the beach, match its words to pictures, and hear each word. Finished categories turn green with a check mark. Mistakes cost hearts, perfect rounds earn them.
 - **Special Sounds Spelling:** see and hear a word, then drag its letters into order. Five words for each of 18 sounds (br, spl, squ...), and a minute of fireworks after each sound.
 - **Sight Words:** drag three words into their sentences, hear them read, then spell the words and hear them sounded out. The first 100 sight words in 34 sets, easy ones first. Every 3 sets (9 words) earn a minute of fireworks.
-- **Level Reading:** match words to pictures, starting with short vowels. A grown-up says which level to play. Each child has a name, and a page for grown-ups shows their speed and missed words. Ten words earn a star, and five stars a minute of fireworks. So far: all of level 1, short vowels.
+- **Level Reading:** match words to pictures, starting with short vowels. A grown-up says which level to play. Each child has a name, and a page for grown-ups shows their speed and missed words. Five words earn a star, and five stars a minute of fireworks. So far: all of level 1, short vowels.
 
 ## Run and test
 Needs Node 22+ and Python 3. There is nothing to install.

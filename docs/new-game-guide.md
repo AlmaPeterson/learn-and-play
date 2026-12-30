@@ -19,6 +19,7 @@ What the current games taught us. Update this whenever a decision should apply t
 
 **Words, pictures and sound**
 - Children do not read explanations. Show it with pictures, stars or movement, and keep any instruction to one short line.
+- Pictures are colorful. Body parts all have the same light skin color, not flat emoji yellow (`scripts/body_art.py`).
 - Show whole words, not first letters or short forms (hamburger, airplane). Teaching letters is the exception.
 - Never rely on color or sound alone; add a mark or words. Respect Reduce Motion.
 - A letter says its name, then its sound, then the word ("bee, b, bear"). Leave out the word when it would give the answer away. The sound matches the start of the picture's name.
@@ -32,7 +33,7 @@ What the current games taught us. Update this whenever a decision should apply t
 - Coins for right answers, confetti and a ta-da for each level, and a minute of playtime every 3 levels in any game.
 - Finishing the whole game adds an extra minute.
 - Levels should take about as long as in the other games (6 to 10 matches), so playtime is fair. A much longer level can earn its own minute (`minuteEachLevel: true`).
-- A game without levels can earn by right answers instead (Level Reading: 10 words fill a star, 5 stars earn a minute).
+- A game without levels can earn by right answers instead (Level Reading: 5 words fill a star, 5 stars earn a minute).
 
 **Rights and safety**
 - Art and sounds must be free to use, credited in the README. No worksheet pictures.

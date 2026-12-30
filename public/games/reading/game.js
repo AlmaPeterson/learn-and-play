@@ -1,5 +1,5 @@
 // Level Reading: a grown-up says which level to play, and the child matches words to pictures, round after round.
-// Ten words earn a star, and five stars earn a minute of fireworks.
+// Five words earn a star, and five stars earn a minute of fireworks.
 import { drawBoard, drawLines, endDrag, findChoice, finishPair, markWrong } from '../../core/board.js';
 import { playSound, startConfetti } from '../../core/feedback.js';
 import { $, picture, say } from '../../core/ui.js';

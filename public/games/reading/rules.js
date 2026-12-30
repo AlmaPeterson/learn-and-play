@@ -4,7 +4,7 @@ import { notTogether } from './words.js';
 
 export const rules = {
   pairs: 5, // words in a round
-  wordsPerStar: 10,
+  wordsPerStar: 5,
   stars: 5, // for a minute of fireworks
   longest: 15, // seconds. A match never counts as slower than this, so a break does not spoil a child's speed
   comeBack: 2, // a missed word comes back more often until it was right this many times

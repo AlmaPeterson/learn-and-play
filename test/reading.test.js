@@ -107,24 +107,25 @@ test('a missed word needs two clean tries in later rounds', () => {
   again(); assert.equal(progress.words.cat.again, 0);
 });
 
-test('ten words earn a star, and five stars a minute of fireworks', () => {
+test('five words earn a star, and five stars a minute of fireworks', () => {
   let progress = startPage(newProgress(), A, dice()), earned = 0, words = 0, stars = 0;
   while (!earned) {
     for (const word of progress.round.words) { progress = answer(progress, word, true, 3, DAY); words += 1; stars += newStar(progress) ? 1 : 0; }
     ({ earned, progress } = finishRound(progress));
     progress = startPage(progress, A, dice(words));
   }
-  assert.deepEqual([words, stars, progress.count], [50, 5, 0]);
-  assert.deepEqual(starsOf({ count: 23 }), [1, 1, 0.3, 0, 0].map((n, i) => (i === 2 ? 23 / 10 - 2 : n)));
+  assert.deepEqual([words, stars, progress.count], [25, 5, 0]);
+  assert.deepEqual(starsOf({ count: 13 }), [1, 1, 13 / 5 - 2, 0, 0]);
   progress = answer(progress, progress.round.words[0], false, 3, DAY); // a mistake earns nothing
   assert.equal(progress.count, 0);
   assert.equal(newStar(progress), false);
 });
 
 test('learning time saved before there were stars is not lost', () => {
-  assert.equal(restore('{"learned":90}').count, 25);
-  assert.equal(restore('{"learned":500}').count, 50);
+  assert.equal(restore('{"learned":90}').count, 12);
+  assert.equal(restore('{"learned":500}').count, 25);
   assert.equal(restore('{"count":7,"learned":90}').count, 7);
+  assert.equal(restore('{"count":49}').count, 49); // from when a star took ten words
 });
 
 test('the last pair says nothing about speed', () => {

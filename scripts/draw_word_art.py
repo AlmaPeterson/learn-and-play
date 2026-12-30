@@ -2,6 +2,8 @@
 import math
 from pathlib import Path
 
+from body_art import B
+
 OUT = Path(__file__).resolve().parent.parent / 'public' / 'art'
 INK = '#222'
 S = f'stroke="{INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"'
@@ -169,4 +171,5 @@ def write(name, body, box='-2 -2 104 104'):
 for name, body in A.items(): write(f'animal-{name}', body)
 for name, body in H.items(): write(f'hero-{name}', body)
 for name, body in M.items(): write(name, body)
+for name in 'hand ear foot muscle eye nose tooth bone brain mouth'.split(): write(name, B[name])
 for n in range(1, 11): write(f'count-{n}', apples(n), '0 0 200 90')

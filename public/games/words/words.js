@@ -146,10 +146,7 @@ export const levels = [
   },
   {
     name: 'My body',
-    items: [
-      ...pics('hand ear foot muscle eye nose tooth bone brain'),
-      { word: 'mouth', art: 'lips' },
-    ],
+    items: pics('hand ear foot muscle eye nose tooth bone brain mouth'),
   },
   flags.biggerWordsLevel && {
     name: 'Bigger words',
