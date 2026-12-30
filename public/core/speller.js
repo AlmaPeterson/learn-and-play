@@ -3,9 +3,10 @@ import { draggable, stopDrag } from './drag.js';
 import { playSound } from './feedback.js';
 import { check, scramble } from './letters.js';
 import { $, overlayOpen, say } from './ui.js';
-import { hush, sayWord } from './voice.js';
+import { hush, sayWord, soundOut } from './voice.js';
 
 const MISSES_FOR_HELP = 2;
+const LONGEST = 10000; // ms to wait for a word to be sounded out, even if a recording does not load
 let word = '';
 let show = null; // what the game gave to spell()
 let tiles = []; // { letter, el, home, slot: number or null, fixed }
@@ -18,11 +19,12 @@ const inSlot = (i) => tiles.find((t) => t.slot === i);
 
 // clue: what to show above the letters. blue: how many letters at the start are blue.
 // introduce(): what to say while the whole word is shown, instead of just the word.
-// done(clueButton): the word was spelled right.
-export function spell({ word: next, clue, blue = 0, introduce = () => sayWord(next), done }) {
+// sounds: [{ letters, files }], to sound the word out once it is spelled, lighting up the letters.
+// done(clueButton, heard): the word was spelled right. heard: a promise for when it has been sounded out, never if the child left.
+export function spell({ word: next, clue, blue = 0, introduce = () => sayWord(next), sounds = null, done }) {
   stopSpelling();
   word = next;
-  show = { clue, blue, introduce, done };
+  show = { clue, blue, introduce, sounds, done };
   misses = 0;
   $('spell').hidden = false;
   $('spell-picture').onclick = () => {
@@ -133,9 +135,9 @@ function checkWord() {
   if (right.every(Boolean)) {
     say(`Yes! You spelled ${word}!`);
     playSound('right');
-    sayWord(word, 0.35);
     $('spell-button').onclick = null;
-    show.done($('spell-picture'));
+    if (!show.sounds) sayWord(word, 0.35);
+    show.done($('spell-picture'), show.sounds && readAloud(show.sounds));
     return;
   }
   misses += 1;
@@ -149,4 +151,19 @@ function checkWord() {
     busy = false;
     sayWord(word);
   }, 900);
+}
+
+// Each sound lights up its letters as it is said. Then the whole word is said, and lights up from the first letter to the last.
+function readAloud(sounds) {
+  const parts = sounds.flatMap(({ letters }, part) => [...letters].map(() => part)); // the part each letter belongs to
+  const light = (now, reading) => parts.forEach((part, slot) => inSlot(slot).el.classList.toggle('now', reading ? part <= now : part === now));
+  return new Promise((resolve) => {
+    const longest = setTimeout(() => { hush(); resolve(); }, LONGEST);
+    timer = longest; // stopSpelling() stops it
+    soundOut(word, 0.6, light, sounds.map(({ files }) => files)).then((seconds) => {
+      if (seconds === null || timer !== longest) return;
+      clearTimeout(longest);
+      timer = setTimeout(resolve, Math.max(1700, seconds * 1000 + 500));
+    });
+  });
 }

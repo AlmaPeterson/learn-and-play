@@ -29,7 +29,7 @@ jam | a jar of strawberry jam
 sad | a crying face
 mad | an angry red face
 dad | a father holding his child's hand
-pad | a notepad with a spiral
+pad | a drawing pad with a sun, a house and a crayon
 ram | a ram with curly horns
 
 ax | an ax in a log

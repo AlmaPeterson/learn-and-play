@@ -22,12 +22,17 @@ def om(name, x=-2, y=-2, size=104, t=0):
 
 blade = lambda t: turn(p('M50 40Q38 34 40 20Q44 11 56 13Q66 18 50 40Z', '#7cc4ee'), t, 50, 40)
 SKIN, HAIR = '#fcea2b', '#7a4a1c'
-P = {name: om(name) for name in ('cat', 'rat', 'can', 'pan', 'van', 'man', 'cap', 'sad', 'mad', 'dad', 'pad', 'ram', 'gas', 'hat')}
+P = {name: om(name) for name in ('cat', 'rat', 'can', 'pan', 'van', 'man', 'cap', 'sad', 'mad', 'dad', 'ram', 'gas', 'hat')}
 P |= {
     'bat': turn(p('M45 94H55L54 66Q62 40 61 18Q60 5 50 5Q40 5 39 18Q38 40 46 66Z', '#d99a4e') + p('M46 68H54L55 90H45Z', '#4b4f57') + e(50, 93, 8, 4, '#d99a4e') + ln('M46 20Q45 34 48 48', 2.5, '#f3c98a'), 38) + c(20, 24, 13, '#fff') + ln('M12 17Q18 24 13 32M28 16Q22 24 27 32', 2, '#d22f27'),
     'mat': om('door', 6, -8, 88) + p('M14 74H86L97 95H3Z', '#c98546') + ln('M22 80H78M17 88H83', 3, '#7a4a1c') + ln('M10 95v4M22 95v4M34 95v4M46 95v4M58 95v4M70 95v4M82 95v4M92 95v4', 2.5),
     'fan': p('M45 66H55V88H45Z', '#9aa3ad') + p('M26 88Q50 78 74 88V94H26Z', '#4b4f57') + c(50, 40, 35, '#eef6fb') + ''.join(blade(t) for t in (0, 120, 240)) + ''.join(ln(f'M50 40L{50 + 35 * math.cos(a):.1f} {40 + 35 * math.sin(a):.1f}', 1, '#8b98a5') for a in [i * math.pi / 6 for i in range(12)]) + c(50, 40, 7, '#d22f27'),
     'map': p('M6 22L35 12L65 22L94 12V80L65 90L35 80L6 90Z', '#f7e3b0') + p('M35 12L65 22V90L35 80Z', '#ecd08c') + ln('M16 74Q22 52 38 58T58 44', 3.5, '#8a5a2b').replace('/>', ' stroke-dasharray="5 7"/>') + ln('M66 30L82 46M82 28L66 48', 6, '#d22f27') + p('M14 40l7 -12l7 12z', '#5c9e31'),
+    # A drawing pad with a child's sun and house on it, and a crayon.
+    'pad': p('M12 18H80V96H12Z', '#3a8fd6') + p('M8 12H76V90H8Z', '#fff') + p('M8 12H76V24H8Z', '#3a8fd6') + ''.join(ln(f'M{x} 5V17', 4) for x in range(17, 72, 10))
+        + '<circle cx="24" cy="40" r="6" fill="#fbb516"/>' + ln('M24 30V28M24 50V52M14 40H12M34 40H36M17 33L15 31M31 33L33 31M17 47L15 49M31 47L33 49', 2.5, '#fbb516')
+        + ln('M34 80V62H58V80ZM30 63L46 48L62 63', 3.5, '#d22f27') + ln('M43 80V71H49V80', 2.5, '#d22f27') + ln('M14 82Q18 78 22 82T30 82M62 82Q66 78 70 82', 3, '#5c9e31')
+        + turn(p('M67 40H81V80H67Z', '#7b3f98') + p('M67 80H81L76 92H72Z', '#7b3f98') + ln('M67 48H81M67 73H81', 2.5), 24, 74, 65),
     'nap': p('M2 24H11V94H2ZM89 50H98V94H89Z', '#8a5a2b') + p('M11 76H89V88H11Z', '#d99a4e') + p('M11 66H89V77H11Z', '#fff') + p('M12 67Q8 54 18 54H38Q46 56 46 67Z', '#fff')
         + turn(c(34, 46, 18, SKIN) + p('M15 50Q12 25 34 25Q56 25 53 50Q50 38 40 34Q30 42 19 40Q16 44 15 50Z', HAIR) + ln('M23 48Q26.5 51.500 30 48M38 48Q41.500 51.500 45 48', 2.5) + ln('M31 56Q34 59 37 56', 2.5), -62, 34, 46)
         + p('M46 77Q44 62 52 58Q62 44 74 50Q89 52 89 66V77Z', '#3a8fd6') + p('M46 77Q44 62 52 58L60 61Q54 66 55 77Z', '#a9d8f5')

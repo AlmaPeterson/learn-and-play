@@ -7,6 +7,7 @@ import { $, overlayOpen, picture, say } from '../../core/ui.js';
 import { hush, saySentence, sayWord, voiceOn } from '../../core/voice.js';
 import { allPlaced, fill, itemsOf, newGame, next, place, restore, shuffle, STARS, starsFor, wordToSpell } from './rules.js';
 import { sets } from './sentences.js';
+import { soundsOf } from './sounds.js';
 
 const PLACE = 'sight-place';
 let app = null;
@@ -158,7 +159,7 @@ function wait(on) {
   $('sight-words').classList.toggle('waiting', on);
 }
 
-// ---- spelling, the same as in Special Sounds Spelling ----
+// ---- spelling, as in Special Sounds Spelling, and then the word is sounded out ----
 function showSpelling() {
   $('sight').hidden = true;
   drawProgress();
@@ -169,31 +170,33 @@ function showSpelling() {
   spell({
     word: wordToSpell(state),
     clue,
-    done(tile) {
+    sounds: soundsOf(wordToSpell(state)),
+    done(tile, heard) {
       app.rightAnswer(tile);
       const { event, state: after } = next(state);
-      passed(event, after, 1700);
+      passed(event, after, heard);
     },
   });
 }
 
-function passed(event, after, delay) {
+// Saved right away. The next word or the message waits until the word has been sounded out.
+function passed(event, after, heard) {
   const items = itemsOf(state);
   save(after);
-  if (event === 'word') { timer = setTimeout(showSpelling, delay); return; }
+  if (event === 'word') { heard.then(showSpelling); return; }
   drawStars(STARS);
   const won = event === 'finished';
   const earned = app.finishLevel(won);
   $('play').inert = true;
   const list = (set) => set.map((item) => item.word).join(', ');
-  timer = setTimeout(() => app.celebrate({
+  heard.then(() => app.celebrate({
     earned,
     won,
     image: won ? 'art/letters/trophy.svg' : items.at(-1).art,
     title: won ? 'You know them all!' : `You know ${items.length} more words!`,
     text: won ? 'You learned 100 sight words!' : `You learned: ${list(items)}.`,
     next: 'Next words',
-  }), delay);
+  }));
 }
 
 export default {
@@ -223,6 +226,6 @@ export default {
     hush();
     busy = true;
     const { event, state: after } = next({ ...state, spelled: itemsOf(state).length - 1 });
-    passed(event, after, 0);
+    passed(event, after, Promise.resolve());
   },
 };

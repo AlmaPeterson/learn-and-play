@@ -67,3 +67,16 @@ test('the exact place is saved, and damaged saves are ignored', () => {
     { set: 2, placed: [words[0]], spelled: 1 }, { set: 2, placed: words, spelled: 3 }, { set: 2, spelled: 0 }, newGame()];
   for (const text of [null, '', '{', ...bad.map((b) => JSON.stringify(b))]) assert.equal(restore(text), null, text);
 });
+
+test('every word can be sounded out, letter for letter, with recordings that exist', async () => {
+  globalThis.window ||= { addEventListener() {} };
+  const { soundsOf } = await import('../public/games/sight/sounds.js');
+  for (const word of FIRST_100) {
+    const parts = soundsOf(word);
+    assert.ok(parts, word);
+    assert.equal(parts.map((p) => p.letters).join(''), word);
+    for (const file of parts.flatMap((p) => p.files)) assert.ok(existsSync(new URL(`../public/voice/${file}.mp3`, import.meta.url)), `${word}: ${file}`);
+  }
+  assert.deepEqual(soundsOf('said').map((p) => p.files), [['sound-s'], ['sound-e'], ['sound-d']]);
+  assert.deepEqual(soundsOf('one').map((p) => p.files), [['sound-w', 'sound-u'], ['sound-n']]);
+});

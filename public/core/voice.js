@@ -62,12 +62,14 @@ export const soundParts = (word) => word.match(/ck|qu|wh|sh|ch|th|(.)\1|./g);
 export const soundFiles = (word) => soundParts(word).map((part) => soundFile(PAIRS[part] || part[0]));
 // "c ... a ... t ... cat". started(i, false) is called as each part of soundParts begins.
 // While the whole word is said, started(i, true) goes through the parts again, evenly spread over the word.
-export function soundOut(word, delay = 0, started = null) {
-  const files = soundFiles(word);
+// sounds: for words that do not sound like their letters, the recordings of each part, such as [['sound-w', 'sound-u'], ['sound-n']] for one.
+export function soundOut(word, delay = 0, started = null, sounds = soundFiles(word).map((file) => [file])) {
+  const files = sounds.flat();
+  const partOf = sounds.flatMap((list, part) => list.map(() => part));
   return play([...files, wordFile(word)], delay, started && ((i, seconds) => {
-    if (i < files.length) { started(i, false); return; }
+    if (i < files.length) { started(partOf[i], false); return; }
     started(0, true);
-    for (let n = 1; n < files.length; n++) cues.push(setTimeout(() => started(n, true), (seconds * 1000 * n) / files.length));
+    for (let n = 1; n < sounds.length; n++) cues.push(setTimeout(() => started(n, true), (seconds * 1000 * n) / sounds.length));
   }));
 }
 // "B, R, says br, in ... brown"
