@@ -19,7 +19,10 @@ function playRound(progress, seconds = 3, random = dice(7), day = DAY) {
   return { ...result, progress: startPage(result.progress, progress.page, random) };
 }
 
-test('the words are up to date, and each has a picture and recordings', () => {
+test('the words are up to date, and each has a picture and recordings', async () => {
+  globalThis.window = { addEventListener() {} }; // just enough of a browser to load the voice
+  const { soundFiles } = await import('../public/core/voice.js');
+  assert.deepEqual(['quack', 'doll', 'ax'].map(soundFiles), [['sound-q', 'sound-a', 'sound-k'], ['sound-d', 'sound-o', 'sound-l'], ['sound-a', 'sound-x']]);
   assert.equal(readFileSync(target, 'utf8'), render());
   assert.equal(all.length, 28);
   assert.equal(new Set(all).size, all.length);
@@ -27,7 +30,7 @@ test('the words are up to date, and each has a picture and recordings', () => {
   for (const word of Object.values(pages).flat(2)) {
     there(`art/reading/${word}.svg`);
     there(`voice/word-${word}.mp3`);
-    for (const letter of word) there(`voice/sound-${letter}.mp3`);
+    for (const file of soundFiles(word)) there(`voice/${file}.mp3`);
   }
   for (const set of Object.values(pages).flat()) for (const a of set) for (const b of set) assert.ok(a === b || !clash(a, b), `${a} and ${b} cannot be in one set`);
   for (const pair of notTogether) assert.ok(pair.length === 2 && pair.every((w) => Object.values(pages).flat(2).includes(w)), pair.join());
@@ -36,11 +39,11 @@ test('the words are up to date, and each has a picture and recordings', () => {
 test('there are 8 levels, and every page with words is in one', () => {
   assert.equal(levels.length, 8);
   for (const page of Object.keys(pages)) assert.ok(findPage(page), page);
-  assert.equal(findPage('ck, qu'), null); // not made yet
+  assert.equal(findPage('sh, th, ch, wh'), null); // not made yet
 });
 
 test('the other short vowel words can be learned too, and all mixed', () => {
-  for (const [page, count] of [['Short o', 26], ['Short i', 25], ['Short u', 25], ['Short e', 22], ['Level 1 mixed', 126]]) {
+  for (const [page, count] of [['Short o', 26], ['Short i', 25], ['Short u', 25], ['Short e', 22], ['ck, qu', 20], ['Level 1 mixed', 146]]) {
     const words = findPage(page).sets.flat();
     assert.equal(words.length, count);
     let progress = startPage(newProgress(), page, dice());

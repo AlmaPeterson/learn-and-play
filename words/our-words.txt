@@ -164,3 +164,29 @@ pet | a hand petting a cat
 egg | an egg
 yes | a green check mark and a thumbs up
 not with: men man, men cop, men tug, men dad, vet dog, vet pup, vet wag, vet man, vet men, vet pet, pet cat, pet lap, beg dog, beg pup, beg wag, beg sit, beg pet, beg vet, ten dot, red dot, wed man, wed men, wed mom, wed dad, wed hug, fell run, fell jog, fell man, yes nod, yes up, yell mad, yell sob, wet kid, wet sad, bed nap, bed cot, egg pan
+
+[ck, qu]
+duck | a duck
+sock | a striped sock
+rock | a big gray rock
+lock | a gold lock
+back | a child seen from behind, with an arrow to the back
+
+kick | a foot kicking a ball
+lick | a tongue licking an ice cream cone
+sick | a sick face with a thermometer
+pick | a hand picking an apple from a tree
+neck | a giraffe, with an arrow to its long neck
+
+deck | a deck of cards
+sack | a brown cloth sack tied with string
+tack | a thumbtack stuck in a note
+puck | a hockey stick and a puck
+dock | a wooden dock on a lake, with a boat
+
+quack | a duck with its bill open, quacking
+quick | a cheetah running fast
+quiz | a school paper with check marks and A+
+quill | a feather pen with ink
+pack | a backpack
+not with: duck quack, back pack, back kid, sack bag, pack bag, sack pack, tack pin, sick sad, sick hot, sick sob, quick run, quick jog, quick jet, quiz yes, quiz pad, quill pen, kick leg, tack pad, cat quick
