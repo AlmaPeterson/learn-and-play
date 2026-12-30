@@ -21,7 +21,7 @@ OUT = ROOT / 'public' / 'voice'
 RATE = 24000
 LOUDNESS = 10 ** (-18.6 / 20)  # the same as the other words
 # Said the way they sound in a sentence. The recognizer cannot judge these two alone.
-# The "a" in use was made apart from this: 'lˈɪsən. ˈʌ.' at speed 0.6, with "Listen." cut off, for a longer and steadier "uh". Keep that file.
+# The "a" and "the" in use were made apart from this: 'lˈɪsən. ˈʌ.' and 'lˈɪsən. ðˈʌ.' at speed 0.6, with "Listen." cut off, for a steadier "uh". Keep those files.
 SOUNDS = {'a': 'ʌ', 'the': 'ðʌ'}
 # The voice leaves off the T of these when they are said alone, so they get the T of "not".
 NEEDS_T = ('it', 'at', 'sit')

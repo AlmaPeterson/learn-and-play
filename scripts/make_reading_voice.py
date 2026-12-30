@@ -3,7 +3,7 @@ Each word is tried a few ways until a speech recognizer hears it right. Files th
 again, delete it first. Needs ffmpeg, and kokoro-v1.0.onnx and voices-v1.0.bin in one folder, from
 https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
 Run: uv run --python 3.12 --with kokoro-onnx --with faster-whisper scripts/make_reading_voice.py FOLDER [0/3]"""
-# doll was made louder toward its end by hand, because the l faded away. Keep that file.
+# doll, fell, shell, quill, spill, drill and grill were made louder toward the end by hand, because the l faded away. Keep those files.
 import re
 import subprocess
 import sys
