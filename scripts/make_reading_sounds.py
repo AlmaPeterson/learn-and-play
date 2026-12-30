@@ -1,5 +1,5 @@
 """Makes the sounds of sh, ch and th for Level Reading: the start of a slow syllable by Kokoro's "Michael", cut before the vowel.
-wh is said with the w recording. Two choices of each go to FOLDER, to pick by ear.
+wh is said with the w recording. Two choices of each go to FOLDER. The owner picked sh 1, ch 2 and th 1 by ear.
 Run: uv run --python 3.12 --with kokoro-onnx scripts/make_reading_sounds.py MODELS FOLDER"""
 import subprocess
 import sys
