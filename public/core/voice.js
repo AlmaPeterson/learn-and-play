@@ -57,7 +57,7 @@ export const soundOut = (word, delay = 0) => play([...[...word.replace(/(.)\1/g,
 export const sayBlendAndWord = (sound, word) => play([blendFile(sound), wordFile(word)]);
 export const saySentence = (text, delay = 0) => play([sentenceFile(text)], delay);
 // "bee ... b ... bear" for each [letter, word]
-export const sayLetterAndWord = (...pairs) => play(pairs.flatMap(([l, w]) => [nameFile(l), soundFile(l), wordFile(w)]));
+export const sayLetterAndWord = (pairs, delay = 0) => play(pairs.flatMap(([l, w]) => [nameFile(l), soundFile(l), wordFile(w)]), delay);
 
 // iPads mute web sounds in silent mode. Hearing the words is the point of these games, so play them anyway.
 export function voiceOn(on) {

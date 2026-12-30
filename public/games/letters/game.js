@@ -8,6 +8,7 @@ import { alphabet, animals, artFor } from './letters.js';
 import { answer, deal, levels, newGame, restore } from './rules.js';
 
 const LEVEL = 'letters-level', PLACE = 'letters-place';
+const PAUSE = 1300; // the shortest wait before the next round or message
 let app = null;
 let state = newGame();
 let timer = null;
@@ -18,7 +19,7 @@ function save() {
 }
 const names = (level) => levels[level].join(' ');
 const isFor = (letter) => `${letter} is for ${animals[letter]}`;
-const sayWithAnimal = (...letters) => sayLetterAndWord(...letters.map((l) => [l, animals[l]]));
+const sayWithAnimal = (letters, delay) => sayLetterAndWord(letters.map((l) => [l, animals[l]]), delay);
 const both = (letter) => `${letter}${letter.toLowerCase()}`;
 
 function drawProgress() {
@@ -54,11 +55,11 @@ function resume() {
     const name = document.createElement('span');
     name.textContent = animals[letter];
     card.append(big, picture(artFor(letter)), name);
-    card.addEventListener('click', () => sayWithAnimal(letter));
+    card.addEventListener('click', () => sayWithAnimal([letter]));
     return card;
   }));
   $('ready').onclick = startRound;
-  sayWithAnimal(...levels[state.level]);
+  sayWithAnimal(levels[state.level]);
 }
 
 function startRound() {
@@ -98,7 +99,7 @@ function connect(letter, animal) {
     markWrong(letter, animal);
     $('play').inert = true;
     timer = setTimeout(() => {
-      sayWithAnimal(letter.item);
+      sayWithAnimal([letter.item]);
       // Show the right answer, so a mistake teaches something.
       app.message({
         image: artFor(letter.item),
@@ -113,25 +114,37 @@ function connect(letter, animal) {
   join(letter, animal);
   say(`Yes! ${isFor(letter.item)}`);
   playSound('right');
+  const spoken = sayWithAnimal([letter.item], 0.35); // just after the right-answer sound starts
   app.rightAnswer(animal.tile);
   if (result.event === 'right') return;
-  if (result.event === 'round') { timer = setTimeout(startRound, 1300); return; }
-  passed(result.event === 'finished', learned);
+  if (result.event === 'round') return afterWords(spoken, startRound);
+  passed(result.event === 'finished', learned, spoken);
+}
+
+// Goes on when the letter, sound and word have been said. Without sound, after a moment.
+function afterWords(spoken, next) {
+  const go = () => { hush(); next(); };
+  timer = setTimeout(go, PAUSE);
+  spoken.then((seconds) => {
+    if (seconds === null) return; // something else was said, or the child left
+    clearTimeout(timer);
+    timer = setTimeout(go, Math.max(PAUSE, seconds * 1000));
+  });
 }
 
 // Saved right away, so leaving before the message loses nothing.
-function passed(won, learned) {
+function passed(won, learned, spoken = Promise.resolve(0)) {
   save();
   const earned = app.finishLevel(won);
   $('play').inert = true;
-  timer = setTimeout(() => app.celebrate({
+  afterWords(spoken, () => app.celebrate({
     earned,
     won,
     image: won ? 'art/letters/trophy.svg' : artFor(learned[0]),
     title: won ? 'You know your ABCs!' : `You know ${learned.join(' ')}!`,
     text: won ? 'You matched every letter from A to Z!' : `Next: ${names(state.level)}.`,
     next: 'Next letters',
-  }), 1300);
+  }));
 }
 
 export default {
