@@ -19,12 +19,14 @@ export function picture(src) {
 
 export const overlayOpen = () => !$('overlay').hidden;
 
-// A message with one button, or two if second is given. Each button is { text, run }.
-export function showOverlay({ title, text = '', image = '', first, second = null }) {
+// A message with one button, or two if second is given. Each button is { text, run }. stars(el) draws a row of stars under the text.
+export function showOverlay({ title, text = '', image = '', stars = null, first, second = null }) {
   $('overlay-picture').hidden = !image;
   if (image) $('overlay-picture').src = image;
   $('overlay-title').textContent = title;
   $('overlay-text').textContent = text;
+  $('overlay-stars').hidden = !stars;
+  if (stars) stars($('overlay-stars'));
   const set = (id, button) => {
     $(id).hidden = !button;
     if (!button) return;

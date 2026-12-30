@@ -18,6 +18,12 @@ let stopShow = null;
 const saveSky = (next) => { sky = next; write(SKY, JSON.stringify(sky)); };
 const levelsText = (n) => `${n} more ${n === 1 ? 'level' : 'levels'}`;
 
+// How close the next minute of fireworks is, without words. Screen readers say it.
+function drawStars(el) {
+  el.textContent = '⭐'.repeat(sky.steps) + '☆'.repeat(levelsToGo(sky));
+  el.setAttribute('aria-label', `${levelsText(levelsToGo(sky))} to earn a minute of fireworks`);
+}
+
 // ---- home ----
 function showHome() {
   leaveGame();
@@ -38,9 +44,7 @@ function showHome() {
     return card;
   }));
   $('playtime').hidden = !flags.playtime;
-  const stars = '⭐'.repeat(sky.steps) + '☆'.repeat(levelsToGo(sky));
-  $('stars').textContent = stars;
-  $('stars').setAttribute('aria-label', `${levelsText(levelsToGo(sky))} to earn a minute of fireworks`);
+  drawStars($('stars'));
   $('to-show').hidden = !sky.minutes;
   $('to-show').textContent = `Fireworks: ${minutesText(sky.minutes)}`;
   showScreen('home');
@@ -98,8 +102,7 @@ const shared = {
     startConfetti();
     playSound('tada');
     if (!earned) {
-      const more = flags.playtime ? ` ${levelsText(levelsToGo(sky))} to playtime!` : '';
-      return showOverlay({ title, image, text: text + more, first: { text: won ? 'Hooray!' : next, run: go } });
+      return showOverlay({ title, image, text, stars: flags.playtime && drawStars, first: { text: won ? 'Hooray!' : next, run: go } });
     }
     prepareShow();
     loadSong();
@@ -107,7 +110,7 @@ const shared = {
     showOverlay({
       title,
       image,
-      text: `${text} You earned ${minutesText(earned)} of fireworks!${sky.minutes > earned ? ` With what you saved, you have ${sky.minutes}.` : ''} Play now, or save it for a longer turn later.`,
+      text: `${text} You earned ${minutesText(earned)} of fireworks!${sky.minutes > earned ? ` With what you saved, you have ${sky.minutes}.` : ''}`,
       first: { text: `Play now: ${minutesText(sky.minutes)}`, run: () => openShop(won ? null : game) },
       second: { text: 'Save it for later', run: go },
     });
@@ -153,8 +156,7 @@ function openShop(game = null) {
   prepareShow();
   loadSong();
   showScreen('shop');
-  const pay = sky.up.answers ? `${short(answerCoins(sky.up.answers))} coins` : 'a coin';
-  $('shop-result').textContent = `Every right answer gives you ${pay}.`;
+  $('shop-result').textContent = '';
   $('shop-play').textContent = `Play fireworks: ${minutesText(sky.minutes)}`;
   $('shop-play').onclick = () => startShow(game);
   $('shop-home').textContent = game ? 'Keep going' : 'Home';
@@ -163,7 +165,7 @@ function openShop(game = null) {
   $('shop-list').scrollTop = 0;
 }
 
-// message: what the child just got, in plain words.
+// message: what the child just got, for screen readers. Everyone else sees the new level and hears a coin.
 function bought(next, message) {
   saveSky(next);
   if (!message) return;
@@ -184,15 +186,14 @@ function startShow(game = null) {
     minutes,
     onBegin: () => startSong({ minutes }),
     onMinute: (coins) => saveSky(spendMinute(sky, coins)),
-    onDone: ({ coins, hits, begun }) => {
+    onDone: ({ coins, begun }) => {
       stopShow = null;
       if (!begun || sky.minutes) stopSong(); // stopped early
       if (!begun) return openShop(game);
       const record = oldBest > 0 && sky.best > oldBest ? ' Your best minute yet!' : '';
-      const left = sky.minutes ? ` You still have ${minutesText(sky.minutes)}.` : '';
       showOverlay({
         title: 'Great fireworks!',
-        text: `You blew up ${hits} ${hits === 1 ? 'thing' : 'things'} and got ${short(coins)} coins!${record}${left} Save your coins for your next fireworks!`,
+        text: `You got ${short(coins)} ${coins === 1 ? 'coin' : 'coins'}!${record}`,
         first: { text: game ? 'Keep going' : 'Home', run: () => (game ? play(game) : showHome()) },
       });
       // The button waits a second, so a child still tapping at the sky does not miss the score.

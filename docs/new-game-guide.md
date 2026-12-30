@@ -16,6 +16,7 @@ What the current games taught us. Update this whenever a decision should apply t
 - Nothing gets hurt: animals fly away.
 
 **Words, pictures and sound**
+- Children do not read explanations. Show it with pictures, stars or movement, and keep any instruction to one short line.
 - Show whole words, not first letters or short forms (hamburger, airplane). Teaching letters is the exception.
 - Never rely on color or sound alone; add a mark or words. Respect Reduce Motion.
 - A letter says its name, then its sound, then the word ("bee, b, bear"). Leave out the word when it would give the answer away. The sound matches the start of the picture's name.
