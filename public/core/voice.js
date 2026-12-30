@@ -51,6 +51,8 @@ async function play(names, delay = 0) {
 // "bee ... b"
 export const sayLetter = (letter) => play([nameFile(letter), soundFile(letter)]);
 export const sayWord = (word, delay = 0) => play([wordFile(word)], delay);
+// "c ... a ... t ... cat". The two letters at the end of doll make one sound.
+export const soundOut = (word, delay = 0) => play([...[...word.replace(/(.)\1/g, '$1')].map(soundFile), wordFile(word)], delay);
 // "B, R, says br, in ... brown"
 export const sayBlendAndWord = (sound, word) => play([blendFile(sound), wordFile(word)]);
 export const saySentence = (text, delay = 0) => play([sentenceFile(text)], delay);

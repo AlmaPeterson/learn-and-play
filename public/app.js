@@ -40,7 +40,7 @@ function showHome() {
 
 function choose(game) {
   const place = game.progress();
-  if (!place) return play(game);
+  if (!place) return play(game, game.choosesFirst);
   showOverlay({
     title: game.name,
     image: game.image,
@@ -62,7 +62,7 @@ function play(game, fresh = false) {
   remember('play', game);
   document.body.style.background = game.color;
   $('play').dataset.game = game.id;
-  for (const id of ['learn', 'board', 'spell', 'sight']) $(id).hidden = true;
+  for (const id of ['learn', 'board', 'spell', 'sight', 'reading']) $(id).hidden = true;
   drawCoins();
   showScreen('play'); // first, so the game can measure its tiles
   game.start(shared, fresh);
@@ -97,6 +97,7 @@ function comeBack(text) {
   remember(open.at, game); // still there if the app closes again before the tap
   showOverlay({
     title: fireworks ? 'Fireworks' : game.name,
+    text: (!fireworks && game.place?.()) || '',
     image: fireworks ? '' : game.image,
     first: { text: 'Keep going', run: () => (!fireworks ? play(game) : open.at === 'show' ? startShow(game) : openShop(game)) },
     second: { text: 'Home', run: showHome },

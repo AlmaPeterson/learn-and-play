@@ -5,6 +5,7 @@ export const flags = {
   lettersGame: true,
   spellingGame: true,
   sightGame: true,
+  readingGame: true,
   // Shared by every game
   playtime: true, // coins, the firework game and saved minutes
   beatBonus: true, // a ball bounces on a drum in the firework game, and a pop on the beat is worth more

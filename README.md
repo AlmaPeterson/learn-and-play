@@ -7,19 +7,22 @@ Owner: Alma Peterson. Purpose and scope: [docs/brief.md](docs/brief.md).
 - **Word Match:** match words to pictures over 16 levels, and hear each word. Mistakes cost hearts, perfect rounds earn them.
 - **Special Sounds Spelling:** see and hear a word, then drag its letters into order. Five words for each of 18 sounds (br, spl, squ...), and a minute of fireworks after each sound.
 - **Sight Words:** drag three words into their sentences, hear them read, then spell the words. The first 100 sight words in 34 sets, easy ones first. Every 3 sets (9 words) earn a minute of fireworks.
+- **Level Reading:** match words to pictures, starting with short vowels. A grown-up says which level to play. Each child has a name, and a page for grown-ups shows their speed and missed words. Three minutes of learning earn a minute of fireworks. So far: short a and short o.
 
 ## Run and test
 Needs Node 22+ and Python 3. There is nothing to install.
 
     npm start    # play at http://localhost:8082
     npm test
-    npm run build    # after ANY change in public/: refreshes the offline file list
+    npm run check    # plays Level Reading in a real browser (needs chromium)
+    npm run build    # after ANY change in public/: refreshes the reading words and the offline file list
 
 To try things without playing through, add `?test` to the address for buttons that skip a level and add minutes or coins. Nothing is saved.
 
 ## Change it
 - Add a game: [docs/new-game-guide.md](docs/new-game-guide.md)
 - Words and levels: `public/games/words/words.js`. Animals: `public/games/letters/letters.js`. Spelling words: `public/games/spelling/sounds.js`. Sight words and sentences: `public/games/sight/sentences.js` (record new ones with `scripts/make_sight_voice.py`)
+- Reading words: `words/our-words.txt`. `python3 words/make-page.py` makes a page to print and check. A new word needs a picture (`scripts/draw_reading_art.py`) and a recording (`scripts/make_reading_voice.py`); `npm test` says what is missing
 - Voice: replace any `public/voice/word-cat.mp3` or `sound-a.mp3` with your own recording of the same name
 - Rules: `rules.js` in each game's folder
 - Levels per minute of playtime, prices and coins: `public/fireworks/sky.js`
@@ -44,5 +47,5 @@ To update, tap **Check for updates** on the home screen. To roll back, publish t
 ## Credits
 - Song: our own short arrangement of the end of the 1812 Overture by Tchaikovsky (public domain), performed by `scripts/make_song.py` with the MuseScore General instruments (MIT, see `public/fireworks/audio/LICENSE.txt`).
 - Letter sounds: [Letter Sounds](https://github.com/bblodget/Letter_Sounds) by Bob and Brandon Blodget (GPL 3.0, see `public/voice/LICENSE.txt`). The E sound, letter names, words and sentences were made with Kokoro (Apache 2.0), voice "Michael".
-- Pictures: many are our own (`scripts/draw_word_art.py`, `scripts/draw_letter_art.py`). Others by [OpenMoji](https://openmoji.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Special Sounds Spelling pictures combine and change OpenMoji pictures (`scripts/draw_spelling_art.py`) and are under the same license.
+- Pictures: many are our own (`scripts/draw_word_art.py`, `scripts/draw_letter_art.py`). Others by [OpenMoji](https://openmoji.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Special Sounds Spelling and Level Reading pictures combine and change OpenMoji pictures (`scripts/draw_spelling_art.py`, `scripts/draw_reading_art.py`) and are under the same license.
 - The superhero characters belong to Marvel and DC; this is a free fan-made learning app, not connected to them.

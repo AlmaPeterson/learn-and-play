@@ -25,8 +25,8 @@ button:focus-visible { outline: 5px solid #17324d; outline-offset: 3px; }
 .small { font-size: 18px; }
 .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
 #games { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; width: 100%; }
-.game-card { flex: 0 1 290px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.game-card img { height: min(170px, 22vh); }
+.game-card { flex: 0 1 290px; min-width: 0; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.game-card img { height: min(170px, 22vh); max-width: 100%; object-fit: contain; }
 .game-card b { font-size: 30px; }
 .game-card .place { font-size: 24px; background: #17603a; color: #fff; border-radius: 14px; padding: 4px 22px; }
 .game-card .records { font-size: 17px; line-height: 1.2; }
@@ -69,6 +69,51 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 #lines line { stroke: #17803d; stroke-width: 7; stroke-linecap: round; }
 #lines line.dragging { stroke: #1d4ed8; }
 
+
+/* iPads held upright: three rows of games. */
+@media (orientation: portrait) and (min-width: 601px) { .game-card img { height: 11vh; } }
+
+/* Level Reading: who is playing, the levels, and the page for grown-ups */
+#reading { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px; }
+.head-button { padding: 8px 20px; min-height: 48px; }
+#title img { height: 1.6em; vertical-align: middle; margin-right: 8px; }
+.child-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.child-card { width: 200px; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px; }
+.child-card img, .plus { height: 120px; }
+.child-card b { font-size: 26px; overflow-wrap: anywhere; line-height: 1.1; }
+.child-card.add { border-style: dashed; }
+.plus { font-size: 90px; line-height: 120px; color: #17603a; }
+.new-player { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+#new-name { font: inherit; font-size: 32px; width: min(400px, 84vw); padding: 10px 16px; border: 4px solid #8fb4cc; border-radius: 16px;
+  text-align: center; color: inherit; background: #fff; -webkit-user-select: text; user-select: text; }
+#new-name:focus-visible { outline: 5px solid #17324d; outline-offset: 3px; }
+.animals { display: grid; grid-template-columns: repeat(5, auto); gap: 10px; }
+.animal { padding: 6px; }
+.animal img { display: block; width: min(90px, 13vw); height: min(90px, 13vw); }
+.animal[aria-pressed=true] { border-color: #1d4ed8; background: #dbe7ff; box-shadow: 0 0 0 4px #1d4ed8; }
+.level-list, .report { display: flex; flex-direction: column; gap: 14px; max-width: 900px; margin: 0 auto; }
+.level { background: #fff; border-radius: 20px; padding: 14px 18px; }
+.level h2 { margin: 0; font-size: 28px; }
+.pages { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.page { font-size: 24px; padding: 10px 22px; min-height: 56px; background: #17603a; border-color: #17603a; color: #fff; }
+.page.last { box-shadow: 0 0 0 5px #ffd027; }
+.page:disabled { background: #e6ecf1; border-color: #c3d0da; color: #4d6172; cursor: default; }
+.level.later { background: transparent; border: 3px dashed #b08a98; display: flex; justify-content: space-between; align-items: center; padding: 8px 18px; color: #5f4450; }
+.level.later h2 { font-size: 22px; }
+.level.later p { margin: 0; font-size: 18px; }
+#reading-bar { position: relative; flex: 1; height: 26px; margin-right: 34px; border: 3px solid #17324d; border-radius: 14px; background: #fff; }
+#reading-bar div { width: 0; height: 100%; border-radius: 10px; background: #ffd027; transition: width .5s; }
+#reading-bar::after { content: "🎆"; position: absolute; right: -40px; top: 50%; transform: translateY(-50%); font-size: 30px; }
+[data-game=reading] .tile { font-size: clamp(34px, 8vmin, 72px); line-height: 1; }
+.report { font-family: sans-serif; }
+.report-card { background: #fff; border-radius: 20px; padding: 14px 18px; font-size: 18px; }
+.report-card h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 28px; }
+.report-card h2 img { height: 48px; }
+.report-card h3 { margin: 14px 0 4px; font-size: 22px; }
+.report-card p { margin: 6px 0; }
+.report-card th, .report-card td { text-align: left; padding: 2px 18px 2px 0; font-weight: normal; }
+.report-card td:nth-child(2) { font-weight: bold; }
+.remove { margin-top: 10px; font-size: 16px; min-height: 44px; padding: 4px 14px; border-width: 2px; color: #b3202c; }
 
 #overlay { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(23, 50, 77, .6);
   display: flex; align-items: center; justify-content: center; padding: 24px; }
@@ -200,6 +245,16 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   .small { font-size: 15px; }
   #overlay > div { padding: 24px 20px; font-size: 20px; }
   #overlay h2 { font-size: 32px; }
+  .animals { gap: 6px; }
+  .animal { padding: 3px; }
+  .animal img { width: 12vw; height: 12vw; }
+  .child-cards { gap: 10px; }
+  .child-card { width: calc(50% - 8px); }
+  .head-button { padding: 8px 12px; }
+  .pages { gap: 10px; }
+  .page { font-size: 20px; padding: 8px 14px; min-height: 48px; }
+  .report-card tr { display: block; margin-bottom: 8px; }
+  .report-card th { display: block; font-weight: bold; }
 }
 /* Phones held sideways: very little height. */
 @media (max-height: 500px) {
@@ -261,4 +316,13 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   #overlay { padding: 8px; }
   #overlay p { margin: 8px 0; }
   #overlay-picture { height: 80px; }
+  .head-button { padding: 2px 14px; min-height: 44px; border-width: 3px; }
+  #reading-bar { height: 20px; }
+  .child-card { width: 150px; padding: 8px; }
+  .child-card img, .plus { height: 80px; line-height: 80px; }
+  .child-card b { font-size: 20px; }
+  .new-player { gap: 8px; }
+  #new-name { font-size: 22px; padding: 4px 12px; }
+  .animal img { width: 48px; height: 48px; }
+  [data-game=reading] .tile { font-size: 32px; }
 }

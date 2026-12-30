@@ -1,0 +1,73 @@
+# Our own words, chosen by sound and by what a child can tell from a picture. Not copied from any book's pages.
+# word | what the picture shows. A blank line starts a new set of five or so.
+# A page marked "to check" is not in the game until Mom has checked it.
+# "not with" lists pairs that must never be in one round, because both could be right.
+[Short a]
+cat | a cat
+hat | a sun hat with a wide brim
+bat | a baseball bat
+rat | a gray rat with a long tail
+mat | a doormat in front of a door
+
+can | a tin can
+fan | an electric fan
+pan | a frying pan
+van | a van
+man | a man with a beard
+
+cap | a baseball cap
+map | a folded map with a red X
+nap | a child asleep on a pillow
+tap | a finger tapping a drum, with tap marks
+
+bag | a paper shopping bag
+tag | a price tag on a string
+wag | a dog wagging its tail
+ham | a baked ham
+jam | a jar of strawberry jam
+
+sad | a crying face
+mad | an angry red face
+dad | a father holding his child's hand
+pad | a notepad with a spiral
+ram | a ram with curly horns
+
+ax | an ax in a log
+gas | a gas pump
+cab | a yellow taxi with a sign on top
+lap | a kitten on a sitting person's lap
+not with: hat cap, man dad, van cab, nap lap, cat lap
+
+[Short o]
+mop | a mop and a bucket
+top | a spinning toy top
+hop | a rabbit hopping
+pop | a balloon popping
+cop | a police officer
+
+hot | a red, sweating face
+pot | a cooking pot with a lid
+dot | one big red dot
+cot | a folding camp bed
+
+dog | a dog
+log | a log
+hog | a big hairy pig with tusks
+jog | a person jogging
+fog | houses hidden in gray fog
+
+box | an open box
+fox | a fox
+ox | an ox with long horns
+mom | a mother holding her child's hand
+doll | a doll in a dress
+
+rod | a fishing rod
+pod | a pea pod with peas in it
+nod | a face with arrows going up and down
+cod | a big gray fish
+
+cob | corn on the cob
+sob | a face crying a river of tears
+on | a lamp that is switched on
+not with: sob sad, dog wag, log ax, hot mad, cop man, jog man

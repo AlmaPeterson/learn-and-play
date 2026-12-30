@@ -21,7 +21,7 @@ test('every game has what the app needs, and every word has a recording', async 
   for (const { sound } of sounds) assert.ok(existsSync(new URL(`../public/voice/${blendFile(sound)}.mp3`, import.meta.url)), `recording of ${sound}`);
   for (const item of sets.flat()) assert.ok(existsSync(new URL(`../public/voice/${sentenceFile(fill(item))}.mp3`, import.meta.url)), `recording of ${fill(item)}`);
   const { games } = await import('../public/games/index.js');
-  assert.deepEqual(games.map((g) => g.id), ['letters', 'words', 'spelling', 'sight']);
+  assert.deepEqual(games.map((g) => g.id), ['letters', 'words', 'spelling', 'sight', 'reading']);
   assert.ok(!games.find((g) => g.id === 'sight').minuteEachLevel); // 3 sets, 9 words, for a minute
   for (const game of games) {
     for (const part of ['progress', 'record', 'start', 'leave', 'skipLevel']) assert.equal(typeof game[part], 'function', `${game.id}.${part}`);
