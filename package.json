@@ -7,7 +7,8 @@
     "start": "npm run build && python3 -m http.server 8082 -d public",
     "build": "node scripts/make-reading-words.js && node scripts/make-precache.js",
     "test": "node --test",
-    "check": "node scripts/check-reading.js"
+    "check": "node scripts/check-reading.js",
+    "check-offline": "node scripts/check-offline.js"
   },
   "engines": { "node": ">=22" }
 }

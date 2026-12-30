@@ -15,6 +15,7 @@ Needs Node 22+ and Python 3. There is nothing to install.
     npm start    # play at http://localhost:8082
     npm test
     npm run check    # plays Level Reading in a real browser (needs chromium)
+    npm run check-offline    # loses saved files in a real browser and checks that they come back
     npm run build    # after ANY change in public/: refreshes the reading words and the offline file list
 
 To try things without playing through, add `?test` to the address for buttons that skip a level and add minutes or coins. Nothing is saved.

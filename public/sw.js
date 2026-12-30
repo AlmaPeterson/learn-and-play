@@ -12,7 +12,35 @@ self.addEventListener('install', (event) => {
 // Sent when someone taps the update button.
 self.addEventListener('message', (event) => {
   if (event.data === 'use-new-version') self.skipWaiting();
+  if (event.data === 'check-files') event.waitUntil(checkFiles(event.ports[0]));
 });
+
+// A browser can delete saved files. Answers how many are missing, gets them again, then answers how many still are.
+async function checkFiles(port) {
+  const missing = await missingFiles();
+  port.postMessage({ missing: missing.length, done: !missing.length });
+  if (!missing.length) return;
+  repairing ||= repair(missing).catch(() => {}).finally(() => { repairing = null; });
+  await repairing;
+  port.postMessage({ missing: (await missingFiles()).length, done: true });
+}
+let repairing = null;
+
+async function missingFiles() {
+  const saved = new Set((await (await caches.open(CACHE)).keys()).map((request) => request.url));
+  return self.PRECACHE.files.filter((f) => !saved.has(new URL(f, self.location).href));
+}
+
+async function repair(missing) {
+  // Never mix two versions. If the website has a newer one, the update brings every file.
+  const list = await (await fetch('precache.js', { cache: 'no-store' })).text();
+  if (!list.includes(`"version": "${self.PRECACHE.version}"`)) return;
+  const cache = await caches.open(CACHE);
+  const next = async () => {
+    for (let f = missing.pop(); f; f = missing.pop()) await cache.add(new Request(f, { cache: 'reload' })).catch(() => {});
+  };
+  await Promise.all(Array.from({ length: 6 }, next)); // six at a time
+}
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys()
