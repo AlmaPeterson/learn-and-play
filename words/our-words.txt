@@ -103,3 +103,35 @@ kid | a child
 bib | a baby's bib
 hill | a green hill with a path
 not with: pig hog, bin can, in box, in bin, hit bat, sit lap, sit man, sip pop, lid pot, dip mix, kid nap, kid mom, kid dad, kid sit, kid sip, big rat, six dot
+
+[Short u]
+bug | a ladybug
+rug | a striped rug with a fringe
+mug | a mug of hot cocoa
+hug | two people hugging
+jug | a jug of milk
+
+sun | a yellow sun
+run | a girl running fast
+bun | a round bread bun
+gun | a green toy water gun
+up | a big arrow pointing up
+
+cut | scissors cutting paper
+nut | peanuts
+hut | a small hut with a straw roof
+cup | a plain cup with no handle
+pup | a puppy's face
+
+tub | a bathtub with bubbles
+cub | a small bear next to its big mother
+sub | a yellow submarine under water
+bus | a school bus
+buzz | a buzzing bee
+
+mud | a boot splashing in brown mud
+bud | a flower that has not opened yet
+gum | a pack of gum, and a face blowing a bubble
+hum | a face humming, with music notes
+tug | two people pulling on a rope
+not with: run jog, run man, rug mat, cup mug, cup sip, cup win, pup dog, pup wag, bug buzz, cut rip, gum pop, hug mom, hug dad, mud dig, up lip, up nod

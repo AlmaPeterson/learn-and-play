@@ -3,7 +3,6 @@ Each word is tried a few ways until a speech recognizer hears it right. Files th
 again, delete it first. Needs ffmpeg, and kokoro-v1.0.onnx and voices-v1.0.bin in one folder, from
 https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
 Run: uv run --python 3.12 --with kokoro-onnx --with faster-whisper scripts/make_reading_voice.py FOLDER [0/3]"""
-# cot, dot, ox, six, fin, mitt and kit only came out clearly from sounds: kokoro.create('dˈɑt!', is_phonemes=True). cot is heard as "caught".
 import re
 import subprocess
 import sys
@@ -18,7 +17,10 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'public' / 'voice'
 RATE = 24000
 LOUDNESS = 10 ** (-18.6 / 20)  # the same as the other words
-SAME = {'six': {'6'}, 'fin': {'finn'}, 'mitt': {'mit'}, 'cot': {'caught'}, 'ax': {'axe', 'acts'}, 'mat': {'matt'}, 'tap': {'tapp'}, 'ram': {'rahm'}, 'wag': {'wagg'}, 'lap': {'lapp'}}
+SAME = {'sun': {'son'}, 'bun': {'bunn'}, 'bud': {'budd'}, 'buzz': {'buz'}, 'six': {'6'}, 'fin': {'finn'}, 'mitt': {'mit'}, 'cot': {'caught'}, 'ax': {'axe', 'acts'}, 'mat': {'matt'}, 'tap': {'tapp'}, 'ram': {'rahm'}, 'wag': {'wagg'}, 'lap': {'lapp'}}
+# A few words only come out clearly when the sounds are spelled out for the voice. Short vowels only, so far.
+SOUNDS = {'a': 'ˈæ', 'e': 'ˈɛ', 'i': 'ˈɪ', 'o': 'ˈɑ', 'u': 'ˈʌ', 'c': 'k', 'j': 'ʤ', 'r': 'ɹ', 'x': 'ks', 'g': 'ɡ'}
+sounds = lambda word: ''.join(SOUNDS.get(letter, letter) for letter in re.sub(r'(.)\1', r'\1', word))
 words = re.findall(r'^([a-z]+) \|', (ROOT / 'words' / 'our-words.txt').read_text(), re.M)
 
 folder = Path(sys.argv[1])
@@ -49,14 +51,13 @@ def heard(sound):
 part, parts = map(int, (sys.argv[2] if len(sys.argv) > 2 else '0/1').split('/'))
 for word in [w for w in words if not (OUT / f'word-{w}.mp3').exists()][part::parts]:
     takes = []
-    for speed in (0.9, 0.8, 1.0):
-        for said in (f'{word}.', f'The next word is: {word}.', f'{word}!', f'Listen. {word.capitalize()}.'):
-            sound = np.asarray(kokoro.create(said, voice='am_michael', speed=speed, lang='en-us')[0]).squeeze()
-            sound = tidy(last_word(sound) if ' ' in said else sound)
-            takes.append((heard(sound), said, sound))
-            if takes[-1][0] == word or takes[-1][0] in SAME.get(word, ()): break
-        else: continue
-        break
+    tries = [(said, False, speed) for speed in (0.9, 0.8) for said in (f'{word}.', f'The next word is: {word}.', f'{word}!')]
+    tries += [(said, True, speed) for speed in (0.9, 0.75) for said in (f'{sounds(word)}!', f'wˈʌn, tˈu, θɹˈi...   {sounds(word)}.')]
+    for said, spelled, speed in tries:
+        sound = np.asarray(kokoro.create(said, voice='am_michael', speed=speed, lang='en-us', is_phonemes=spelled)[0]).squeeze()
+        sound = tidy(last_word(sound) if ' ' in said else sound)
+        takes.append((heard(sound), said, sound))
+        if (takes[-1][0] == word or takes[-1][0] in SAME.get(word, ())) and 0.42 < len(sound) / RATE < 1: break
     else:
         takes.append(takes[0])
         print(f'CHECK BY EAR {word}: heard {[t[0] for t in takes[:-1]]}', flush=True)

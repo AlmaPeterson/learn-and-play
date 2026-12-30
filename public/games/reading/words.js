@@ -119,7 +119,44 @@ export const pages = {
       "bib",
       "hill"
     ]
+  ],
+  "Short u": [
+    [
+      "bug",
+      "rug",
+      "mug",
+      "hug",
+      "jug"
+    ],
+    [
+      "sun",
+      "run",
+      "bun",
+      "gun",
+      "up"
+    ],
+    [
+      "cut",
+      "nut",
+      "hut",
+      "cup",
+      "pup"
+    ],
+    [
+      "tub",
+      "cub",
+      "sub",
+      "bus",
+      "buzz"
+    ],
+    [
+      "mud",
+      "bud",
+      "gum",
+      "hum",
+      "tug"
+    ]
   ]
 };
 // Never in the same round, because both could be right.
-export const notTogether = [["hat","cap"],["man","dad"],["van","cab"],["nap","lap"],["cat","lap"],["sob","sad"],["dog","wag"],["log","ax"],["hot","mad"],["cop","man"],["jog","man"],["pig","hog"],["bin","can"],["in","box"],["in","bin"],["hit","bat"],["sit","lap"],["sit","man"],["sip","pop"],["lid","pot"],["dip","mix"],["kid","nap"],["kid","mom"],["kid","dad"],["kid","sit"],["kid","sip"],["big","rat"],["six","dot"]];
+export const notTogether = [["hat","cap"],["man","dad"],["van","cab"],["nap","lap"],["cat","lap"],["sob","sad"],["dog","wag"],["log","ax"],["hot","mad"],["cop","man"],["jog","man"],["pig","hog"],["bin","can"],["in","box"],["in","bin"],["hit","bat"],["sit","lap"],["sit","man"],["sip","pop"],["lid","pot"],["dip","mix"],["kid","nap"],["kid","mom"],["kid","dad"],["kid","sit"],["kid","sip"],["big","rat"],["six","dot"],["run","jog"],["run","man"],["rug","mat"],["cup","mug"],["cup","sip"],["cup","win"],["pup","dog"],["pup","wag"],["bug","buzz"],["cut","rip"],["gum","pop"],["hug","mom"],["hug","dad"],["mud","dig"],["up","lip"],["up","nod"]];
