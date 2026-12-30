@@ -17,7 +17,7 @@ man | a man with a beard
 
 cap | a baseball cap
 map | a folded map with a red X
-nap | a child asleep on a pillow
+nap | a child asleep in a bed
 tap | a finger tapping a drum, with tap marks
 
 bag | a paper shopping bag
@@ -163,7 +163,7 @@ gem | a blue gem
 pet | a hand petting a cat
 egg | an egg
 yes | a green check mark and a thumbs up
-not with: men man, men cop, men tug, men dad, vet dog, vet pup, vet wag, vet man, vet men, vet pet, pet cat, pet lap, beg dog, beg pup, beg wag, beg sit, beg pet, beg vet, ten dot, red dot, wed man, wed men, wed mom, wed dad, wed hug, fell run, fell jog, fell man, yes nod, yes up, yell mad, yell sob, wet kid, wet sad, bed nap, bed cot, egg pan
+not with: men man, men cop, men tug, men dad, vet dog, vet pup, vet wag, vet man, vet men, vet pet, pet cat, pet lap, beg dog, beg pup, beg wag, beg sit, beg pet, beg vet, ten dot, red dot, wed man, wed men, wed mom, wed dad, wed hug, fell run, fell jog, fell man, yes nod, yes up, yell mad, yell sob, wet kid, wet sad, bed nap, bed cot, cot nap, egg pan
 
 [ck, qu]
 duck | a duck
