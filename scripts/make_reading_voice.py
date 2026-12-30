@@ -3,7 +3,7 @@ Each word is tried a few ways until a speech recognizer hears it right. Files th
 again, delete it first. Needs ffmpeg, and kokoro-v1.0.onnx and voices-v1.0.bin in one folder, from
 https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
 Run: uv run --python 3.12 --with kokoro-onnx --with faster-whisper scripts/make_reading_voice.py FOLDER [0/3]"""
-# cot, dot and ox only came out clearly from sounds: kokoro.create('dˈɑt!', is_phonemes=True). cot is heard as "caught".
+# cot, dot, ox, six, fin, mitt and kit only came out clearly from sounds: kokoro.create('dˈɑt!', is_phonemes=True). cot is heard as "caught".
 import re
 import subprocess
 import sys
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'public' / 'voice'
 RATE = 24000
 LOUDNESS = 10 ** (-18.6 / 20)  # the same as the other words
-SAME = {'cot': {'caught'}, 'ax': {'axe', 'acts'}, 'mat': {'matt'}, 'tap': {'tapp'}, 'ram': {'rahm'}, 'wag': {'wagg'}, 'lap': {'lapp'}}
+SAME = {'six': {'6'}, 'fin': {'finn'}, 'mitt': {'mit'}, 'cot': {'caught'}, 'ax': {'axe', 'acts'}, 'mat': {'matt'}, 'tap': {'tapp'}, 'ram': {'rahm'}, 'wag': {'wagg'}, 'lap': {'lapp'}}
 words = re.findall(r'^([a-z]+) \|', (ROOT / 'words' / 'our-words.txt').read_text(), re.M)
 
 folder = Path(sys.argv[1])
@@ -44,7 +44,7 @@ def last_word(sound):
 def heard(sound):
     padded = np.pad(sound, RATE // 2)
     audio = np.interp(np.arange(0, len(padded), 1.5), np.arange(len(padded)), padded).astype(np.float32)
-    return re.sub(r'[^a-z ]', '', ' '.join(s.text for s in ears.transcribe(audio, language='en', beam_size=5, temperature=0)[0]).lower()).strip()
+    return re.sub(r'[^a-z0-9 ]', '', ' '.join(s.text for s in ears.transcribe(audio, language='en', beam_size=5, temperature=0)[0]).lower()).strip()
 
 part, parts = map(int, (sys.argv[2] if len(sys.argv) > 2 else '0/1').split('/'))
 for word in [w for w in words if not (OUT / f'word-{w}.mp3').exists()][part::parts]:

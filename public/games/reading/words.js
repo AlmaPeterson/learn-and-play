@@ -82,7 +82,44 @@ export const pages = {
       "sob",
       "on"
     ]
+  ],
+  "Short i": [
+    [
+      "pig",
+      "wig",
+      "dig",
+      "fig",
+      "big"
+    ],
+    [
+      "pin",
+      "fin",
+      "bin",
+      "win",
+      "six"
+    ],
+    [
+      "zip",
+      "rip",
+      "sip",
+      "dip",
+      "lip"
+    ],
+    [
+      "sit",
+      "hit",
+      "kit",
+      "mitt",
+      "in"
+    ],
+    [
+      "mix",
+      "lid",
+      "kid",
+      "bib",
+      "hill"
+    ]
   ]
 };
 // Never in the same round, because both could be right.
-export const notTogether = [["hat","cap"],["man","dad"],["van","cab"],["nap","lap"],["cat","lap"],["sob","sad"],["dog","wag"],["log","ax"],["hot","mad"],["cop","man"],["jog","man"]];
+export const notTogether = [["hat","cap"],["man","dad"],["van","cab"],["nap","lap"],["cat","lap"],["sob","sad"],["dog","wag"],["log","ax"],["hot","mad"],["cop","man"],["jog","man"],["pig","hog"],["bin","can"],["in","box"],["in","bin"],["hit","bat"],["sit","lap"],["sit","man"],["sip","pop"],["lid","pot"],["dip","mix"],["kid","nap"],["kid","mom"],["kid","dad"],["kid","sit"],["kid","sip"],["big","rat"],["six","dot"]];

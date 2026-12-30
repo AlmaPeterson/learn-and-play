@@ -71,3 +71,35 @@ cob | corn on the cob
 sob | a face crying a river of tears
 on | a lamp that is switched on
 not with: sob sad, dog wag, log ax, hot mad, cop man, jog man
+
+[Short i]
+pig | a pink pig
+wig | a curly wig on a stand
+dig | a shovel digging up dirt
+fig | a purple fig, and one cut in half
+big | a big elephant next to a tiny mouse
+
+pin | a red pushpin
+fin | a shark's fin above the water
+bin | a trash bin
+win | a gold trophy
+six | the number 6 with six dots
+
+zip | a zipper, half open
+rip | a paper ripped in two
+sip | a child drinking through a straw
+dip | a chip dipping into a bowl
+lip | lips, with an arrow to one
+
+sit | a person sitting on a chair
+hit | a bat hitting a ball
+kit | a first aid kit
+mitt | an oven mitt
+in | a ball going in a box, with an arrow
+
+mix | a spoon mixing in a bowl
+lid | the lid of a pot
+kid | a child
+bib | a baby's bib
+hill | a green hill with a path
+not with: pig hog, bin can, in box, in bin, hit bat, sit lap, sit man, sip pop, lid pot, dip mix, kid nap, kid mom, kid dad, kid sit, kid sip, big rat, six dot
