@@ -9,7 +9,7 @@ const about = {
   strength: { mark: '👆', name: 'Stronger poke', got: () => 'Your poke is stronger now!' },
   height: { mark: '🚀', name: 'Go higher', got: (n) => `You can reach a new place: ${zoneAt(n + 1).name}!` },
   answers: { name: 'More coins', got: (n) => `Now you get ${answerCoins(n + 1)} coins for each right answer!` },
-  size: { mark: '💥', name: 'Bigger explosions', got: () => 'Your explosions are bigger now!' },
+  size: { mark: '💥', name: 'Bigger explosions', got: () => 'Your explosions are bigger and stronger now!' },
 };
 const coinMark = '<span class="coin" aria-hidden="true"></span>';
 

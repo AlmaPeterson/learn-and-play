@@ -65,7 +65,10 @@ export const upgradePrice = (key, level) => Math.round(upgrades[key].price * upg
 export const answerCoins = (level) => skyRules.coinPerAnswer + level; // for each right answer
 export const strengthAt = (level) => Math.round(level + 1.2 ** level);
 // A poke is as strong as the best firework owned, whichever is used, so children can pick their favorite.
-export const pokeStrength = (sky) => strengthAt(sky.up.strength) + Math.max(...sky.owned.map((i) => fireworkAt(i).power));
+const bestPower = (sky) => Math.max(...sky.owned.map((i) => fireworkAt(i).power));
+export const pokeStrength = (sky) => strengthAt(sky.up.strength) + bestPower(sky);
+// Explosions get stronger with "Bigger explosions", not with "Stronger poke".
+export const blastStrength = (sky) => strengthAt(sky.up.size) + bestPower(sky);
 export const sizeAt = (level) => 0.1 + 0.2 * (1 - 0.92 ** level); // how far an explosion reaches, as a share of the screen
 // Each thing in a chain is worth more than the one before.
 export const chainBonus = (worth, link) => Math.ceil(worth * 0.25 * Math.min(8, link - 1));

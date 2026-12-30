@@ -3,7 +3,7 @@ import { flags } from '../flags.js';
 import { BEAT, beatAt, beatNow, cannons, notesAt, windowLight } from './music.js';
 import { boom, heardPlace, inTime, keepBeat, popNote, whoosh } from './song.js';
 import { loadSprites, sprite } from './sprites.js';
-import { blastHit, chainBonus, coinsFor, fireworkAt, hitsFor, pokeStrength, rainbowBonus, short, sizeAt, skyRules, things, tricks, tricksOf, zoneAt, zoomRules } from './sky.js';
+import { blastHit, blastStrength, chainBonus, coinsFor, fireworkAt, hitsFor, pokeStrength, rainbowBonus, short, sizeAt, skyRules, things, tricks, tricksOf, zoneAt, zoomRules } from './sky.js';
 
 const $ = (id) => document.getElementById(id);
 const between = (a, b) => a + Math.random() * (b - a);
@@ -91,7 +91,7 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
   loadSprites();
   const canvas = $('sky');
   const pen = canvas.getContext('2d');
-  const strength = pokeStrength(sky);
+  const pokeHit = pokeStrength(sky), explosionHit = blastStrength(sky);
   let width, height, unit, scale;
   let flying = [], blasts = [], taps = [], rings = [], sparks = [], glows = [], words = [];
   let star = null, spent = null; // the star being dragged, and the finger whose star ran out
@@ -177,7 +177,7 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
       sparks.push({ x, y, vx: s.x * reach * 2.6, vy: s.y * reach * 2.6, hue: s.hue, age: 0, life: s.heavy ? 1.5 : between(0.75, 1.1), heavy: s.heavy, flicker: s.flicker });
     }
     if (!calm.matches && slow < 48 && glows.length < 4) glows.push({ x, y, reach, hue: firework.hue, age: 0 });
-    boom(0.7 + Math.min(0.3, sky.up.strength * 0.03));
+    boom(0.7 + Math.min(0.3, sky.up.size * 0.03));
   }
 
   // A finger touches the sky: the closest thing under it is poked.
@@ -189,14 +189,15 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
     rings.push({ x, y, reach: 26, age: 0 });
     const firework = nextFirework(), chain = { links: 0, won: 0, word: null };
     const does = tricksOf(firework);
-    if (f) { f.safe = f.age + tricks.star.again; hurt(f, firework, chain, { does, beat: takeBeat(f) }); }
+    if (f) { f.safe = f.age + tricks.star.again; hurt(f, firework, chain, { hit: pokeHit, does, beat: takeBeat(f) }); }
     // The star comes to any touch, and stays until its points are used or the finger is lifted.
     if (!star && down.has(finger) && does.includes('star')) star = { finger, firework, chain, x, y, points: tricks.star.points, age: 0 };
   }
 
   // chain: everything set off by the same tap. does: the tricks this explosion can do.
+  // hit: how hard. A finger, and the star it drags, hit as a poke. Everything else is an explosion.
   // small: popped by a point of the star, so it does not set off anything else.
-  function hurt(f, firework, chain, { hit = strength, does = [], small = false, beat = null } = {}) {
+  function hurt(f, firework, chain, { hit = explosionHit, does = [], small = false, beat = null } = {}) {
     f.hp -= hit;
     f.shake = 0.25;
     if (f.hp > 0) return;
@@ -420,7 +421,7 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
         if (!star.points || !touching(f, star.x, star.y, rule.size * unit * 0.7)) continue;
         f.safe = f.age + rule.again;
         star.points -= 1;
-        hurt(f, star.firework, star.chain, { small: true, beat: takeBeat(f) });
+        hurt(f, star.firework, star.chain, { hit: pokeHit, small: true, beat: takeBeat(f) });
       }
     }
     if (finger && star.points && clock < seconds) return;
@@ -472,7 +473,7 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
     for (const b of due) {
       if (b.late) { burst(b.x, b.y, b.reach, b.late, b.pull ? 1 : 0.35); showReach(b); }
       for (const f of flying) {
-        const hit = f.gone ? 0 : blastHit(Math.hypot(f.x - b.x, f.y - b.y) - f.size * 0.35, b.reach, strength, b.ring);
+        const hit = f.gone ? 0 : blastHit(Math.hypot(f.x - b.x, f.y - b.y) - f.size * 0.35, b.reach, explosionHit, b.ring);
         if (hit) hurt(f, nextFirework(), b.chain, { hit, small: b.small });
       }
     }

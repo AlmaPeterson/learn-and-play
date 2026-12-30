@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import {
-  answerCoins, blastHit, buyFirework, buyUpgrade, chainBonus, coinsFor, earn, fireworkAt, hitsFor, levelsToGo, minutesText, newSky, passLevel, pokeStrength, rainbowBonus, restoreSky, restoreTurn, shopSize, short, sizeAt, spendMinute, strengthAt, things, tricks, tricksOf, upgradePrice, upgrades, zoneAt,
+  answerCoins, blastHit, blastStrength, buyFirework, buyUpgrade, chainBonus, coinsFor, earn, fireworkAt, hitsFor, levelsToGo, minutesText, newSky, passLevel, pokeStrength, rainbowBonus, restoreSky, restoreTurn, shopSize, short, sizeAt, spendMinute, strengthAt, things, tricks, tricksOf, upgradePrice, upgrades, zoneAt,
 } from '../public/fireworks/sky.js';
 
 test('buying takes the coins and never goes below zero', () => {
@@ -127,6 +127,13 @@ test('a poke is as strong as the best firework owned, whichever is used', () => 
   assert.equal(pokeStrength(sky), strengthAt(0) + 3);
   assert.equal(pokeStrength({ ...sky, using: 1 }), pokeStrength({ ...sky, using: 'mix' }));
   assert.equal(pokeStrength(newSky()), 1);
+});
+
+test('Stronger poke only helps pokes, and Bigger explosions only helps explosions', () => {
+  const sky = newSky(), up = (key) => ({ ...sky, up: { ...sky.up, [key]: 5 } });
+  assert.ok(pokeStrength(up('strength')) > pokeStrength(sky) && blastStrength(up('size')) > blastStrength(sky));
+  assert.equal(blastStrength(up('strength')), blastStrength(sky));
+  assert.equal(pokeStrength(up('size')), pokeStrength(sky));
 });
 
 test('only a ring reaches past the explosion, and it is weaker there', () => {
