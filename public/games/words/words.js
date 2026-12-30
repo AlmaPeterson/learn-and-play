@@ -8,6 +8,8 @@ import { flags } from '../../flags.js';
 
 const pics = (list) =>
   list.split(' ').map((id) => ({ word: id.replace('-', ' '), art: id }));
+// named: like pics, for words whose picture has another name: { word: 'art' }
+const named = (o) => Object.entries(o).map(([word, art]) => ({ word, art }));
 const always = (items) => items.map((item) => ({ ...item, always: true }));
 const colors = (o) => Object.entries(o).map(([word, color]) => ({ word, color }));
 const drawn = (kind, list) => list.split(' ').map((word) => ({ word, art: `${kind}-${word}` }));
@@ -47,15 +49,20 @@ export const lookalikes = [
   ['car', 'taxi', 'police car'], ['truck', 'fire truck', 'ambulance'], ['ship', 'sailboat'],
   ['bicycle', 'motorcycle', 'scooter'],
   ['guitar', 'banjo', 'violin'],
+  ['orange', 'peach', 'mango'], ['mango', 'lemon', 'pear'], ['onion', 'garlic'],
+  ['cup', 'mug', 'glass'], ['jug', 'glass', 'jar'], ['pot', 'pan'],
+  ['shoe', 'boot'], ['pants', 'shorts'], ['coat', 'dress'], ['coat', 'shirt', 'vest'],
+  ['pencil', 'crayon', 'paintbrush'], ['book', 'paper'],
+  ['couch', 'lamp'], // there is a lamp behind the couch
   // A season and the things that belong to it
   ['winter', 'snowman'], ['winter', 'snowflake'], ['winter', 'mittens'],
   ['fall', 'leaf'], ['fall', 'pumpkin'], ['summer', 'beach'], ['spring', 'flower'],
 ];
 
 export const levels = [
-  { name: 'Short words: a', items: pics('cat hat bag pan bat map cap van ant fan') },
-  { name: 'Short words: e and i', items: pics('net leg pen bed hen web gem pig pin lips') },
-  { name: 'Short words: o and u', items: pics('fox box dog log sun bus cup bug hut nut') },
+  flags.shortWordsLevels && { name: 'Short words: a', items: pics('cat hat bag pan bat map cap van ant fan') },
+  flags.shortWordsLevels && { name: 'Short words: e and i', items: pics('net leg pen bed hen web gem pig pin lips') },
+  flags.shortWordsLevels && { name: 'Short words: o and u', items: pics('fox box dog log sun bus cup bug hut nut') },
   flags.colorsLevel && {
     name: 'Colors',
     items: colors({
@@ -77,6 +84,10 @@ export const levels = [
     name: 'Counting',
     hint: 'Match the number to the apples',
     items: Array.from({ length: 10 }, (_, i) => ({ word: String(i + 1), art: `count-${i + 1}` })),
+  },
+  flags.fruitsLevel && {
+    name: 'Fruits',
+    items: pics('apple banana orange strawberry grapes blueberry watermelon pineapple cherries peach mango kiwi coconut lemon pear'),
   },
   flags.superheroLevel && {
     name: 'Superheroes',
@@ -102,15 +113,33 @@ export const levels = [
       ['turtle', 'animal-turtle'], ['umbrella'], ['van'], ['web'], ['yo-yo'], ['zebra', 'animal-zebra'],
     ]),
   },
+  flags.vegetablesLevel && {
+    name: 'Vegetables',
+    items: pics('carrot corn broccoli potato tomato pepper cucumber peas onion garlic lettuce eggplant pumpkin'),
+  },
   flags.foodLevel && {
     name: 'Food',
     items: [...pics('pizza bread cheese egg cookie corn cake milk lemon sandwich taco pear popcorn'), { word: 'hamburger', art: 'burger' }],
+  },
+  flags.clothesLevel && {
+    name: 'Clothes',
+    items: [
+      ...pics('shirt pants shoe sock hat mittens scarf boot shorts cap'),
+      ...named({ dress: 'reading/dress', vest: 'reading/vest', coat: 'brown-coat' }),
+    ],
   },
   flags.seasonsLevel && {
     name: 'Seasons',
     items: [
       ...always(pics('spring summer fall winter')),
       ...pics('snowman snowflake mittens leaf pumpkin beach flower umbrella kite'),
+    ],
+  },
+  flags.beachLevel && {
+    name: 'Beach',
+    items: [
+      ...pics('crab wave palm-tree bucket shovel sandcastle starfish beach-ball sunglasses swimsuit towel'),
+      ...named({ shell: 'reading/shell', umbrella: 'beach-umbrella', 'flip-flops': 'flip-flops' }),
     ],
   },
   {
@@ -120,9 +149,16 @@ export const levels = [
       { word: 'mouth', art: 'lips' },
     ],
   },
-  {
+  flags.biggerWordsLevel && {
     name: 'Bigger words',
     items: pics('apple ice-cream rocket penguin tree queen lion koala nest banana strawberry pencil carrot'),
+  },
+  flags.homeLevel && {
+    name: 'At home',
+    items: [
+      ...pics('bed chair couch table lamp door window mirror bathtub toilet broom television key'),
+      ...named({ clock: 'reading/clock' }),
+    ],
   },
   flags.bibleLevel && {
     name: 'Bible stories',
@@ -134,6 +170,20 @@ export const levels = [
       ['basket', 'Moses was hidden in one.'], ['bread', 'Jesus fed everyone.'],
       ['angel', 'Angels told about Jesus.'],
     ]),
+  },
+  flags.dishesLevel && {
+    name: 'Dishes',
+    items: [
+      ...pics('bowl fork spoon knife pan teapot jar'),
+      ...named({ plate: 'reading/dish', cup: 'reading/cup', mug: 'reading/mug', glass: 'reading/glass', pot: 'reading/pot', jug: 'reading/jug' }),
+    ],
+  },
+  flags.schoolLevel && {
+    name: 'School',
+    items: [
+      ...pics('book pencil crayon backpack scissors ruler paintbrush globe paper computer'),
+      ...named({ desk: 'reading/desk', clock: 'reading/clock' }),
+    ],
   },
   flags.instrumentsLevel && {
     name: 'Instruments',

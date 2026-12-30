@@ -130,10 +130,10 @@ test('all four seasons are in every Seasons game', () => {
   }
 });
 
-test('medals come after levels 5, 11 and 16', () => {
-  assert.equal(levels.length, 16);
-  const won = Array.from({ length: 16 }, (_, i) => [i + 1, medalFor(i + 1, 16)]).filter(([, m]) => m);
-  assert.deepEqual(won, [[5, 'bronze'], [11, 'silver'], [16, 'gold']]);
+test('medals come after levels 6, 13 and 19', () => {
+  assert.equal(levels.length, 19);
+  const won = Array.from({ length: 19 }, (_, i) => [i + 1, medalFor(i + 1, 19)]).filter(([, m]) => m);
+  assert.deepEqual(won, [[6, 'bronze'], [13, 'silver'], [19, 'gold']]);
   for (const medal of ['bronze', 'silver', 'gold']) {
     assert.ok(existsSync(new URL(`../public/art/medal-${medal}.svg`, import.meta.url)));
     assert.equal(levels.filter((_, i) => medalFor(i + 1, levels.length) === medal).length, 1);
@@ -154,6 +154,10 @@ test('children see whole words, not letters or shortened words', () => {
       assert.ok(!['burger', 'plane'].includes(item.word), item.word);
     }
   }
+});
+
+test('every level is a category, not a mix of words', () => {
+  for (const { name } of levels) assert.doesNotMatch(name, /words/i);
 });
 
 test('after a level is removed, a saved game is found by its words', () => {

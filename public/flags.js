@@ -18,7 +18,9 @@ export const flags = {
   sounds: true,
   voice: true,
   confetti: true,
-  // Word Match
+  // Word Match: every level is a category, so mixed words are off
+  shortWordsLevels: false,
+  biggerWordsLevel: false,
   colorsLevel: true,
   shapesLevel: true,
   shapeColors: true,
@@ -32,6 +34,13 @@ export const flags = {
   vehiclesLevel: true,
   seasonsLevel: true,
   instrumentsLevel: true,
+  fruitsLevel: true,
+  vegetablesLevel: true,
+  clothesLevel: true,
+  beachLevel: true,
+  homeLevel: true,
+  dishesLevel: true,
+  schoolLevel: true,
   // Characters owned by Marvel and DC. Turn off before selling or widely promoting the app.
   superheroLevel: true,
   specialSounds: false,
