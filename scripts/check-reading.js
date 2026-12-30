@@ -56,6 +56,9 @@ const parts = {
     await pick(b, 'Short u');
     await b.until(`${wordsLeft}.sort().join() === 'bug,hug,jug,mug,rug' && [...document.querySelectorAll('#right img')].every((i) => i.naturalWidth > 0)`, 'short u can be picked');
     await head(b, 'Levels');
+    await pick(b, 'Short e');
+    await b.until(`${wordsLeft}.sort().join() === 'bed,hen,men,pen,ten' && [...document.querySelectorAll('#right img')].every((i) => i.naturalWidth > 0)`, 'short e can be picked');
+    await head(b, 'Levels');
     await pick(b, 'All mixed');
     await b.until(`${wordsLeft}.length === 5 && ${text('Level 1 mixed')}`, 'and all mixed');
     await b.press('#quit');

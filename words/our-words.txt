@@ -135,3 +135,32 @@ gum | a pack of gum, and a face blowing a bubble
 hum | a face humming, with music notes
 tug | two people pulling on a rope
 not with: run jog, run man, rug mat, cup mug, cup sip, cup win, pup dog, pup wag, bug buzz, cut rip, gum pop, hug mom, hug dad, mud dig, up lip, up nod
+
+[Short e]
+hen | a hen
+pen | a pen
+ten | the number 10 with ten dots
+men | two men side by side
+bed | a bed
+
+net | a butterfly net
+jet | a jet plane
+wet | a child dripping wet in the rain
+vet | an animal doctor with a dog
+web | a spider's web
+
+red | a splash of red paint
+wed | a bride and groom
+leg | a leg
+beg | a dog begging for a bone
+
+bell | a gold bell
+well | a wishing well with a bucket
+yell | a face yelling
+fell | someone who slipped on a banana peel
+gem | a blue gem
+
+pet | a hand petting a cat
+egg | an egg
+yes | a green check mark and a thumbs up
+not with: men man, men cop, men tug, men dad, vet dog, vet pup, vet wag, vet man, vet men, vet pet, pet cat, pet lap, beg dog, beg pup, beg wag, beg sit, beg pet, beg vet, ten dot, red dot, wed man, wed men, wed mom, wed dad, wed hug, fell run, fell jog, fell man, yes nod, yes up, yell mad, yell sob, wet kid, wet sad, bed nap, bed cot, egg pan
