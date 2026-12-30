@@ -11,14 +11,13 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fireworks/style.css">
 </head>
 <body>
 <main id="home" class="screen">
   <h1>Learn &amp; Play</h1>
   <div id="games"></div>
-  <div id="playtime">
-    <div class="row"><button id="to-show"></button></div>
-  </div>
+  <div id="playtime"></div>
   <div id="about">
     <p id="offline" class="small" role="status"></p>
     <button id="update" hidden>Check for updates</button>
@@ -31,7 +30,7 @@
     <button id="quit" aria-label="Go to the home screen">Home</button>
     <div id="status"></div>
     <div id="title"></div>
-    <div id="coins" role="img" hidden><span class="coin" aria-hidden="true"></span><span id="coin-count"></span></div>
+    <div id="coins" role="img" hidden></div>
   </header>
   <p id="message" role="status"></p>
   <section id="learn" hidden>
@@ -53,23 +52,6 @@
     <div id="right" class="column"></div>
     <svg id="lines" aria-hidden="true"></svg>
   </section>
-</main>
-
-<main id="shop" class="screen" hidden>
-  <div id="shop-top"><h1>Firework shop</h1><div id="shop-coins" role="img"></div></div>
-  <p id="shop-result" role="status"></p>
-  <div id="shop-list">
-    <h2>Upgrades</h2>
-    <div id="upgrades" class="cards"></div>
-    <h2>Get new fireworks</h2>
-    <div id="fireworks" class="cards"></div>
-  </div>
-  <div id="shop-buttons"><button id="shop-play" class="big"></button><button id="shop-home"></button></div>
-</main>
-
-<main id="show" hidden>
-  <canvas id="sky" tabindex="0" aria-label="The night sky. Tap things to blow them up, or press Space."></canvas>
-  <div id="sky-bar"><div id="sky-time"></div><div id="sky-zone"></div><div><span class="coin" aria-hidden="true"></span><span id="sky-coins"></span></div><button id="stop">Stop</button></div>
 </main>
 
 <div id="overlay" hidden>

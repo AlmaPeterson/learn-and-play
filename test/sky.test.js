@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import {
   answerCoins, blastHit, blastStrength, buyFirework, buyUpgrade, chainBonus, coinsFor, earn, fireworkAt, hitsFor, levelsToGo, minutesText, newSky, passLevel, pokeStrength, rainbowBonus, restoreSky, restoreTurn, shopSize, short, sizeAt, spendMinute, strengthAt, things, tricks, tricksOf, upgradePrice, upgrades, zoneAt,
 } from '../public/fireworks/sky.js';
@@ -97,7 +97,7 @@ test('big numbers are short', () => {
 
 test('every flying picture exists', () => {
   for (const name of ['kite', 'bird', 'cloud', 'plane', 'helicopter', 'rocket', 'satellite', 'ufo', 'comet']) {
-    assert.ok(existsSync(new URL(`../public/art/sky-${name}.svg`, import.meta.url)), name);
+    assert.ok(existsSync(new URL(`../public/fireworks/art/${name}.svg`, import.meta.url)), name);
   }
 });
 
@@ -156,4 +156,15 @@ test('the zooming rocket pops with one tap in every zone, and the fastest things
 test('a minute cut off by closing the app goes on from the same second', () => {
   assert.deepEqual(restoreTurn('{"clock":41.5,"coins":120}'), { clock: 41.5, coins: 120 });
   for (const bad of [null, '', '{', 'null', '{"clock":60,"coins":1}', '{"clock":-1,"coins":1}', '{"clock":5,"coins":-1}', '{"coins":1}']) assert.equal(restoreTurn(bad), null);
+});
+
+test('the fireworks folder can be shared: it needs only four files from outside', () => {
+  const folder = new URL('../public/fireworks/', import.meta.url);
+  const outside = new Set();
+  for (const file of readdirSync(folder).filter((f) => f.endsWith('.js'))) {
+    const code = readFileSync(new URL(file, folder), 'utf8');
+    for (const [, from] of code.matchAll(/(?:from|import)\s*\(?\s*'([^']+)'/g)) if (!from.startsWith('./')) outside.add(from);
+    assert.doesNotMatch(code, /['"`](?:\.\.\/)*(?:art|audio)\/[^'"`]*['"`](?!, import\.meta\.url)/, `${file}: pictures and sounds come from its own folder`);
+  }
+  assert.deepEqual([...outside].sort(), ['../core/feedback.js', '../core/storage.js', '../core/ui.js', '../flags.js']);
 });

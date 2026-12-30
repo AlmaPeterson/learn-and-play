@@ -10,7 +10,7 @@ export function loadSprites() {
     const image = new Image();
     images.set(name, image);
     image.onerror = () => images.delete(name); // try again next time
-    image.src = `art/sky-${name}.svg`;
+    image.src = new URL(`art/${name}.svg`, import.meta.url).href;
   }
 }
 

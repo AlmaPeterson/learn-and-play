@@ -1,0 +1,75 @@
+/* The fireworks, the shop, and the coins and playtime that lead to them. Loaded after the app's own style.css,
+   which gives the plain button, .screen, .big and .row. */
+#playtime { display: flex; flex-direction: column; gap: 12px; font-size: 22px; }
+#to-show { font-size: 24px; padding: 8px 24px; min-height: 52px; background: #ffd027; border-color: #b98a00; font-weight: bold; }
+#coins { font-size: 24px; font-weight: bold; white-space: nowrap; }
+.flying-coin { position: fixed; z-index: 5; font-size: 34px; font-weight: bold; white-space: nowrap; color: #17324d; background: #fff; border-radius: 1em; padding: 0 .4em; pointer-events: none; }
+.coin { display: inline-block; width: .85em; height: .85em; margin: 0 .25em 0 .1em; vertical-align: -.08em; border-radius: 50%;
+  background: #ffd027; border: .12em solid #b98a00; }
+#shop { background: #16245c; color: #fff; gap: 8px; }
+#shop-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#shop h1 { font-size: 40px; margin: 0; }
+#shop h2 { font-size: 24px; margin: 10px 0 6px; }
+#shop-coins { font-size: 34px; font-weight: bold; white-space: nowrap; }
+#shop-result { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } /* only for screen readers */
+#shop-list { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+#upgrades { grid-template-columns: repeat(4, 1fr); }
+.card { background: #fff; color: #17324d; border-radius: 18px; padding: 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.card { position: relative; }
+.card.pick { box-shadow: inset 0 0 0 4px #17803d; }
+.card .tag { position: absolute; top: -5px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: #17603a; color: #fff; font-size: 13px; padding: 2px 8px; border-radius: 10px; }
+.card .mark { height: 56px; font-size: 42px; line-height: 56px; display: flex; justify-content: center; align-items: center; }
+.card .mark canvas { width: 40px; height: 40px; border-radius: 12px; margin: 8px 1px; background: #16245c; }
+.card .level { flex: none; font-size: 15px; color: #4d6172; }
+.card.using { box-shadow: inset 0 0 0 5px #ffd027; }
+.card h3 { font-size: 20px; margin: 0; flex: 1; }
+.card p { font-size: 17px; margin: 0; }
+.card canvas { width: 90px; height: 90px; border-radius: 14px; }
+.card .have { font-weight: bold; color: #17603a; flex: none; min-height: 48px; line-height: 48px; }
+.buy { font-size: 18px; min-height: 48px; padding: 4px 10px; white-space: nowrap; background: #17603a; border-color: #17603a; color: #fff; }
+.buy:disabled { background: #e6ecf1; border-color: #c3d0da; color: #4d6172; cursor: default; }
+#shop-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+#shop-home { font-size: 24px; padding: 10px 28px; color: #17324d; }
+#show { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: #0c1a4e; }
+#sky { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+#sky-bar { position: absolute; top: max(10px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right));
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; color: #fff; font-size: 30px; font-weight: bold;
+  text-shadow: 0 2px 4px #0a1130; pointer-events: none; }
+#sky-zone { font-size: 24px; text-align: center; }
+#stop { pointer-events: auto; font-size: 18px; min-height: 48px; padding: 4px 16px; background: rgba(10, 17, 48, .7); border-color: #8fb4cc; color: #fff; }
+
+/* Small screens, as in style.css. */
+@media (max-width: 600px) {
+  #coins { font-size: 20px; }
+  .flying-coin { font-size: 22px; }
+  #playtime { font-size: 17px; }
+  #to-show { font-size: 19px; }
+  #stop { font-size: 15px; padding: 2px 10px; }
+  #shop h1 { font-size: 26px; }
+  #shop-coins { font-size: 24px; }
+  #shop h2 { font-size: 20px; }
+  .cards { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+  #upgrades { grid-template-columns: 1fr 1fr; }
+  .card h3 { font-size: 17px; }
+  .card p { font-size: 15px; }
+  #shop-home { font-size: 19px; padding: 6px 18px; min-height: 48px; }
+  #sky-bar { font-size: 24px; }
+  #sky-zone { font-size: 18px; }
+}
+@media (max-height: 500px) {
+  #coins { font-size: 19px; }
+  .flying-coin { font-size: 22px; }
+  #playtime { font-size: 16px; gap: 4px; }
+  #to-show { font-size: 17px; padding: 2px 18px; min-height: 44px; }
+  #stop { font-size: 15px; min-height: 44px; padding: 2px 12px; }
+  #shop { gap: 4px; }
+  #shop h1 { font-size: 22px; }
+  #shop h2 { font-size: 18px; margin: 4px 0; }
+  #shop-coins { font-size: 22px; }
+  .card canvas { width: 60px; height: 60px; }
+  #shop-buttons { flex-wrap: nowrap; }
+  #shop-home { font-size: 18px; padding: 2px 18px; min-height: 44px; }
+  #sky-bar { font-size: 22px; }
+  #sky-zone { font-size: 18px; }
+}

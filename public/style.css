@@ -30,8 +30,6 @@ button:focus-visible { outline: 5px solid #17324d; outline-offset: 3px; }
 .game-card b { font-size: 30px; }
 .game-card .place { font-size: 24px; background: #17603a; color: #fff; border-radius: 14px; padding: 4px 22px; }
 .game-card .records { font-size: 17px; line-height: 1.2; }
-#playtime { display: flex; flex-direction: column; gap: 12px; font-size: 22px; }
-#to-show { font-size: 24px; padding: 8px 24px; min-height: 52px; background: #ffd027; border-color: #b98a00; font-weight: bold; }
 #about { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 22px; }
@@ -40,8 +38,6 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 #title:empty { display: none; }
 /* Wide enough that the title and coins always get their own row. */
 #title { flex: 1 1 calc(100% - 130px); text-align: center; }
-#coins { font-size: 24px; font-weight: bold; white-space: nowrap; }
-.flying-coin { position: fixed; z-index: 5; font-size: 34px; font-weight: bold; white-space: nowrap; color: #17324d; background: #fff; border-radius: 1em; padding: 0 .4em; pointer-events: none; }
 /* One row of hearts across the screen. They shrink as more are earned, so up to 40 fit. */
 #health { flex: 1; min-width: 0; height: 36px; display: flex; align-items: center; }
 #health svg { flex: 0 1 36px; min-width: 0; height: 100%; fill: #e0303e; stroke: #b3202c; stroke-width: 2; }
@@ -73,40 +69,6 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 #lines line { stroke: #17803d; stroke-width: 7; stroke-linecap: round; }
 #lines line.dragging { stroke: #1d4ed8; }
 
-.coin { display: inline-block; width: .85em; height: .85em; margin: 0 .25em 0 .1em; vertical-align: -.08em; border-radius: 50%;
-  background: #ffd027; border: .12em solid #b98a00; }
-#shop { background: #16245c; color: #fff; gap: 8px; }
-#shop-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-#shop h1 { font-size: 40px; margin: 0; }
-#shop h2 { font-size: 24px; margin: 10px 0 6px; }
-#shop-coins { font-size: 34px; font-weight: bold; white-space: nowrap; }
-#shop-result { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } /* only for screen readers */
-#shop-list { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
-#upgrades { grid-template-columns: repeat(4, 1fr); }
-.card { background: #fff; color: #17324d; border-radius: 18px; padding: 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.card { position: relative; }
-.card.pick { box-shadow: inset 0 0 0 4px #17803d; }
-.card .tag { position: absolute; top: -5px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: #17603a; color: #fff; font-size: 13px; padding: 2px 8px; border-radius: 10px; }
-.card .mark { height: 56px; font-size: 42px; line-height: 56px; display: flex; justify-content: center; align-items: center; }
-.card .mark canvas { width: 40px; height: 40px; border-radius: 12px; margin: 8px 1px; background: #16245c; }
-.card .level { flex: none; font-size: 15px; color: #4d6172; }
-.card.using { box-shadow: inset 0 0 0 5px #ffd027; }
-.card h3 { font-size: 20px; margin: 0; flex: 1; }
-.card p { font-size: 17px; margin: 0; }
-.card canvas { width: 90px; height: 90px; border-radius: 14px; }
-.card .have { font-weight: bold; color: #17603a; flex: none; min-height: 48px; line-height: 48px; }
-.buy { font-size: 18px; min-height: 48px; padding: 4px 10px; white-space: nowrap; background: #17603a; border-color: #17603a; color: #fff; }
-.buy:disabled { background: #e6ecf1; border-color: #c3d0da; color: #4d6172; cursor: default; }
-#shop-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-#shop-home { font-size: 24px; padding: 10px 28px; color: #17324d; }
-#show { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: #0c1a4e; }
-#sky { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
-#sky-bar { position: absolute; top: max(10px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right));
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; color: #fff; font-size: 30px; font-weight: bold;
-  text-shadow: 0 2px 4px #0a1130; pointer-events: none; }
-#sky-zone { font-size: 24px; text-align: center; }
-#stop { pointer-events: auto; font-size: 18px; min-height: 48px; padding: 4px 16px; background: rgba(10, 17, 48, .7); border-color: #8fb4cc; color: #fff; }
 
 #overlay { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(23, 50, 77, .6);
   display: flex; align-items: center; justify-content: center; padding: 24px; }
@@ -198,8 +160,6 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   #health svg { flex: 0 0 calc(100% / var(--per-row, 11)); max-width: 22px; height: auto; max-height: 22px; }
   #count { font-size: 24px; }
   #title { flex-basis: 70%; }
-  #coins { font-size: 20px; }
-  .flying-coin { font-size: 22px; }
   #message { font-size: 20px; min-height: 28px; margin: 4px 0; }
   .column { width: 38%; gap: 8px; }
   .tile { font-size: clamp(16px, 5.2vw, 28px); border-width: 3px; border-radius: 14px; }
@@ -212,10 +172,7 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   .game-card b { font-size: 19px; }
   .game-card .place { font-size: 18px; padding: 4px 12px; }
   .game-card .records { font-size: 14px; }
-  #playtime { font-size: 17px; }
-  #to-show { font-size: 19px; }
   #overlay-second { font-size: 20px; }
-  #stop { font-size: 15px; padding: 2px 10px; }
   /* The alphabet gets its own two rows of 13. */
   [data-game=letters] #coins { margin-left: auto; }
   #progress { order: 3; flex: 1 0 100%; flex-wrap: wrap; gap: 0; font-size: 14px; line-height: 21px; }
@@ -241,16 +198,6 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   .game-card .records { padding: 0 6px; }
   .big { font-size: 24px; padding: 12px 28px; }
   .small { font-size: 15px; }
-  #shop h1 { font-size: 26px; }
-  #shop-coins { font-size: 24px; }
-  #shop h2 { font-size: 20px; }
-  .cards { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
-  #upgrades { grid-template-columns: 1fr 1fr; }
-  .card h3 { font-size: 17px; }
-  .card p { font-size: 15px; }
-  #shop-home { font-size: 19px; padding: 6px 18px; min-height: 48px; }
-  #sky-bar { font-size: 24px; }
-  #sky-zone { font-size: 18px; }
   #overlay > div { padding: 24px 20px; font-size: 20px; }
   #overlay h2 { font-size: 32px; }
 }
@@ -259,8 +206,6 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   .screen { padding-top: max(4px, env(safe-area-inset-top)); padding-bottom: max(6px, env(safe-area-inset-bottom)); }
   header { flex-wrap: nowrap; font-size: 17px; }
   #title { order: -1; flex: 0 1 auto; }
-  #coins { font-size: 19px; }
-  .flying-coin { font-size: 22px; }
   #quit { order: -2; }
   #quit { padding: 2px 14px; min-height: 44px; border-width: 3px; }
   #health { height: 24px; justify-content: flex-end; }
@@ -279,11 +224,8 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   .game-card b { font-size: 20px; }
   .game-card .place { font-size: 17px; padding: 1px 14px; }
   .game-card .records { font-size: 13px; }
-  #playtime { font-size: 16px; gap: 4px; }
-  #to-show { font-size: 17px; padding: 2px 18px; min-height: 44px; }
   #about { flex-direction: row; gap: 14px; }
   #overlay-second { font-size: 18px; padding: 6px 20px; }
-  #stop { font-size: 15px; min-height: 44px; padding: 2px 12px; }
   #progress { font-size: 15px; line-height: 22px; }
   #progress span { flex: 0 1 20px; }
   #learn { flex-direction: row; gap: 16px; }
@@ -314,15 +256,6 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   .big { font-size: 22px; padding: 6px 32px; }
   .small { font-size: 14px; }
   #update { font-size: 16px; padding: 2px 18px; min-height: 44px; }
-  #shop { gap: 4px; }
-  #shop h1 { font-size: 22px; }
-  #shop h2 { font-size: 18px; margin: 4px 0; }
-  #shop-coins { font-size: 22px; }
-  .card canvas { width: 60px; height: 60px; }
-  #shop-buttons { flex-wrap: nowrap; }
-  #shop-home { font-size: 18px; padding: 2px 18px; min-height: 44px; }
-  #sky-bar { font-size: 22px; }
-  #sky-zone { font-size: 18px; }
   #overlay > div { padding: 16px 32px; font-size: 18px; }
   #overlay h2 { font-size: 28px; }
   #overlay { padding: 8px; }

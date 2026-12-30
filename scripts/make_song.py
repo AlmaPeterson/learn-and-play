@@ -1,4 +1,4 @@
-"""Performs the firework song with sampled instruments and writes public/audio/finale.mp3.
+"""Performs the firework song with sampled instruments and writes public/fireworks/audio/finale.mp3.
 
 Our own rock-orchestra version of the end of Tchaikovsky's 1812 Overture (1880, public domain).
 Needs: pip install numpy tinysoundfont, ffmpeg, and MuseScore_General.sf3 (MIT license) from
@@ -15,7 +15,7 @@ import tinysoundfont
 
 RATE = 44100
 BEAT = 60 / 98
-OUT = Path(__file__).parent.parent / 'public/audio/finale.mp3'
+OUT = Path(__file__).parent.parent / 'public/fireworks/audio/finale.mp3'
 rng = np.random.default_rng(1812)
 
 EB, FM, AB, BB, CM = (3, 7, 10), (5, 8, 0), (8, 0, 3), (10, 2, 5), (0, 3, 7)

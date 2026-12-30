@@ -39,10 +39,10 @@ To lock a child in completely, use the device's own lock: **app pinning** on And
 To update, tap **Check for updates** on the home screen. To roll back, publish the earlier commit.
 
 ## How it fits together
-`app.js` is the home screen, coins and playtime. `core/` has what games share: the tap-and-drag board, spelling a word, sounds, messages, saving and offline play. Each folder in `games/` is one game, listed in `games/index.js`. `fireworks/` is the playtime game and shop. `sw.js` saves every file listed in the generated `precache.js`.
+`app.js` is the home screen and what happens around a game. `core/` has what games share: the tap-and-drag board, spelling a word, sounds, messages, saving and offline play. Each folder in `games/` is one game, listed in `games/index.js`. `fireworks/` is everything about playtime: the firework game, shop, coins, saved minutes, styles, pictures and song. `sw.js` saves every file listed in the generated `precache.js`.
 
 ## Credits
-- Song: our own short arrangement of the end of the 1812 Overture by Tchaikovsky (public domain), performed by `scripts/make_song.py` with the MuseScore General instruments (MIT, see `public/audio/LICENSE.txt`).
+- Song: our own short arrangement of the end of the 1812 Overture by Tchaikovsky (public domain), performed by `scripts/make_song.py` with the MuseScore General instruments (MIT, see `public/fireworks/audio/LICENSE.txt`).
 - Letter sounds: [Letter Sounds](https://github.com/bblodget/Letter_Sounds) by Bob and Brandon Blodget (GPL 3.0, see `public/voice/LICENSE.txt`). The E sound, letter names, words and sentences were made with Kokoro (Apache 2.0), voice "Michael".
 - Pictures: many are our own (`scripts/draw_word_art.py`, `scripts/draw_letter_art.py`). Others by [OpenMoji](https://openmoji.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Special Sounds Spelling pictures combine and change OpenMoji pictures (`scripts/draw_spelling_art.py`) and are under the same license.
 - The superhero characters belong to Marvel and DC; this is a free fan-made learning app, not connected to them.

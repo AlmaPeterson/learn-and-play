@@ -47,7 +47,7 @@ export const sets = [
        but | I like corn, ___ I do not like carrots. | carrot
        day | We play at the beach all ___. | beach`),
   set(`be | I want to ___ a farmer. | tractor
-       two | A bird has ___ wings. | sky-bird
+       two | A bird has ___ wings. | bird
        if | Take an umbrella ___ it rains. | umbrella`),
   set(`or | Do you want an apple ___ a pear? | pear
        did | Where ___ the rabbit go? | animal-rabbit

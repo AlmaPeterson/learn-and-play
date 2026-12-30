@@ -33,7 +33,7 @@ function note(audio, out, key, from, length, wave, volume) {
 export function loadSong() {
   const audio = getAudio();
   if (!audio) return Promise.resolve(null);
-  recording ??= fetch('audio/finale.mp3')
+  recording ??= fetch(new URL('audio/finale.mp3', import.meta.url))
     .then((response) => { if (!response.ok) throw new Error('no song'); return response.arrayBuffer(); })
     // Older iPads only support the callback form of decodeAudioData.
     .then((data) => new Promise((resolve, reject) => { audio.decodeAudioData(data, resolve, reject); }))
