@@ -6,7 +6,7 @@ import { read, testing, write } from './core/storage.js';
 import { $, overlayOpen, picture, showOverlay, showScreen } from './core/ui.js';
 import { drawShop } from './fireworks/shop.js';
 import { playShow, prepareShow } from './fireworks/show.js';
-import { answerCoins, earn, levelsToGo, minutesText, passLevel, restoreSky, short, skyRules, spendMinute } from './fireworks/sky.js';
+import { answerCoins, earn, levelsToGo, minutesText, passLevel, restoreSky, short, spendMinute } from './fireworks/sky.js';
 import { coin, loadSong, startSong, stopSong } from './fireworks/song.js';
 import { flags } from './flags.js';
 import { games } from './games/index.js';
@@ -40,11 +40,9 @@ function showHome() {
   $('playtime').hidden = !flags.playtime;
   const stars = '⭐'.repeat(sky.steps) + '☆'.repeat(levelsToGo(sky));
   $('stars').textContent = stars;
-  $('stars-text').textContent = `${levelsText(levelsToGo(sky))} to earn a minute of fireworks`;
+  $('stars').setAttribute('aria-label', `${levelsText(levelsToGo(sky))} to earn a minute of fireworks`);
   $('to-show').hidden = !sky.minutes;
-  $('to-show').textContent = `Play fireworks: ${minutesText(sky.minutes)}`;
-  $('to-shop').hidden = !(sky.coins || sky.minutes);
-  $('to-shop').textContent = `Firework shop: ${short(sky.coins)} ${sky.coins === 1 ? 'coin' : 'coins'}`;
+  $('to-show').textContent = `Fireworks: ${minutesText(sky.minutes)}`;
   showScreen('home');
 }
 
@@ -110,7 +108,7 @@ const shared = {
       title,
       image,
       text: `${text} You earned ${minutesText(earned)} of fireworks!${sky.minutes > earned ? ` With what you saved, you have ${sky.minutes}.` : ''} Play now, or save it for a longer turn later.`,
-      first: { text: `Play now: ${minutesText(sky.minutes)}`, run: () => startShow(won ? null : game) },
+      first: { text: `Play now: ${minutesText(sky.minutes)}`, run: () => openShop(won ? null : game) },
       second: { text: 'Save it for later', run: go },
     });
   },
@@ -147,15 +145,16 @@ function flyCoin(tile) {
 }
 
 // ---- fireworks ----
+// The shop is the way in to the fireworks, so it only opens when there are minutes to play.
 // game: where to go back to afterwards, or null for the home screen.
-function openShop(game = null, result = '') {
+function openShop(game = null) {
   leaveGame();
+  stopSong();
   prepareShow();
   loadSong();
   showScreen('shop');
   const pay = sky.up.answers ? `${short(answerCoins(sky.up.answers))} coins` : 'a coin';
-  $('shop-result').textContent = result || `Every right answer gives you ${pay}. Every ${skyRules.levelsPerMinute} levels give you a minute of fireworks, and so does every special sound!`;
-  $('shop-play').hidden = !sky.minutes;
+  $('shop-result').textContent = `Every right answer gives you ${pay}.`;
   $('shop-play').textContent = `Play fireworks: ${minutesText(sky.minutes)}`;
   $('shop-play').onclick = () => startShow(game);
   $('shop-home').textContent = game ? 'Keep going' : 'Home';
@@ -174,7 +173,7 @@ function bought(next, message) {
 
 // Plays every saved minute in one turn.
 function startShow(game = null) {
-  if (!sky.minutes) return openShop(game);
+  if (!sky.minutes) return showHome();
   leaveGame();
   stopSong();
   showScreen('show');
@@ -191,7 +190,15 @@ function startShow(game = null) {
       if (!begun) return openShop(game);
       const record = oldBest > 0 && sky.best > oldBest ? ' Your best minute yet!' : '';
       const left = sky.minutes ? ` You still have ${minutesText(sky.minutes)}.` : '';
-      openShop(game, `You blew up ${hits} ${hits === 1 ? 'thing' : 'things'} and got ${short(coins)} coins!${record}${left} Now pick something to buy.`);
+      showOverlay({
+        title: 'Great fireworks!',
+        text: `You blew up ${hits} ${hits === 1 ? 'thing' : 'things'} and got ${short(coins)} coins!${record}${left} Save your coins for your next fireworks!`,
+        first: { text: game ? 'Keep going' : 'Home', run: () => (game ? play(game) : showHome()) },
+      });
+      // The button waits a second, so a child still tapping at the sky does not miss the score.
+      const button = $('overlay-first');
+      button.disabled = true;
+      setTimeout(() => { button.disabled = false; button.focus(); }, 1000);
     },
   });
 }
@@ -211,8 +218,7 @@ $('stop').addEventListener('click', () => {
 
 // ---- start ----
 $('quit').addEventListener('click', showHome);
-$('to-shop').addEventListener('click', () => openShop());
-$('to-show').addEventListener('click', () => startShow());
+$('to-show').addEventListener('click', () => openShop());
 showHome();
 if (testing) {
   $('test').hidden = false;

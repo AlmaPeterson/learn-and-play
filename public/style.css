@@ -74,7 +74,6 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 #lines line { stroke: #17803d; stroke-width: 7; stroke-linecap: round; }
 #lines line.dragging { stroke: #1d4ed8; }
 
-#to-shop { font-size: 22px; padding: 8px 24px; min-height: 48px; background: #16245c; border-color: #16245c; color: #fff; }
 .coin { display: inline-block; width: .85em; height: .85em; margin: 0 .25em 0 .1em; vertical-align: -.08em; border-radius: 50%;
   background: #ffd027; border: .12em solid #b98a00; }
 #shop { background: #16245c; color: #fff; gap: 8px; }
@@ -242,7 +241,6 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   .game-card .records { padding: 0 6px; }
   .big { font-size: 24px; padding: 12px 28px; }
   .small { font-size: 15px; }
-  #to-shop { font-size: 18px; }
   #shop h1 { font-size: 26px; }
   #shop-coins { font-size: 24px; }
   #shop-result { font-size: 17px; }
@@ -316,7 +314,7 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   [data-game=letters] .tile { font-size: 46px; padding: 3px; }
   .big { font-size: 22px; padding: 6px 32px; }
   .small { font-size: 14px; }
-  #to-shop, #update { font-size: 16px; padding: 2px 18px; min-height: 44px; }
+  #update { font-size: 16px; padding: 2px 18px; min-height: 44px; }
   #shop { gap: 4px; }
   #shop h1 { font-size: 22px; }
   #shop h2 { font-size: 18px; margin: 4px 0; }
