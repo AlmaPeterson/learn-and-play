@@ -33,11 +33,14 @@ const parts = {
     assert.deepEqual((await b.run(wordsLeft)).sort(), ['bat', 'cat', 'hat', 'mat', 'rat']);
     await match(b, 'cat', 'hat');
     await b.until(`${text('Listen, and try again!')} && ${wordsLeft}.length === 5`, 'a mistake only says try again');
-    const lit = `[...document.querySelectorAll('.heard .now, .heard.now')].map((e) => e.textContent).join()`;
+    const lit = `[...document.querySelectorAll('.heard .now')].map((e) => e.textContent).join('')`;
+    // Every change is written down, because the letters of the whole word go by quickly.
+    await b.run(`(() => { window.seen = []; const look = () => { const now = ${lit}; if (now && now !== window.seen.at(-1)) window.seen.push(now); }; look(); new MutationObserver(look).observe(document.getElementById('left'), { subtree: true, childList: true, attributes: true }); })()`);
     for (const part of ['c', 'a', 't', 'cat']) {
       await b.until(`${lit} === '${part}' && document.getElementById('play').inert`, `"${part}" lights up while the rest waits`);
       if (folder && part !== 't') await b.picture(`${folder}/listen-${part}.png`);
     }
+    assert.deepEqual(await b.run('window.seen'), ['c', 'a', 't', 'c', 'ca', 'cat'], 'the whole word lights up from the first letter to the last');
     // A real press on Home does nothing meanwhile.
     const home = await b.run(`(() => { const r = document.getElementById('quit').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
     await b.mouse('mousePressed', ...home); await b.mouse('mouseReleased', ...home);

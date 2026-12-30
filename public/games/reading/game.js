@@ -116,7 +116,8 @@ function connect(left, right) {
   if (roundDone(progress)) timer = setTimeout(endRound, star ? 2000 : 1300);
 }
 
-// Sounds the word out and lights up each sound, then the whole word. Nothing can be pressed until it is done.
+// Sounds the word out and lights up each sound. Then, as the whole word is said, it fills with light
+// from the first letter to the last, like reading it. Nothing can be pressed until it is done.
 function listen(word, tile) {
   listening = { word, tile, from: performance.now() };
   $('play').inert = true;
@@ -127,7 +128,10 @@ function listen(word, tile) {
   whole.append(...parts);
   tile.replaceChildren(whole);
   tile.classList.add('heard');
-  const light = (i) => [...parts, whole].forEach((el, n) => el.classList.toggle('now', n === i));
+  const light = (i, reading) => {
+    whole.classList.toggle('whole', reading);
+    parts.forEach((el, n) => el.classList.toggle('now', reading ? n <= i : n === i));
+  };
   const longest = setTimeout(stop, 10000); // never stuck, even if a recording does not load
   timer = longest;
   soundOut(word, 0.5, light).then((seconds) => {

@@ -30,7 +30,7 @@ export const wordFile = (word) => `word-${word.toLowerCase().replace(/ /g, '-')}
 export const sentenceFile = (text) => `sentence-${text.toLowerCase().replace(/[^a-z ]/g, '').replace(/ +/g, '-')}`;
 
 // Gives the seconds until it has all been said, or null if something else was said instead.
-// started(i) is called when names[i] begins, unless something else is said first.
+// started(i, seconds) is called when names[i] begins, with its length, unless something else is said first.
 async function play(names, delay = 0, started = null) {
   hush();
   const mine = turn;
@@ -41,7 +41,7 @@ async function play(names, delay = 0, started = null) {
   let when = audio.currentTime + delay;
   for (const [i, buffer] of buffers.entries()) {
     if (!buffer) continue;
-    if (started) cues.push(setTimeout(() => started(i), (when - audio.currentTime) * 1000));
+    if (started) cues.push(setTimeout(() => started(i, buffer.duration), (when - audio.currentTime) * 1000));
     const source = audio.createBufferSource();
     source.buffer = buffer;
     source.connect(audio.destination);
@@ -60,8 +60,16 @@ const PAIRS = { ck: 'k', qu: 'q', wh: 'w', sh: 'sh', ch: 'ch', th: 'th' };
 // The letters of a word, grouped by sound: sh, i, p
 export const soundParts = (word) => word.match(/ck|qu|wh|sh|ch|th|(.)\1|./g);
 export const soundFiles = (word) => soundParts(word).map((part) => soundFile(PAIRS[part] || part[0]));
-// "c ... a ... t ... cat". started(i) is called as each part of soundParts begins, and last for the whole word.
-export const soundOut = (word, delay = 0, started = null) => play([...soundFiles(word), wordFile(word)], delay, started);
+// "c ... a ... t ... cat". started(i, false) is called as each part of soundParts begins.
+// While the whole word is said, started(i, true) goes through the parts again, evenly spread over the word.
+export function soundOut(word, delay = 0, started = null) {
+  const files = soundFiles(word);
+  return play([...files, wordFile(word)], delay, started && ((i, seconds) => {
+    if (i < files.length) { started(i, false); return; }
+    started(0, true);
+    for (let n = 1; n < files.length; n++) cues.push(setTimeout(() => started(n, true), (seconds * 1000 * n) / files.length));
+  }));
+}
 // "B, R, says br, in ... brown"
 export const sayBlendAndWord = (sound, word) => play([blendFile(sound), wordFile(word)]);
 export const saySentence = (text, delay = 0) => play([sentenceFile(text)], delay);
