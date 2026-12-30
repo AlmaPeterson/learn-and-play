@@ -31,6 +31,11 @@ Address: https://almapeterson.github.io/learn-and-play/ (published from `main` w
 2. While still on Wi-Fi, open it **from the new icon** and wait for "Ready to play without internet".
 3. Turn on airplane mode and open it again to check.
 
+## On an Android phone or tablet
+Open the address in Chrome, then menu > Add to Home screen, and play from that icon. The first touch hides the browser bar and the phone's buttons. Swiping from the edge still brings the buttons back for a moment: that is how a grown-up leaves.
+
+To lock a child in completely, use the device's own lock: **app pinning** on Android (Settings > Security), or **Guided Access** on iPad and iPhone (Settings > Accessibility). A web app cannot do that by itself.
+
 To update, tap **Check for updates** on the home screen. To roll back, publish the earlier commit.
 
 ## How it fits together

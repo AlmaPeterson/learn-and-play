@@ -8,9 +8,11 @@ export const flags = {
   // Shared by every game
   playtime: true, // coins, the firework game and saved minutes
   beatBonus: true, // a ball bounces on a drum in the firework game, and a pop on the beat is worth more
+  beatSound: true, // a drum sound as the ball lands (needs beatBonus)
   fastWarnings: true, // a picture at the edge before something fast flies in
   zoomingRocket: true, // a rare, very fast rocket worth many coins
   skySong: true, // stars for the tune and windows for the drums, behind the fireworks
+  stayInGame: true, // full screen on Android, and the Back button does not leave at once
   dragToConnect: true,
   sounds: true,
   voice: true,

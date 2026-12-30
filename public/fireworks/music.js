@@ -91,6 +91,12 @@ export function beatNow(place) {
   return off >= -beatRules.early && off <= beatRules.late ? beat : null;
 }
 
+// The next beat to hear, and the seconds until it. After the last one, the song starts again at beat 0.
+export function nextBeat(place, length) {
+  const beat = Math.max(0, Math.ceil(place / BEAT - 1e-6)), at = beat * BEAT;
+  return at < length ? { beat, wait: Math.max(0, at - place) } : { beat: 0, wait: length - place };
+}
+
 // The steady beat to look at. high: the ball, from 0 on the drum to 1 at the top. It lands on every beat.
 // size: how much everything bumps, 1 on the beat. gold: a cannon fires on the closest beat.
 const RISE_TIME = 0.12, SETTLE = 0.2; // seconds

@@ -59,3 +59,13 @@ test('damaged saves are ignored', () => {
   for (const bad of [null, '', 'x', '0', '9', '-1', '1.5']) assert.equal(restore(bad), null);
   assert.deepEqual(restore('4'), { level: 4, round: 0, matched: [] });
 });
+
+test('coming back goes on from the same matches', () => {
+  const middle = { level: 0, round: 1, matched: ['B'] };
+  assert.deepEqual(restore('0', JSON.stringify(middle)), middle);
+  assert.equal(restore('0', JSON.stringify(newGame())), null);
+  // Matches from another level, or damaged ones, are ignored. The level is kept.
+  for (const bad of ['', '{', 'null', JSON.stringify(middle), '{"level":4,"round":2,"matched":[]}', '{"level":4,"round":0,"matched":["A"]}', '{"level":4,"round":0,"matched":["M","N","O"]}']) {
+    assert.deepEqual(restore('4', bad), { level: 4, round: 0, matched: [] });
+  }
+});

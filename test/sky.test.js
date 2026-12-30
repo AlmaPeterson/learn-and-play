@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import {
-  answerCoins, blastHit, buyFirework, buyUpgrade, chainBonus, coinsFor, earn, fireworkAt, hitsFor, levelsToGo, minutesText, newSky, passLevel, pokeStrength, rainbowBonus, restoreSky, shopSize, short, sizeAt, spendMinute, strengthAt, things, tricks, tricksOf, upgradePrice, upgrades, zoneAt,
+  answerCoins, blastHit, buyFirework, buyUpgrade, chainBonus, coinsFor, earn, fireworkAt, hitsFor, levelsToGo, minutesText, newSky, passLevel, pokeStrength, rainbowBonus, restoreSky, restoreTurn, shopSize, short, sizeAt, spendMinute, strengthAt, things, tricks, tricksOf, upgradePrice, upgrades, zoneAt,
 } from '../public/fireworks/sky.js';
 
 test('buying takes the coins and never goes below zero', () => {
@@ -144,4 +144,9 @@ test('the zooming rocket pops with one tap in every zone, and the fastest things
   assert.ok(coinsFor('zoomer', 5) > coinsFor('zoomer', 0));
   const fastest = Object.values(things).filter((t) => t.speed > 0.3);
   assert.ok(fastest.length && fastest.every((t) => t.warns));
+});
+
+test('a minute cut off by closing the app goes on from the same second', () => {
+  assert.deepEqual(restoreTurn('{"clock":41.5,"coins":120}'), { clock: 41.5, coins: 120 });
+  for (const bad of [null, '', '{', 'null', '{"clock":60,"coins":1}', '{"clock":-1,"coins":1}', '{"clock":5,"coins":-1}', '{"coins":1}']) assert.equal(restoreTurn(bad), null);
 });

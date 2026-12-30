@@ -1,5 +1,5 @@
 // Alphabet Animals: learn three letters, then match each to its animal twice. One mistake goes back to A B C.
-import { drawBoard, finishPair, markWrong } from '../../core/board.js';
+import { drawBoard, findChoice, finishPair, markWrong } from '../../core/board.js';
 import { playSound } from '../../core/feedback.js';
 import { read, write } from '../../core/storage.js';
 import { $, picture, say } from '../../core/ui.js';
@@ -7,10 +7,15 @@ import { hush, sayLetter, sayLetterAndWord, sayWord, voiceOn } from '../../core/
 import { alphabet, animals, artFor } from './letters.js';
 import { answer, deal, levels, newGame, restore } from './rules.js';
 
-const LEVEL = 'letters-level';
+const LEVEL = 'letters-level', PLACE = 'letters-place';
 let app = null;
 let state = newGame();
 let timer = null;
+const load = () => restore(read(LEVEL), read(PLACE));
+function save() {
+  write(LEVEL, state.level);
+  write(PLACE, JSON.stringify(state));
+}
 const names = (level) => levels[level].join(' ');
 const isFor = (letter) => `${letter} is for ${animals[letter]}`;
 const sayWithAnimal = (...letters) => sayLetterAndWord(...letters.map((l) => [l, animals[l]]));
@@ -32,13 +37,14 @@ function drawProgress() {
   $('status').replaceChildren(bar);
 }
 
-// Shows the new letters with their animals before testing them.
+// Shows the new letters with their animals before testing them. Skips that in the middle of a level.
 function resume() {
-  state = restore(read(LEVEL)) || newGame();
+  state = load() || newGame();
   $('learn').hidden = false;
   $('board').hidden = true;
   $('title').textContent = '';
   drawProgress();
+  if (state.round || state.matched.length) return startRound();
   say('Learn these. Tap to hear them');
   $('learn-cards').replaceChildren(...levels[state.level].map((letter) => {
     const card = document.createElement('button');
@@ -73,15 +79,21 @@ function startRound() {
     connect,
     touch: ({ side, item }) => (side === 'left' ? sayLetter(item) : sayWord(animals[item])),
   });
+  for (const letter of state.matched) join(findChoice('left', letter), findChoice('right', letter));
+}
+
+function join(letter, animal) {
+  finishPair(letter, animal);
+  for (const { tile } of [letter, animal]) tile.removeAttribute('aria-disabled'); // they can still be tapped to hear them
 }
 
 function connect(letter, animal) {
   const learned = levels[state.level];
   const result = answer(state, letter.item, animal.item);
   state = result.state;
+  save(); // right away, so leaving loses nothing
 
   if (result.event === 'restart') {
-    write(LEVEL, 0);
     playSound('wrong');
     markWrong(letter, animal);
     $('play').inert = true;
@@ -98,8 +110,7 @@ function connect(letter, animal) {
     return;
   }
 
-  finishPair(letter, animal);
-  for (const { tile } of [letter, animal]) tile.removeAttribute('aria-disabled'); // they can still be tapped to hear them
+  join(letter, animal);
   say(`Yes! ${isFor(letter.item)}`);
   playSound('right');
   app.rightAnswer(animal.tile);
@@ -110,7 +121,7 @@ function connect(letter, animal) {
 
 // Saved right away, so leaving before the message loses nothing.
 function passed(won, learned) {
-  write(LEVEL, state.level);
+  save();
   const earned = app.finishLevel(won);
   $('play').inert = true;
   timer = setTimeout(() => app.celebrate({
@@ -128,12 +139,12 @@ export default {
   name: 'Alphabet Animals',
   image: 'art/letters/lion.svg',
   color: '#e6f6e4',
-  progress() { const s = restore(read(LEVEL)); return s ? names(s.level) : ''; },
+  progress() { const s = load(); return s ? names(s.level) : ''; },
   record: () => '',
   start(shared, fresh) {
     app = shared;
     voiceOn(true);
-    if (fresh) write(LEVEL, 0);
+    if (fresh) { state = newGame(); save(); }
     resume();
   },
   leave() {

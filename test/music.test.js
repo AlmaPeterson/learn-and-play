@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BEAT, beatAt, beatNow, beatRules, cannons, chordAt, lines, noteFor, notesAt, tune, waitForPulse, windowLight } from '../public/fireworks/music.js';
+import { BEAT, beatAt, beatNow, beatRules, cannons, chordAt, lines, nextBeat, noteFor, notesAt, tune, waitForPulse, windowLight } from '../public/fireworks/music.js';
 
 const at = (beat) => (beat + 0.01) * BEAT;
 
@@ -78,6 +78,20 @@ test('the ball lands on every beat, and is highest halfway', () => {
     assert.ok(see(1e-6).size > 0.99 && see(-1e-6).size > 0.99 && see(BEAT / 2).size === 0);
     for (const off of [-0.1, 0.1]) assert.equal(see(off).gold, cannons.has(beat));
   }
+});
+
+test('the drum sounds on every beat, and on the first one when the song starts again', () => {
+  const length = 104 * BEAT + 3.2, heard = [];
+  for (let time = 0, last = -1; time < length * 2; time += 0.016) {
+    const { beat, wait } = nextBeat(time % length, length);
+    if (wait > 0.2 || time + wait < last + 0.05) continue;
+    last = time + wait;
+    heard.push(beat);
+    const off = (last % length) - beat * BEAT;
+    assert.ok(Math.abs(off) < 1e-6 || Math.abs(off - length) < 1e-6, `beat ${beat}`);
+  }
+  const once = Array.from({ length: Math.ceil(length / BEAT) }, (_, i) => i);
+  assert.deepEqual(heard, [...once, ...once, 0]);
 });
 
 test('a pop a little early or late is on the beat, but most moments are not', () => {

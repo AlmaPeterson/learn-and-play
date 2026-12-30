@@ -43,8 +43,20 @@ export function deal(letters, random = Math.random) {
   return { left, right };
 }
 
-// Only the level is saved. A level always starts again from its learning page.
-export function restore(text) {
+// place: the round and the letters matched in it, so coming back goes on from there.
+// Without it, a level starts from its learning page.
+export function restore(text, place = null) {
+  const level = restoreLevel(text) || newGame();
+  try {
+    const { level: n, round, matched } = JSON.parse(place);
+    const letters = levels[level.level];
+    if (n === level.level && Number.isInteger(round) && round >= 0 && round < rules.roundsPerLevel
+      && Array.isArray(matched) && new Set(matched).size === matched.length && matched.length < letters.length
+      && matched.every((letter) => letters.includes(letter)) && (round || matched.length)) return { level: n, round, matched };
+  } catch { /* fall through */ }
+  return level.level ? level : null;
+}
+function restoreLevel(text) {
   const n = text === null || text === '' ? NaN : Number(text);
   return Number.isInteger(n) && n > 0 && n < levels.length ? { ...newGame(), level: n } : null;
 }

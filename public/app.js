@@ -2,20 +2,24 @@
 import { endDrag } from './core/board.js';
 import { playSound, startConfetti } from './core/feedback.js';
 import { startOffline } from './core/offline.js';
+import { stayInGame } from './core/stay.js';
 import { read, testing, write } from './core/storage.js';
 import { $, overlayOpen, picture, showOverlay, showScreen } from './core/ui.js';
 import { drawShop } from './fireworks/shop.js';
 import { playShow, prepareShow } from './fireworks/show.js';
-import { answerCoins, earn, levelsToGo, minutesText, passLevel, restoreSky, short, spendMinute } from './fireworks/sky.js';
+import { answerCoins, earn, levelsToGo, minutesText, passLevel, restoreSky, restoreTurn, short, spendMinute } from './fireworks/sky.js';
 import { coin, loadSong, startSong, stopSong } from './fireworks/song.js';
 import { flags } from './flags.js';
 import { games } from './games/index.js';
 
 const SKY = 'sky'; // coins, upgrades and playtime, shared by every game
+const TURN = 'turn'; // a minute of fireworks cut off when the app closed
+const OPEN = 'open'; // the screen a child is on, to come back to: { at: 'play', 'shop' or 'show', game }
 let sky = restoreSky(read(SKY));
 let current = null; // the game being played
-let stopShow = null;
+let show = null; // the fireworks being played
 const saveSky = (next) => { sky = next; write(SKY, JSON.stringify(sky)); };
+const remember = (at, game) => write(OPEN, at ? JSON.stringify({ at, game: game?.id }) : '');
 const levelsText = (n) => `${n} more ${n === 1 ? 'level' : 'levels'}`;
 
 // How close the next minute of fireworks is, without words. Screen readers say it.
@@ -26,6 +30,7 @@ function drawStars(el) {
 
 // ---- home ----
 function showHome() {
+  remember(null);
   leaveGame();
   stopSong();
   document.body.style.background = '';
@@ -71,6 +76,7 @@ function play(game, fresh = false) {
   leaveGame();
   stopSong();
   current = game;
+  remember('play', game);
   document.body.style.background = game.color;
   $('play').dataset.game = game.id;
   for (const id of ['learn', 'board', 'spell', 'sight']) $(id).hidden = true;
@@ -152,6 +158,7 @@ function flyCoin(tile) {
 // game: where to go back to afterwards, or null for the home screen.
 function openShop(game = null) {
   leaveGame();
+  remember('shop', game);
   stopSong();
   prepareShow();
   loadSong();
@@ -178,18 +185,22 @@ function startShow(game = null) {
   if (!sky.minutes) return showHome();
   leaveGame();
   stopSong();
+  remember('show', game);
   showScreen('show');
   const { minutes } = sky;
   const oldBest = sky.best;
   resetStop();
-  stopShow = playShow(sky, {
+  const from = restoreTurn(read(TURN)) || undefined;
+  show = playShow(sky, {
     minutes,
-    onBegin: () => startSong({ minutes }),
-    onMinute: (coins) => saveSky(spendMinute(sky, coins)),
+    from,
+    onBegin: () => startSong({ minutes, played: from?.clock }),
+    onMinute: (coins) => { write(TURN, ''); saveSky(spendMinute(sky, coins)); },
     onDone: ({ coins, begun }) => {
-      stopShow = null;
+      show = null;
       if (!begun || sky.minutes) stopSong(); // stopped early
       if (!begun) return openShop(game);
+      remember(game && 'play', game);
       const record = oldBest > 0 && sky.best > oldBest ? ' Your best minute yet!' : '';
       showOverlay({
         title: 'Great fireworks!',
@@ -212,15 +223,40 @@ function resetStop() {
   $('stop').textContent = 'Stop';
 }
 $('stop').addEventListener('click', () => {
-  if (stopTimer) { resetStop(); stopSong(); stopShow?.(); return; }
+  if (stopTimer) { resetStop(); stopSong(); show?.stop(); return; }
   $('stop').textContent = 'Really stop?';
   stopTimer = setTimeout(resetStop, 3000);
 });
 
+// The app may be closed while it is out of sight, so the fireworks are saved as it goes.
+function saveTurn() {
+  if (show && document.hidden) write(TURN, JSON.stringify(show.turnSoFar()));
+}
+document.addEventListener('visibilitychange', saveTurn);
+
+// The app was closed in the middle of something: one tap goes back to it. The tap also allows sound and full screen.
+function comeBack(text) {
+  let open;
+  try { open = JSON.parse(text); } catch { return; }
+  const game = games.find((g) => g.id === open?.game) || null;
+  const fireworks = ['shop', 'show'].includes(open?.at) && flags.playtime && sky.minutes > 0;
+  if (!fireworks && !game) return;
+  remember(open.at, game); // still there if the app closes again before the tap
+  showOverlay({
+    title: fireworks ? 'Fireworks' : game.name,
+    image: fireworks ? '' : game.image,
+    first: { text: 'Keep going', run: () => (!fireworks ? play(game) : open.at === 'show' ? startShow(game) : openShop(game)) },
+    second: { text: 'Home', run: showHome },
+  });
+}
+
 // ---- start ----
+stayInGame();
+const wasOpen = read(OPEN);
 $('quit').addEventListener('click', showHome);
 $('to-show').addEventListener('click', () => openShop());
 showHome();
+comeBack(wasOpen);
 if (testing) {
   $('test').hidden = false;
   $('test-skip').addEventListener('click', () => { if (current && !overlayOpen() && !$('play').inert) current.skipLevel(); });

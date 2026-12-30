@@ -5,6 +5,7 @@ What the current games taught us. Update this whenever a decision should apply t
 ## Rules for every game
 **Playing**
 - Tapping and dragging both work. Small finger slips count as taps.
+- Children press everything at the edges of the screen. The app fills the screen, and if it closes anyway, opening it offers the same spot. So save after every right answer, not only after a level.
 - "Keep going" returns to where the child was, and leaving cannot be used to gain anything.
 - Never two fair answers in one round. Position and color never give the answer away.
 - Fits an iPad and a phone, both upright and sideways.

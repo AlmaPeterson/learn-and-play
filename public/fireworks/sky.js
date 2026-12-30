@@ -140,6 +140,14 @@ export function passLevel(sky, wonGame = null, ownMinute = false) {
 export const levelsToGo = (sky) => skyRules.levelsPerMinute - sky.steps;
 // Each minute is used up and paid for as it ends, so stopping early keeps the rest.
 export const spendMinute = (sky, coins) => ({ ...earn(sky, coins), minutes: Math.max(0, sky.minutes - 1), best: Math.max(sky.best, coins) });
+// A minute that was cut off when the app closed: seconds played, and coins not paid yet. Null if there is none.
+export function restoreTurn(text) {
+  try {
+    const { clock, coins } = JSON.parse(text);
+    if (clock >= 0 && clock < skyRules.seconds && Number.isSafeInteger(coins) && coins >= 0) return { clock, coins };
+  } catch { /* fall through */ }
+  return null;
+}
 export const minutesText = (n) => `${n} ${n === 1 ? 'minute' : 'minutes'}`;
 
 // Saved data may be missing, damaged, or from an older version. Keep whatever is good.

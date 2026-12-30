@@ -1,7 +1,7 @@
 // The firework game itself: minutes of tapping the sky. Rules and prices are in sky.js.
 import { flags } from '../flags.js';
 import { BEAT, beatAt, beatNow, cannons, notesAt, windowLight } from './music.js';
-import { boom, heardPlace, inTime, popNote, whoosh } from './song.js';
+import { boom, heardPlace, inTime, keepBeat, popNote, whoosh } from './song.js';
 import { loadSprites, sprite } from './sprites.js';
 import { blastHit, chainBonus, coinsFor, fireworkAt, hitsFor, pokeStrength, rainbowBonus, short, sizeAt, skyRules, things, tricks, tricksOf, zoneAt, zoomRules } from './sky.js';
 
@@ -83,8 +83,9 @@ export const prepareShow = loadSprites;
 
 // Plays one turn of one or more minutes. The clock and onBegin wait for the first tap.
 // onMinute(coins) is called as each minute is used up, with what it earned. onDone gets the totals.
-// Returns a function that stops the show early.
-export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {} }) {
+// from: { clock, coins } of a first minute that was already partly played.
+// Returns stop(), which ends the show early, and turnSoFar(), which gives the next from.
+export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMinute, onDone, onBegin = () => {} }) {
   const seconds = skyRules.seconds * minutes;
   let used = 0, paid = 0;
   loadSprites();
@@ -97,9 +98,9 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
   let heard = null, bump = null; // where the song is, and what its beat looks like now
   let coming = []; // fast things about to fly in
   let embers = [], moons = [], waves = []; // for Willow, Saturn and Giant
-  let clock = 0, last = null, frame = 0, begun = false, nextThing = 0.01, nextDouble = 9, nextZoom = between(...zoomRules.first), doubleUntil = 0;
+  let clock = from.clock, last = null, frame = 0, begun = false, nextThing = 0.01, nextDouble = clock + 9, nextZoom = clock + between(...zoomRules.first), doubleUntil = 0;
   let finaleShot = 0, zone = -1;
-  let coins = 0, hits = 0, most = calm.matches ? 160 : 600, slow = 0, sharpest = 1.5;
+  let coins = from.coins, hits = 0, most = calm.matches ? 160 : 600, slow = 0, sharpest = 1.5;
   const stars = Array.from({ length: 90 }, () => [Math.random(), Math.random(), between(0.6, 2.2)]);
   const town = Array.from({ length: 16 }, (_, i) => [i / 16, between(0.05, 0.15), Math.random()]);
 
@@ -242,6 +243,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
   function moveBeats() {
     heard = begun ? heardPlace() : null; // no song, no beat
     bump = heard !== null && flags.beatBonus && clock < seconds ? beatAt(heard) : null;
+    if (bump && flags.beatSound) keepBeat();
   }
   // Is a pop now on the beat? The gold star has its own reward.
   function takeBeat(f) {
@@ -801,11 +803,12 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
     onDone({ coins, hits, begun });
   }
 
-  $('sky-coins').textContent = '0';
+  $('sky-coins').textContent = short(coins);
   resize();
   canvas.focus();
   frame = requestAnimationFrame(step);
-  return finish;
+  const turnSoFar = () => ({ clock: Math.min(clock - used * skyRules.seconds, skyRules.seconds - 0.1), coins: coins - paid });
+  return { stop: finish, turnSoFar };
 }
 const timeText = (s) => (s > 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : s);
 const files = (kind) => ['kite', 'bird', 'plane', 'helicopter', 'rocket', 'satellite', 'comet', 'zoomer'].includes(kind);

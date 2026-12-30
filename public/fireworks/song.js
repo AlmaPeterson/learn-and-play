@@ -1,6 +1,6 @@
 // The winning song (a recording made by scripts/make_song.py) and the firework sounds, made in code.
 import { getAudio } from '../core/feedback.js';
-import { noteFor, waitForPulse } from './music.js';
+import { cannons, nextBeat, noteFor, waitForPulse } from './music.js';
 
 const SONG_VOLUME = 0.18; // about half as loud to the ear as the 0.55 it was at first
 let recording = null; // promise of the decoded song
@@ -42,8 +42,8 @@ export function loadSong() {
 }
 
 // The last chord lands with the finale. For longer turns the song repeats, starting partway in
-// so that it still ends on time.
-export async function startSong({ delay = 0, loop = false, minutes = 1 } = {}) {
+// so that it still ends on time. played: seconds of the turn that are already over.
+export async function startSong({ delay = 0, loop = false, minutes = 1, played = 0 } = {}) {
   stopSong();
   const mine = wanted;
   const audio = getAudio();
@@ -53,12 +53,12 @@ export async function startSong({ delay = 0, loop = false, minutes = 1 } = {}) {
   const source = audio.createBufferSource();
   const out = audio.createGain();
   source.buffer = buffer;
-  const length = buffer.duration + (minutes - 1) * 60;
+  const length = buffer.duration + (minutes - 1) * 60 - played;
   source.loop = loop || minutes > 1;
   out.gain.value = SONG_VOLUME;
   source.connect(out).connect(audio.destination);
   const from = Math.max(audio.currentTime, asked + delay);
-  const skipped = (buffer.duration - (length % buffer.duration)) % buffer.duration;
+  const skipped = (buffer.duration - (length % buffer.duration)) % buffer.duration; // also right when partly played
   source.start(from, skipped);
   if (!loop) source.stop(from + length);
   song = { out, source, audio, from, skipped, length: buffer.duration };
@@ -81,6 +81,37 @@ const NOTE_VOLUME = 0.11; // for the notes that pops play
 export function heardPlace() {
   const place = songPlace();
   return place === null ? null : place - (song.audio.outputLatency || song.audio.baseLatency || 0);
+}
+
+const DRUM_VOLUME = 0.2; // for the drum that the ball lands on
+const DRUM_AHEAD = 0.2; // seconds. Set up early, so a slow screen does not make the drum late.
+// Called for every frame while the ball bounces. Uses the song's own clock, so they stay together.
+export function keepBeat() {
+  const place = songPlace();
+  if (place === null) return;
+  const { audio, out } = song;
+  const { beat, wait } = nextBeat(place, song.length);
+  const at = audio.currentTime + wait;
+  if (wait > DRUM_AHEAD || at < (song.drummed ?? 0) + 0.05) return; // too soon, or already set up
+  song.drummed = at;
+  const big = cannons.has(beat);
+  // Through the song's own volume, so the drum fades out with it.
+  drum(audio, out, at, big ? 260 : 340, big ? 0.4 : 0.16, DRUM_VOLUME * (big ? 1.5 : 1) / SONG_VOLUME);
+}
+
+// A tone that falls quickly in pitch sounds like a drum. Not too low, or small speakers lose it.
+function drum(audio, out, from, pitch, length, volume) {
+  const tone = audio.createOscillator();
+  const gain = audio.createGain();
+  tone.type = 'triangle';
+  tone.frequency.setValueAtTime(pitch, from);
+  tone.frequency.exponentialRampToValueAtTime(pitch / 2, from + length * 0.7);
+  gain.gain.setValueAtTime(0, from);
+  gain.gain.linearRampToValueAtTime(volume, from + 0.004);
+  gain.gain.exponentialRampToValueAtTime(0.001, from + length);
+  tone.connect(gain).connect(out);
+  tone.start(from);
+  tone.stop(from + length + 0.02);
 }
 
 let lastNote = 0, together = 0;
