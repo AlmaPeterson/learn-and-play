@@ -33,6 +33,16 @@ const parts = {
     assert.deepEqual((await b.run(wordsLeft)).sort(), ['bat', 'cat', 'hat', 'mat', 'rat']);
     await match(b, 'cat', 'hat');
     await b.until(`${text('Listen, and try again!')} && ${wordsLeft}.length === 5`, 'a mistake only says try again');
+    const lit = `[...document.querySelectorAll('.heard .now, .heard.now')].map((e) => e.textContent).join()`;
+    for (const part of ['c', 'a', 't', 'cat']) {
+      await b.until(`${lit} === '${part}' && document.getElementById('play').inert`, `"${part}" lights up while the rest waits`);
+      if (folder && part !== 't') await b.picture(`${folder}/listen-${part}.png`);
+    }
+    // A real press on Home does nothing meanwhile.
+    const home = await b.run(`(() => { const r = document.getElementById('quit').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    await b.mouse('mousePressed', ...home); await b.mouse('mouseReleased', ...home);
+    assert.ok(await b.run(shown('play')), 'Home must wait');
+    await b.until(`!document.getElementById('play').inert && !document.querySelector('.listening, .heard, .sounds') && ${wordsLeft}.includes('cat')`, 'then the child can go on');
     // Dragging works too.
     const [from, to] = await b.run(`[[...document.querySelectorAll('#left .tile')].find((t) => t.textContent === 'cat'), document.querySelector('${pictureOf('cat')}')].map((t) => { const r = t.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })`);
     await b.mouse('mousePressed', ...from);

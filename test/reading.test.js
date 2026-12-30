@@ -21,7 +21,8 @@ function playRound(progress, seconds = 3, random = dice(7), day = DAY) {
 
 test('the words are up to date, and each has a picture and recordings', async () => {
   globalThis.window = { addEventListener() {} }; // just enough of a browser to load the voice
-  const { soundFiles } = await import('../public/core/voice.js');
+  const { soundFiles, soundParts } = await import('../public/core/voice.js');
+  assert.deepEqual(['ship', 'duck', 'doll', 'cat'].map(soundParts), [['sh', 'i', 'p'], ['d', 'u', 'ck'], ['d', 'o', 'll'], ['c', 'a', 't']]); // what lights up
   assert.deepEqual(['ship', 'bath', 'whisk', 'quack', 'doll', 'ax'].map(soundFiles), [['sound-sh', 'sound-i', 'sound-p'], ['sound-b', 'sound-a', 'sound-th'], ['sound-w', 'sound-i', 'sound-s', 'sound-k'], ['sound-q', 'sound-a', 'sound-k'], ['sound-d', 'sound-o', 'sound-l'], ['sound-a', 'sound-x']]);
   assert.equal(readFileSync(target, 'utf8'), render());
   assert.equal(all.length, 28);

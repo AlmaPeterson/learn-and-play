@@ -4,6 +4,7 @@ import { getAudio } from './feedback.js';
 const GAP = 0.18; // seconds between clips
 const clips = new Map(); // file name -> promise of decoded audio
 let playing = [];
+let cues = []; // timers that tell the screen what is being said
 let turn = 0;
 
 // Older iPads only support the callback form of decodeAudioData.
@@ -29,7 +30,8 @@ export const wordFile = (word) => `word-${word.toLowerCase().replace(/ /g, '-')}
 export const sentenceFile = (text) => `sentence-${text.toLowerCase().replace(/[^a-z ]/g, '').replace(/ +/g, '-')}`;
 
 // Gives the seconds until it has all been said, or null if something else was said instead.
-async function play(names, delay = 0) {
+// started(i) is called when names[i] begins, unless something else is said first.
+async function play(names, delay = 0, started = null) {
   hush();
   const mine = turn;
   const audio = getAudio('voice');
@@ -37,7 +39,9 @@ async function play(names, delay = 0) {
   const buffers = await Promise.all(names.map((name) => clip(audio, name)));
   if (mine !== turn) return null; // something else was tapped while loading
   let when = audio.currentTime + delay;
-  for (const buffer of buffers.filter(Boolean)) {
+  for (const [i, buffer] of buffers.entries()) {
+    if (!buffer) continue;
+    if (started) cues.push(setTimeout(() => started(i), (when - audio.currentTime) * 1000));
     const source = audio.createBufferSource();
     source.buffer = buffer;
     source.connect(audio.destination);
@@ -53,9 +57,11 @@ export const sayLetter = (letter) => play([nameFile(letter), soundFile(letter)])
 export const sayWord = (word, delay = 0) => play([wordFile(word)], delay);
 // The recordings for sounding out a word. sh, ck and the two letters at the end of doll each make one sound.
 const PAIRS = { ck: 'k', qu: 'q', wh: 'w', sh: 'sh', ch: 'ch', th: 'th' };
-export const soundFiles = (word) => word.match(/ck|qu|wh|sh|ch|th|(.)\1|./g).map((part) => soundFile(PAIRS[part] || part[0]));
-// "c ... a ... t ... cat"
-export const soundOut = (word, delay = 0) => play([...soundFiles(word), wordFile(word)], delay);
+// The letters of a word, grouped by sound: sh, i, p
+export const soundParts = (word) => word.match(/ck|qu|wh|sh|ch|th|(.)\1|./g);
+export const soundFiles = (word) => soundParts(word).map((part) => soundFile(PAIRS[part] || part[0]));
+// "c ... a ... t ... cat". started(i) is called as each part of soundParts begins, and last for the whole word.
+export const soundOut = (word, delay = 0, started = null) => play([...soundFiles(word), wordFile(word)], delay, started);
 // "B, R, says br, in ... brown"
 export const sayBlendAndWord = (sound, word) => play([blendFile(sound), wordFile(word)]);
 export const saySentence = (text, delay = 0) => play([sentenceFile(text)], delay);
@@ -71,4 +77,6 @@ export function hush() {
   turn += 1;
   for (const source of playing) { try { source.stop(); } catch { /* already finished */ } }
   playing = [];
+  cues.forEach(clearTimeout);
+  cues = [];
 }

@@ -117,6 +117,11 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 @media (prefers-reduced-motion: reduce) { .reading-star.full { animation: none; } .reading-star span { transition: none; } }
 #reading-bar::after { content: "🎆"; font-size: 30px; margin-left: 4px; }
 [data-game=reading] .tile { font-size: clamp(34px, 8vmin, 72px); line-height: 1; }
+/* After a mistake: the sound being said lights up, and the rest waits. */
+.listening { pointer-events: none; }
+.listening header button, .listening .tile:not(.heard):not(.wrong) { opacity: .4; }
+.sounds, .sounds span { border-radius: 8px; }
+.sounds .now, .sounds.now { background: #ffd84d; box-shadow: 0 6px 0 #17324d; }
 .report { font-family: sans-serif; }
 .report-card { background: #fff; border-radius: 20px; padding: 14px 18px; font-size: 18px; }
 .report-card h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 28px; }

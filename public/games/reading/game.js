@@ -1,9 +1,9 @@
 // Level Reading: a grown-up says which level to play, and the child matches words to pictures, round after round.
 // Ten words earn a star, and five stars earn a minute of fireworks.
-import { drawBoard, drawLines, findChoice, finishPair, markWrong } from '../../core/board.js';
+import { drawBoard, drawLines, endDrag, findChoice, finishPair, markWrong } from '../../core/board.js';
 import { playSound, startConfetti } from '../../core/feedback.js';
 import { $, picture, say } from '../../core/ui.js';
-import { hush, sayWord, soundOut, voiceOn } from '../../core/voice.js';
+import { hush, sayWord, soundOut, soundParts, voiceOn } from '../../core/voice.js';
 import { flags } from '../../flags.js';
 import { button, face, make, now, progressOf, saveProgress, setNow } from './children.js';
 import { answer, finishRound, newStar, roundDone, rules, shuffle, starsOf, startPage, wordsForMinute } from './rules.js';
@@ -13,7 +13,8 @@ let app = null;
 let child = null; // null when nobody is playing yet
 let progress = null;
 let timer = null;
-let since = 0; // when the last pair was matched, or the round began
+let since = 0; // when the last pair was matched, or the round began. Listening after a mistake is left out
+let listening = null; // { word, tile, from } while a word is sounded out after a mistake
 
 const save = () => saveProgress(child.id, progress);
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -21,6 +22,7 @@ const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(
 function stop() {
   clearTimeout(timer);
   hush();
+  doneListening();
 }
 
 // ---- choosing ----
@@ -91,7 +93,7 @@ function drawRound() {
 }
 
 function connect(left, right) {
-  if (roundDone(progress)) return;
+  if (listening || roundDone(progress)) return;
   const word = left.item, correct = word === right.item;
   const time = performance.now();
   progress = answer(progress, word, correct, (time - since) / 1000, today());
@@ -101,7 +103,7 @@ function connect(left, right) {
   if (!correct) {
     say('Listen, and try again!');
     markWrong(left, right);
-    soundOut(word, 0.5);
+    listen(word, left.tile);
     return;
   }
   since = time;
@@ -112,6 +114,39 @@ function connect(left, right) {
   app.rightAnswer(right.tile);
   drawStars();
   if (roundDone(progress)) timer = setTimeout(endRound, star ? 2000 : 1300);
+}
+
+// Sounds the word out and lights up each sound, then the whole word. Nothing can be pressed until it is done.
+function listen(word, tile) {
+  listening = { word, tile, from: performance.now() };
+  $('play').inert = true;
+  $('play').classList.add('listening'); // older iPads do not know inert
+  endDrag(); // another finger may be dragging
+  const whole = make('span', 'sounds');
+  const parts = soundParts(word).map((letters) => { const part = make('span'); part.textContent = letters; return part; });
+  whole.append(...parts);
+  tile.replaceChildren(whole);
+  tile.classList.add('heard');
+  const light = (i) => [...parts, whole].forEach((el, n) => el.classList.toggle('now', n === i));
+  const longest = setTimeout(stop, 10000); // never stuck, even if a recording does not load
+  timer = longest;
+  soundOut(word, 0.5, light).then((seconds) => {
+    if (seconds === null || timer !== longest) return;
+    clearTimeout(longest);
+    timer = setTimeout(stop, seconds * 1000);
+  });
+}
+
+function doneListening() {
+  if (!listening) return;
+  const { word, tile, from } = listening;
+  listening = null;
+  tile.textContent = word;
+  tile.classList.remove('heard');
+  $('play').classList.remove('listening');
+  $('play').inert = false;
+  const time = performance.now();
+  since = Math.min(time, since + time - from);
 }
 
 function endRound() {
