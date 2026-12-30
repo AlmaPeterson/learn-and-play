@@ -79,40 +79,24 @@ export function windowLight(place, building, row) {
   return 1 - 0.7 * (place / BEAT - beat);
 }
 
-// A tap on a bonus beat is worth more. In beats, except early and late, in seconds.
-export const beatRules = { apart: 2, early: 0.22, late: 0.25 };
+// How close to a beat a pop must be to earn more, in seconds. Beats are 0.6 seconds apart,
+// so with much more than this, tapping without listening would nearly always count.
+export const beatRules = { early: 0.12, late: 0.15 };
 // When the recording's cannons fire.
 const shots = [0, 2, 4, 6, 8, 11, 12, 14, 16, 18, 20, 21, 22];
 export const cannons = new Set([...shots.map((b) => 36 + b), 60, ...shots.map((b) => 80 + b)]);
-// Bonus beats are main notes with a cannon, then other cannons, then other main notes, never too close together.
-// Long gaps are filled on drum beats.
-export const bonusBeats = (() => {
-  const { apart } = beatRules;
-  const main = tune.filter((n) => n.main).map((n) => n.at);
-  const chosen = [];
-  for (const beat of [...main.filter((b) => cannons.has(b)), ...cannons, ...main]) {
-    if (chosen.every((b) => Math.abs(b - beat) >= apart)) chosen.push(beat);
-  }
-  chosen.sort((a, b) => a - b);
-  return [5, ...chosen].flatMap((beat, i, all) => {
-    const fits = Math.max(1, Math.floor((all[i + 1] - beat) / apart) || 1);
-    return Array.from({ length: fits }, (_, k) => beat + k * apart);
-  });
-})();
-// The next bonus beat, or null near the end of the song.
-export const nextBonus = (place) => bonusBeats.find((beat) => beat * BEAT > place + 1e-6) ?? null;
-export const secondsTo = (beat, place) => beat * BEAT - place;
-// Was a tap now close enough? A little early or late still counts.
-export const onBeat = (beat, place) => secondsTo(beat, place) <= beatRules.early && secondsTo(beat, place) >= -beatRules.late;
-// The bonus beat a tap now would count for, or null.
-export const bonusNow = (place) => bonusBeats.find((beat) => onBeat(beat, place)) ?? null;
+// The beat that a pop now is in time with, or null.
+export function beatNow(place) {
+  const beat = Math.round(place / BEAT), off = place - beat * BEAT;
+  return off >= -beatRules.early && off <= beatRules.late ? beat : null;
+}
 
-// Everything in the sky swells together before a bonus beat, is biggest on it, and quickly settles.
-const SWELL = 0.6, SETTLE = 0.25; // seconds
-export function bumpAt(place) {
-  const next = nextBonus(place), left = next === null ? Infinity : secondsTo(next, place);
-  if (left < SWELL) return { size: (1 - left / SWELL) ** 2, gold: cannons.has(next) };
-  const last = bonusBeats.filter((beat) => beat * BEAT <= place + 1e-6).at(-1);
-  const since = last === undefined ? Infinity : -secondsTo(last, place);
-  return { size: since < SETTLE ? Math.min(1, 1 - since / SETTLE) : 0, gold: cannons.has(last) };
+// The steady beat to look at. high: the ball, from 0 on the drum to 1 at the top. It lands on every beat.
+// size: how much everything bumps, 1 on the beat. gold: a cannon fires on the closest beat.
+const RISE_TIME = 0.12, SETTLE = 0.2; // seconds
+export function beatAt(place) {
+  const beats = place / BEAT, part = beats - Math.floor(beats);
+  const since = part * BEAT, left = BEAT - since;
+  const size = Math.max(0, 1 - since / SETTLE, left < RISE_TIME ? (1 - left / RISE_TIME) ** 2 : 0);
+  return { high: 4 * part * (1 - part), size, gold: cannons.has(Math.round(beats)) };
 }

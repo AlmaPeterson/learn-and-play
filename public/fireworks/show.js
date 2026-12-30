@@ -1,6 +1,6 @@
 // The firework game itself: minutes of tapping the sky. Rules and prices are in sky.js.
 import { flags } from '../flags.js';
-import { bonusNow, bumpAt, cannons, notesAt, windowLight } from './music.js';
+import { BEAT, beatAt, beatNow, cannons, notesAt, windowLight } from './music.js';
 import { boom, heardPlace, inTime, popNote, whoosh } from './song.js';
 import { loadSprites, sprite } from './sprites.js';
 import { blastHit, chainBonus, coinsFor, fireworkAt, hitsFor, pokeStrength, rainbowBonus, short, sizeAt, skyRules, things, tricks, tricksOf, zoneAt, zoomRules } from './sky.js';
@@ -90,7 +90,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
   let width, height, unit, scale;
   let flying = [], blasts = [], taps = [], rings = [], sparks = [], glows = [], words = [];
   let star = null, spent = null; // the star being dragged, and the finger whose star ran out
-  let heard = null, beatUsed = null, bump = null; // where the song is, the last bonus beat tapped, and how far the sky swells
+  let heard = null, bump = null; // where the song is, and what its beat looks like now
   let coming = []; // fast things about to fly in
   let embers = [], moons = [], waves = []; // for Willow, Saturn and Giant
   let clock = 0, last = null, frame = 0, begun = false, nextThing = 0.01, nextDouble = 9, nextZoom = between(...zoomRules.first), doubleUntil = 0;
@@ -192,10 +192,10 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
   // chain: everything set off by the same tap. does: the tricks this explosion can do.
   // small: popped by a point of the star, so it does not set off anything else.
   function hurt(f, firework, chain, { hit = strength, does = [], small = false, beat = null } = {}) {
-    f.hp -= beat ? hit * 2 : hit; // on the beat is twice as strong
-    if (beat) cheer(f, beat, chain);
+    f.hp -= hit;
     f.shake = 0.25;
     if (f.hp > 0) return;
+    if (beat) cheer(f, beat, chain);
     f.gone = 0.001;
     const reach = sizeAt(sky.up.size) * unit * (firework.shape === 'giant' ? 1.2 : 1) * (beat?.cannon ? 1.3 : 1) + f.size * 0.25;
     if (small) burst(f.x, f.y, f.size * 0.6, firework, 0.4);
@@ -236,17 +236,13 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
 
   // ---- playing on the beat ----
   function moveBeats() {
-    const before = heard;
-    heard = begun ? heardPlace() : null;
-    if (heard === null || heard < before - 1) beatUsed = null; // no song, or it started again
-    bump = heard !== null && flags.beatBonus && clock < seconds ? bumpAt(heard) : null;
+    heard = begun ? heardPlace() : null; // no song, no beat
+    bump = heard !== null && flags.beatBonus && clock < seconds ? beatAt(heard) : null;
   }
-  // The first thing tapped on each bonus beat, whatever it is. Too early or late is only a normal hit.
+  // Is a pop now on the beat? The gold star has its own reward.
   function takeBeat(f) {
-    const beat = bump && f.kind !== 'double' ? bonusNow(heard) : null;
-    if (beat === null || beat === beatUsed) return null;
-    beatUsed = beat;
-    return { cannon: cannons.has(beat) };
+    const beat = bump && f.kind !== 'double' ? beatNow(heard) : null;
+    return beat === null ? null : { cannon: cannons.has(beat) };
   }
   function cheer(f, { cannon }, chain) {
     chain.cheer = cannon ? 'Cannon! ' : 'On the beat! ';
@@ -255,9 +251,6 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
       const a = i * Math.PI / 7;
       sparks.push({ x: f.x, y: f.y, vx: Math.cos(a) * unit * 0.8, vy: Math.sin(a) * unit * 0.8, hue: 48, age: 0, life: 0.6 });
     }
-    if (f.hp <= 0) return;
-    popNote(0, false, true);
-    words.push({ text: chain.cheer.trim(), x: f.x, y: f.y, age: 0, big: true });
   }
   // The tune as small stars, going across once for each line. High notes are higher.
   function paintTune() {
@@ -276,14 +269,32 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
     pen.globalAlpha = 1;
   }
 
-  // Everything swells and glows together, so nothing looks like the only right one to tap.
-  const swell = (up) => (up && !calm.matches ? 1 + up.size * (up.gold ? 0.24 : 0.16) : 1);
-  function paintGlow(x, y, size, up) {
-    if (!up.size) return;
-    const wide = size * (up.gold ? 1.9 : 1.6);
-    pen.globalAlpha = up.size * 0.55;
-    pen.drawImage(sprite('glow', up.gold ? 1 : 0), x - wide / 2, y - wide / 2, wide, wide);
-    pen.globalAlpha = 1;
+  // Everything bumps together, so nothing looks like the only right one to tap.
+  const swell = (up) => (up && !calm.matches ? 1 + up.size * (up.gold ? 0.14 : 0.08) : 1);
+  const drumSize = () => Math.max(44, Math.min(76, unit * 0.09));
+  // A ball that lands on a drum on every beat. y is the bottom of the drum. Gold when a cannon fires.
+  function paintDrum(x, y, d, { high, size, gold }) {
+    const wide = d * 0.8, tall = d * 0.62, flat = d * 0.2, r = d * 0.25;
+    const top = y - tall - flat;
+    pen.save();
+    pen.globalAlpha = 1; // the sparks before it may be fading
+    pen.lineJoin = 'round';
+    pen.lineWidth = 3;
+    pen.strokeStyle = '#fff';
+    pen.fillStyle = gold ? '#f0a500' : '#d93a3a';
+    pen.beginPath();
+    pen.moveTo(x - wide, top); pen.lineTo(x - wide, top + tall);
+    pen.ellipse(x, top + tall, wide, flat, 0, Math.PI, 0, true);
+    pen.lineTo(x + wide, top);
+    pen.fill(); pen.stroke();
+    pen.beginPath();
+    for (let i = 0; i <= 6; i++) pen.lineTo(x - wide + wide * i / 3, i % 2 ? top + tall + flat * 0.6 : top + flat * 0.8);
+    pen.stroke();
+    pen.fillStyle = size > 0.3 ? (gold ? '#ffd027' : '#fff') : '#f3e6c8'; // the top lights up when it is hit
+    pen.beginPath(); pen.ellipse(x, top, wide, flat, 0, 0, 7); pen.fill(); pen.stroke();
+    pen.fillStyle = gold ? '#ffd027' : '#5ad1ff';
+    pen.beginPath(); pen.arc(x, top - r - high * d * 1.5, r, 0, 7); pen.fill(); pen.stroke();
+    pen.restore();
   }
 
   // Where something fast is about to fly in: its picture at the edge, and a streak along its way.
@@ -503,18 +514,14 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
     const big = Math.min(44, width / 17, height / 9);
     const size = Math.min(110, height * 0.17, width * 0.2);
     const y = height * 0.41, tap = 1, gap = 0.4;
-    const t = lesson % 4.2; // a finger taps the kite, and the explosion spreads along the row
+    const t = lesson % (BEAT * 7); // whole beats, so the ball never jumps: a finger taps the kite, and the explosion spreads along the row
+    const beat = flags.beatBonus ? { ...beatAt(t - tap + BEAT * 7), gold: false } : null; // the ball lands as the finger taps
     pen.textAlign = 'center';
     const drags = sky.using !== 'mix' && tricksOf(fireworkAt(sky.using)).includes('star'); // show dragging, not tapping
     ['kite', 'balloon', 'balloon'].forEach((kind, i) => {
       const x = width / 2 + (i - 1) * size * 1.25;
       const age = t - tap - i * gap;
-      if (age < 0) {
-        const up = { size: flags.beatBonus ? Math.max(0, 1 - Math.abs(t - tap) / 0.5) ** 2 : 0 }; // the row bumps as the finger taps
-        const top = y + Math.sin(lesson * 2 + i) * 4;
-        paintGlow(x, top, size, up);
-        put(kind, x, top, size * swell(up));
-      }
+      if (age < 0) put(kind, x, y + Math.sin(lesson * 2 + i) * 4, size * swell(beat));
       else if (age < 1) {
         pen.globalAlpha = 1 - age;
         pen.strokeStyle = ['#ffd027', '#7df09a', '#ff9ad5'][i];
@@ -544,13 +551,16 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
     put('double', width / 2 - pen.measureText('Catch the gold star for double coins').width / 2 - small * 0.8, line - small * 0.35, small * 1.5);
     say('Big things need more taps', line + small * 1.5, small);
     const [trick] = sky.using === 'mix' ? [] : tricksOf(fireworkAt(sky.using));
-    if (trick) say(`Your ${trick}: ${tricks[trick].about}`, line + small * 3, small, '#ffd027');
+    // The third line takes turns.
+    if (beat && Math.floor(lesson / (BEAT * 7)) % 2 === 0) say('Pop when the ball lands for more coins!', line + small * 3, small, '#ffd027');
+    else if (trick) say(`Your ${trick}: ${tricks[trick].about}`, line + small * 3, small, '#ffd027');
     else if (sky.using === 'mix') say('Fireworks can do different tricks!', line + small * 3, small, '#ffd027');
     pen.font = `bold ${big * 0.8}px "Chalkboard SE", "Comic Neue", sans-serif`;
     const half = pen.measureText('Tap to start').width / 2 + big * 0.6;
     pen.fillStyle = '#17603a';
     pen.fillRect(width / 2 - half, height * 0.92 - big * 0.9, half * 2, big * 1.3);
     say('Tap to start', height * 0.92, big * 0.8);
+    if (beat) paintDrum((width / 2 - half) / 2, height * 0.92 + big * 0.4, Math.min(drumSize(), (width / 2 - half) * 0.5), beat);
   }
 
   function draw() {
@@ -588,7 +598,6 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
       }
     }
     paintTune();
-    if (bump) for (const f of flying) if (!f.gone) paintGlow(f.x, f.y, f.size, bump); // behind everything
     for (const f of flying) {
       const image = sprite(f.kind, f.look);
       const leaves = things[f.kind]?.leaves;
@@ -650,6 +659,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
       pen.strokeStyle = `hsl(${s.hue} 95% ${s.age < 0.15 ? 90 : 68}%)`;
       pen.beginPath(); pen.moveTo(s.x - s.vx * 0.11, s.y - s.vy * 0.11); pen.lineTo(s.x, s.y); pen.stroke();
     }
+    if (bump) paintDrum(width / 2, height - 10, drumSize(), bump);
     drawTricks();
     pen.textAlign = 'center';
     pen.lineJoin = 'round';
@@ -664,7 +674,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
     pen.globalAlpha = 1;
     if (!begun) return drawLesson();
     pen.fillStyle = '#ffd027';
-    if (clock < doubleUntil) { pen.font = 'bold 24px "Chalkboard SE", sans-serif'; pen.fillText(`Double coins! ${Math.ceil(doubleUntil - clock)}`, width / 2, height - 24); }
+    if (clock < doubleUntil) { pen.font = 'bold 24px "Chalkboard SE", sans-serif'; pen.fillText(`Double coins! ${Math.ceil(doubleUntil - clock)}`, width / 2, height - (bump ? drumSize() * 2.9 + 24 : 24)); }
   }
 
   // A star with only the points it can still use, over a faint whole one.
