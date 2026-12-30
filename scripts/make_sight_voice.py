@@ -22,6 +22,8 @@ RATE = 24000
 LOUDNESS = 10 ** (-18.6 / 20)  # the same as the other words
 # Said the way they sound in a sentence. The recognizer cannot judge these two alone.
 SOUNDS = {'a': 'ʌ', 'the': 'ðʌ'}
+# The voice leaves off the T of these when they are said alone, so they get the T of "not".
+NEEDS_T = ('it', 'at', 'sit')
 SAME = [set(s.split()) for s in (
     'to two too 2', 'no know', 'see sea c', 'their there', 'by buy bye', 'for four 4', 'write right', 'would wood',
     'some sum', 'i eye', 'one won 1', 'which witch', 'way weigh', 'or ore oar', 'made maid', 'been bin ben',
@@ -60,6 +62,22 @@ def last_word(sound):
     pauses = np.flatnonzero(np.diff(loud) > RATE * 0.05)
     return sound[loud[pauses[-1] + 1] - 600:] if len(pauses) else sound
 
+def add_t(sound):
+    """Cuts where the vowel has faded, then adds a short silence and the T from word-not.mp3."""
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(OUT / 'word-not.mp3'), '-ac', '1', '-ar', str(RATE), '-f', 'f32le', '-'],
+                         capture_output=True, check=True).stdout
+    level = lambda x: np.sqrt(np.mean(x[:len(x) // 120 * 120].reshape(-1, 120) ** 2, axis=1))  # every 5 ms
+    donor = np.frombuffer(raw, np.float32)
+    loud = level(donor)
+    half = len(loud) // 2
+    t = donor[(half + loud[half:-20].argmin()) * 120:].copy()  # the quietest moment comes just before the T
+    t[:60] *= np.linspace(0, 1, 60)
+    loud = level(sound)
+    quiet = np.flatnonzero(loud[loud.argmax():] < 0.02)
+    vowel = sound[:(loud.argmax() + quiet[0]) * 120 if len(quiet) else None].copy()
+    vowel[-720:] *= np.linspace(1, 0, 720)
+    return tidy(np.concatenate([vowel, np.zeros(int(RATE * 0.045)), t * 0.9]))
+
 def heard(sound):
     padded = np.pad(sound, RATE // 2)
     audio = np.interp(np.arange(0, len(padded), 1.5), np.arange(len(padded)), padded).astype(np.float32)
@@ -88,6 +106,9 @@ def record(name, text, speeds):
     else:
         sound = takes[0][0]
         print(f'CHECK BY EAR {name}: heard {[" ".join(g) for _, g in takes]}', flush=True)
+    if text in NEEDS_T:
+        sound = add_t(sound)
+        print(f'{name} with its T: heard {heard(sound)}', flush=True)
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-b:a', '64k', str(path)],
                    input=sound.astype(np.float32).tobytes(), check=True)
 
