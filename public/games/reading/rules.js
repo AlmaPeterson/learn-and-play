@@ -4,16 +4,23 @@ import { notTogether } from './words.js';
 
 export const rules = {
   pairs: 5, // words in a round
-  learnSeconds: 180, // of learning for a minute of fireworks
-  longest: 15, // seconds. A match never counts for more, so waiting earns nothing
+  wordsPerStar: 10,
+  stars: 5, // for a minute of fireworks
+  longest: 15, // seconds. A match never counts as slower than this, so a break does not spoil a child's speed
   comeBack: 2, // a missed word comes back more often until it was right this many times
   lastTimes: 3, // a word's speed is the average of its last few times
 };
 
+export const wordsForMinute = rules.wordsPerStar * rules.stars;
+// How full each star is, from 0 to 1.
+export const starsOf = ({ count }) => Array.from({ length: rules.stars }, (_, i) => Math.min(1, Math.max(0, count / rules.wordsPerStar - i)));
+// Did the last word finish a star?
+export const newStar = ({ count }) => count > 0 && count % rules.wordsPerStar === 0;
+
 export const newProgress = () => ({
   page: '', // what the child is playing
   round: null, // { words, done } of that page, to come back to
-  learned: 0, // seconds of learning toward the next minute of fireworks
+  count: 0, // words matched toward the next minute of fireworks
   words: {}, // word: { right, missed, again, times } times in seconds
   pages: {}, // page name: { rounds, best, days: [{ day, right, missed, timed, seconds }] }
 });
@@ -92,7 +99,7 @@ export function answer(progress, word, right, seconds, day) {
   const days = [...earlier, now];
   return {
     ...progress,
-    learned: progress.learned + (right ? counted : 0),
+    count: progress.count + (right ? 1 : 0),
     round: right ? { ...round, done: [...round.done, word], seconds: round.seconds + (timed ? counted : 0) } : { ...round, missed: [...new Set([...round.missed, word])] },
     words: { ...progress.words, [word]: known },
     pages: { ...progress.pages, [page]: { ...saved, days: days.length > 60 ? [days[0], ...days.slice(-59)] : days } }, // the first day is kept, to compare with
@@ -107,13 +114,13 @@ export function finishRound(progress) {
   const seconds = round.seconds / (round.words.length - 1);
   const better = clean && (!saved.best || seconds < saved.best);
   const fastest = better && saved.best > 0 && saved.rounds >= 3;
-  const full = progress.learned >= rules.learnSeconds;
+  const full = progress.count >= wordsForMinute;
   return {
     fastest,
     earned: full ? 1 : 0,
     progress: {
       ...progress,
-      learned: full ? progress.learned - rules.learnSeconds : progress.learned,
+      count: full ? progress.count - wordsForMinute : progress.count,
       pages: { ...progress.pages, [page]: { ...saved, rounds: saved.rounds + 1, best: better ? seconds : saved.best } },
     },
   };
@@ -143,7 +150,8 @@ export function restore(text) {
   if (!s || typeof s !== 'object') return progress;
   const count = (n) => Number.isInteger(n) && n >= 0;
   const amount = (n) => Number.isFinite(n) && n >= 0;
-  if (amount(s.learned)) progress.learned = Math.min(s.learned, rules.learnSeconds * 2);
+  if (count(s.count)) progress.count = Math.min(s.count, wordsForMinute * 2);
+  else if (amount(s.learned)) progress.count = Math.floor(Math.min(1, s.learned / 180) * wordsForMinute); // before stars, 180 seconds earned a minute
   for (const [word, w] of Object.entries(s.words || {})) {
     if (w && count(w.right) && count(w.missed) && count(w.again) && Array.isArray(w.times) && w.times.every(amount)) progress.words[word] = { right: w.right, missed: w.missed, again: Math.min(w.again, rules.comeBack), times: w.times.slice(-rules.lastTimes) };
   }

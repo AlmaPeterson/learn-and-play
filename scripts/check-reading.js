@@ -92,14 +92,16 @@ const parts = {
     await newChild(b, 'Pat');
     await pick(b, 'Short a');
     await sleep(200);
-    // Nearly three minutes of learning, with one word left. Two levels of another game are saved too.
-    await b.run(`(() => { const p = ${saved('reading-c1')}; p.learned = 179.9; p.round = { words: ['can', 'fan', 'pan', 'van', 'man'], done: ['can', 'fan', 'pan', 'van'], missed: [], seconds: 9 }; localStorage.setItem('learn-and-play-reading-c1', JSON.stringify(p)); })()`);
+    // Nearly five stars, with one word left. Two levels of another game are saved too.
+    await b.run(`(() => { const p = ${saved('reading-c1')}; p.count = 49; p.round = { words: ['can', 'fan', 'pan', 'van', 'man'], done: ['can', 'fan', 'pan', 'van'], missed: [], seconds: 9 }; localStorage.setItem('learn-and-play-reading-c1', JSON.stringify(p)); })()`);
     await b.open();
     await b.press('#overlay-first');
     await b.until(`${wordsLeft}.length === 1`, 'one word to go');
+    assert.equal(await b.run(`document.querySelectorAll('.reading-star.full').length`), 4);
     await sleep(400);
     await match(b, 'man');
-    await b.until(text('You earned 1 minute of fireworks!'), 'three minutes of learning earn a minute of fireworks');
+    await b.until(`${text('You got a star!')} && document.querySelectorAll('.reading-star.full').length === 5`, 'the tenth word earns the fifth star');
+    await b.until(text('You earned 1 minute of fireworks!'), 'five stars earn a minute of fireworks');
     if (folder) await b.picture(`${folder}/reward.png`);
     assert.equal(await b.run(`${saved('sky')}.minutes`), 1);
     assert.equal(await b.run(`${saved('sky')}.steps`), 0); // not counted as a level toward the other games' minute
@@ -114,7 +116,8 @@ const parts = {
     await b.press('#overlay-first');
     await b.until(`${shown('play')} && ${wordsLeft}.length === 5 && ${text('Pat: Short a')}`, 'then the same child is back to reading');
     assert.equal(await b.run(`${saved('sky')}.minutes`), 0);
-    assert.ok(await b.run(`${saved('reading-c1')}.learned`) < 15);
+    assert.equal(await b.run(`${saved('reading-c1')}.count`), 0);
+    assert.equal(await b.run(`document.querySelectorAll('.reading-star.full').length`), 0);
   },
 
   async offline(b, site) {
@@ -157,6 +160,8 @@ const parts = {
     await newChild(b, 'Alexandria Joy');
     await shots('levels');
     await pick(b, 'Short o');
+    await b.run(`(() => { const p = ${saved('reading-c1')}; p.count = 23; localStorage.setItem('learn-and-play-reading-c1', JSON.stringify(p)); })()`);
+    await head(b, 'Levels'); await pick(b, 'Short o');
     for (const [name, width, height] of screens) {
       await b.size(width, height);
       await sleep(400);

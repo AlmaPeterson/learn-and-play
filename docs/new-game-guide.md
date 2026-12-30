@@ -31,7 +31,7 @@ What the current games taught us. Update this whenever a decision should apply t
 - Coins for right answers, confetti and a ta-da for each level, and a minute of playtime every 3 levels in any game.
 - Finishing the whole game adds an extra minute.
 - Levels should take about as long as in the other games (6 to 10 matches), so playtime is fair. A much longer level can earn its own minute (`minuteEachLevel: true`).
-- A game without levels can earn by time instead (Level Reading: 3 minutes of right answers).
+- A game without levels can earn by right answers instead (Level Reading: 10 words fill a star, 5 stars earn a minute).
 
 **Rights and safety**
 - Art and sounds must be free to use, credited in the README. No worksheet pictures.

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { findPage, levels } from '../public/games/reading/levels.js';
 import {
-  answer, clash, cleanName, dealRound, finishRound, lookAlike, newProgress, nextId, report, restore, restoreChildren, roundDone, rules, startPage,
+  answer, clash, cleanName, dealRound, finishRound, lookAlike, newProgress, newStar, nextId, starsOf, report, restore, restoreChildren, roundDone, rules, startPage,
 } from '../public/games/reading/rules.js';
 import { notTogether, pages } from '../public/games/reading/words.js';
 import { render, target } from '../scripts/make-reading-words.js';
@@ -106,14 +106,24 @@ test('a missed word needs two clean tries in later rounds', () => {
   again(); assert.equal(progress.words.cat.again, 0);
 });
 
-test('three minutes of learning earn one minute, and waiting or guessing earns nothing', () => {
-  let progress = startPage(newProgress(), A, dice()), earned = 0, seconds = 0;
-  while (!earned) { const r = playRound(progress, 4); ({ progress, earned } = r); seconds += 20; }
-  assert.equal(seconds, rules.learnSeconds);
-  progress = answer(startPage(newProgress(), A, dice()), 'cat', true, 5000, DAY);
-  assert.equal(progress.learned, rules.longest);
-  progress = answer(progress, 'hat', false, 10, DAY);
-  assert.equal(progress.learned, rules.longest);
+test('ten words earn a star, and five stars a minute of fireworks', () => {
+  let progress = startPage(newProgress(), A, dice()), earned = 0, words = 0, stars = 0;
+  while (!earned) {
+    for (const word of progress.round.words) { progress = answer(progress, word, true, 3, DAY); words += 1; stars += newStar(progress) ? 1 : 0; }
+    ({ earned, progress } = finishRound(progress));
+    progress = startPage(progress, A, dice(words));
+  }
+  assert.deepEqual([words, stars, progress.count], [50, 5, 0]);
+  assert.deepEqual(starsOf({ count: 23 }), [1, 1, 0.3, 0, 0].map((n, i) => (i === 2 ? 23 / 10 - 2 : n)));
+  progress = answer(progress, progress.round.words[0], false, 3, DAY); // a mistake earns nothing
+  assert.equal(progress.count, 0);
+  assert.equal(newStar(progress), false);
+});
+
+test('learning time saved before there were stars is not lost', () => {
+  assert.equal(restore('{"learned":90}').count, 25);
+  assert.equal(restore('{"learned":500}').count, 50);
+  assert.equal(restore('{"count":7,"learned":90}').count, 7);
 });
 
 test('the last pair says nothing about speed', () => {
@@ -150,7 +160,7 @@ test('progress is saved in the middle of a round, and damaged saves do no harm',
   for (const bad of [null, '', '{', '[]', '5', '{"words":{"cat":5},"pages":{"Short a":1},"page":"Short a","round":{"words":["zebra"]}}', '{"page":"constructor","learned":-4}']) {
     const fresh = startPage(restore(bad), A, dice());
     assert.equal(fresh.round.words.length, rules.pairs);
-    assert.equal(fresh.learned, 0);
+    assert.equal(fresh.count, 0);
   }
 });
 

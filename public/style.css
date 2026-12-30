@@ -101,9 +101,15 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 .level.later { background: transparent; border: 3px dashed #b08a98; display: flex; justify-content: space-between; align-items: center; padding: 8px 18px; color: #5f4450; }
 .level.later h2 { font-size: 22px; }
 .level.later p { margin: 0; font-size: 18px; }
-#reading-bar { position: relative; flex: 1; height: 26px; margin-right: 34px; border: 3px solid #17324d; border-radius: 14px; background: #fff; }
-#reading-bar div { width: 0; height: 100%; border-radius: 10px; background: #ffd027; transition: width .5s; }
-#reading-bar::after { content: "🎆"; position: absolute; right: -40px; top: 50%; transform: translateY(-50%); font-size: 30px; }
+#reading-bar { flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px; }
+.reading-star, .reading-star span { display: block; height: 40px;
+  background: url("art/reading/star-empty.svg") left center / 40px 40px no-repeat; }
+.reading-star { width: 40px; }
+.reading-star span { width: 0; background-image: url("art/reading/star.svg"); transition: width .4s; }
+.reading-star.full { animation: star .6s; }
+@keyframes star { 40% { transform: scale(1.5) rotate(20deg); } }
+@media (prefers-reduced-motion: reduce) { .reading-star.full { animation: none; } .reading-star span { transition: none; } }
+#reading-bar::after { content: "🎆"; font-size: 30px; margin-left: 4px; }
 [data-game=reading] .tile { font-size: clamp(34px, 8vmin, 72px); line-height: 1; }
 .report { font-family: sans-serif; }
 .report-card { background: #fff; border-radius: 20px; padding: 14px 18px; font-size: 18px; }
@@ -250,6 +256,10 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   .animal img { width: 12vw; height: 12vw; }
   .child-cards { gap: 10px; }
   .child-card { width: calc(50% - 8px); }
+  .reading-star, .reading-star span { height: 24px; background-size: 24px 24px; }
+  .reading-star { width: 24px; }
+  #reading-bar { gap: 2px; }
+  #reading-bar::after { font-size: 22px; margin-left: 0; }
   .head-button { padding: 8px 12px; }
   .pages { gap: 10px; }
   .page { font-size: 20px; padding: 8px 14px; min-height: 48px; }
@@ -316,8 +326,11 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   #overlay { padding: 8px; }
   #overlay p { margin: 8px 0; }
   #overlay-picture { height: 80px; }
+  .reading-star, .reading-star span { height: 28px; background-size: 28px 28px; }
+  .reading-star { width: 28px; }
+  #reading-bar { gap: 2px; }
+  #reading-bar::after { font-size: 22px; margin-left: 0; }
   .head-button { padding: 2px 14px; min-height: 44px; border-width: 3px; }
-  #reading-bar { height: 20px; }
   .child-card { width: 150px; padding: 8px; }
   .child-card img, .plus { height: 80px; line-height: 80px; }
   .child-card b { font-size: 20px; }

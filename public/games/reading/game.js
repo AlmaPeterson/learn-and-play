@@ -1,12 +1,12 @@
 // Level Reading: a grown-up says which level to play, and the child matches words to pictures, round after round.
-// Three minutes of learning earn a minute of fireworks.
+// Ten words earn a star, and five stars earn a minute of fireworks.
 import { drawBoard, drawLines, findChoice, finishPair, markWrong } from '../../core/board.js';
 import { playSound, startConfetti } from '../../core/feedback.js';
 import { $, picture, say } from '../../core/ui.js';
 import { hush, sayWord, soundOut, voiceOn } from '../../core/voice.js';
 import { flags } from '../../flags.js';
 import { button, face, make, now, progressOf, saveProgress, setNow } from './children.js';
-import { answer, finishRound, roundDone, rules, shuffle, startPage } from './rules.js';
+import { answer, finishRound, newStar, roundDone, rules, shuffle, starsOf, startPage, wordsForMinute } from './rules.js';
 import { showLevels, showWho } from './screens.js';
 
 let app = null;
@@ -49,23 +49,30 @@ function playPage(page) {
   const bar = make('div');
   bar.id = 'reading-bar';
   bar.setAttribute('role', 'img');
-  bar.append(make('div'));
+  bar.append(...starsOf(progress).map(() => {
+    const star = make('span', 'reading-star');
+    star.append(make('span'));
+    return star;
+  }));
   bar.hidden = !flags.playtime;
   $('status').replaceChildren(button('head-button', 'Levels', () => levelsOf(child)), bar);
   drawRound();
 }
 
-// How close the next minute of fireworks is.
-function drawBar() {
-  const percent = Math.min(100, Math.round((progress.learned / rules.learnSeconds) * 100));
-  $('reading-bar').firstChild.style.width = `${percent}%`;
-  $('reading-bar').setAttribute('aria-label', `${percent} percent of the way to a minute of fireworks`);
+// Five stars, each filling up a little with every word.
+function drawStars() {
+  const stars = starsOf(progress);
+  [...$('reading-bar').children].forEach((star, i) => {
+    star.firstChild.style.width = `${stars[i] * 100}%`;
+    star.classList.toggle('full', stars[i] === 1);
+  });
+  $('reading-bar').setAttribute('aria-label', `${stars.filter((s) => s === 1).length} of ${rules.stars} stars for a minute of fireworks`);
 }
 
 function drawRound() {
   const { words, done } = progress.round;
   say('Tap or drag a word to its picture');
-  drawBar();
+  drawStars();
   drawBoard({
     left: { items: shuffle(words), decorate: (tile, word) => { tile.textContent = word; } },
     right: {
@@ -89,7 +96,8 @@ function connect(left, right) {
   const time = performance.now();
   progress = answer(progress, word, correct, (time - since) / 1000, today());
   save();
-  playSound(correct ? 'right' : 'wrong');
+  const star = correct && flags.playtime && newStar(progress);
+  playSound(star ? 'heart' : correct ? 'right' : 'wrong');
   if (!correct) {
     say('Listen, and try again!');
     markWrong(left, right);
@@ -98,12 +106,12 @@ function connect(left, right) {
   }
   since = time;
   finishPair(left, right);
-  say(`Yes, ${word}!`);
+  say(`Yes, ${word}!${star ? ' You got a star!' : ''}`);
   drawLines(); // after the message, because it can move the board
   sayWord(word, 0.35); // just after the right-answer sound starts
   app.rightAnswer(right.tile);
-  drawBar();
-  if (roundDone(progress)) timer = setTimeout(endRound, 1300);
+  drawStars();
+  if (roundDone(progress)) timer = setTimeout(endRound, star ? 2000 : 1300);
 }
 
 function endRound() {
@@ -128,7 +136,7 @@ export default {
   name: 'Level Reading',
   image: 'art/reading/book.svg',
   color: '#fde6ee',
-  minuteEachLevel: true, // each three minutes of learning, that is
+  minuteEachLevel: true, // each five stars, that is
   choosesFirst: true, // from the home screen it always asks who is playing
   progress: () => '',
   record: () => '',
@@ -149,9 +157,9 @@ export default {
     stop();
     voiceOn(false);
   },
-  skipLevel() { // test button: a minute's worth of learning
+  skipLevel() { // test button: a minute's worth of stars
     if (!child || $('board').hidden || roundDone(progress)) return;
-    progress = { ...progress, learned: rules.learnSeconds, round: { ...progress.round, done: [...progress.round.words], missed: ['skipped'] } };
+    progress = { ...progress, count: wordsForMinute, round: { ...progress.round, done: [...progress.round.words], missed: ['skipped'] } };
     endRound();
   },
 };
