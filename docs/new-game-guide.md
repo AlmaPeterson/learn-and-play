@@ -11,6 +11,10 @@ What the current games taught us. Update this whenever a decision should apply t
 - Never two fair answers in one round. Position and color never give the answer away.
 - Fits an iPad and a phone, both upright and sideways.
 
+**Players**
+- The app asks who is playing before anything else. Every child has their own progress, coins, playtime and fireworks.
+- A game never asks who is playing. `read()` and `write()` in `core/storage.js` are always for the child who is playing now. Read in `start()`, not when the file loads.
+
 **Kindness**
 - The wrong sound is soft and low. Say "try again", never scold.
 - If a mistake costs a lot, show the right answer and let the child practice first.
@@ -38,13 +42,14 @@ What the current games taught us. Update this whenever a decision should apply t
 **Rights and safety**
 - Art and sounds must be free to use, credited in the README. No worksheet pictures.
 - Turn off `superheroLevel` before selling or promoting the app.
-- No accounts, tracking, ads, or anything loaded from the internet while playing.
+- Players are only a name and an animal, kept on the iPad. No online accounts, tracking, ads, or anything loaded from the internet while playing.
 
 ## Adding a game
 1. Make `public/games/NAME/` with `rules.js` (no screen code), the content, and `game.js`. Copy `letters/` as a start.
 2. `game.js` exports: `id`, `name`, `image`, `color`, `progress()`, `record()`, `start(app, fresh)`, `leave()`, `skipLevel()`.
 3. Use `core/`: `board.js` (tap and drag to connect two columns), `drag.js` (carry a tile to a place), `speller.js` (spell a word), `ui.js`, `feedback.js` (sounds), `voice.js` (words and letters), `storage.js` (saving).
-   A game that asks something first, such as who is playing, sets `choosesFirst: true`. Its `place()` says what to go back to after the app was closed.
+   A game that asks something first, such as what to read, sets `choosesFirst: true`. Its `place()` says what to go back to after the app was closed.
+   A game with something to tell grown-ups about a child has `report(id)`, which returns what to show on the page for grown-ups.
 4. The app gives the game:
    - `rightAnswer(tile)` pays the coins.
    - `finishLevel(won)` counts the level. Call it as soon as the level is passed and saved.

@@ -2,21 +2,25 @@
 // Five words earn a star, and five stars earn a minute of fireworks.
 import { drawBoard, drawLines, endDrag, findChoice, finishPair, markWrong } from '../../core/board.js';
 import { playSound, startConfetti } from '../../core/feedback.js';
-import { $, picture, say } from '../../core/ui.js';
+import { read, write } from '../../core/storage.js';
+import { $, button, make, picture, say } from '../../core/ui.js';
 import { hush, sayWord, soundOut, soundParts, voiceOn } from '../../core/voice.js';
 import { flags } from '../../flags.js';
-import { button, face, make, now, progressOf, saveProgress, setNow } from './children.js';
-import { answer, finishRound, newStar, roundDone, rules, shuffle, starsOf, startPage, wordsForMinute } from './rules.js';
-import { showLevels, showWho } from './screens.js';
+import { findPage } from './levels.js';
+import { drawReport } from './report.js';
+import { answer, finishRound, newStar, restore, roundDone, rules, shuffle, starsOf, startPage, wordsForMinute } from './rules.js';
+import { showLevels } from './screens.js';
 
+const SAVE = 'reading', PAGE = 'reading-page'; // PAGE: what is being played, or empty while picking
 let app = null;
-let child = null; // null when nobody is playing yet
 let progress = null;
 let timer = null;
 let since = 0; // when the last pair was matched, or the round began. Listening after a mistake is left out
 let listening = null; // { word, tile, from } while a word is sounded out after a mistake
 
-const save = () => saveProgress(child.id, progress);
+const load = () => restore(read(SAVE));
+const save = () => write(SAVE, JSON.stringify(progress));
+const openPage = () => { const page = read(PAGE); return findPage(page) ? page : ''; };
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 function stop() {
@@ -26,28 +30,21 @@ function stop() {
 }
 
 // ---- choosing ----
-function who() {
+function pickPage() {
   stop();
-  child = null;
-  setNow(null);
-  showWho(levelsOf);
-}
-function levelsOf(chosen) {
-  stop();
-  child = chosen;
-  setNow(child);
-  showLevels(child, { play: playPage, change: who });
+  write(PAGE, '');
+  showLevels(load(), playPage);
 }
 
 // ---- playing ----
 function playPage(page) {
-  setNow(child, page);
-  progress = progressOf(child.id);
+  write(PAGE, page);
+  progress = load();
   if (progress.page !== page || !progress.round) progress = startPage(progress, page);
   save();
   $('reading').hidden = true;
   $('board').hidden = false;
-  $('title').replaceChildren(face(child), `${child.name}: ${page}`);
+  $('title').textContent = page;
   const bar = make('div');
   bar.id = 'reading-bar';
   bar.setAttribute('role', 'img');
@@ -57,7 +54,7 @@ function playPage(page) {
     return star;
   }));
   bar.hidden = !flags.playtime;
-  $('status').replaceChildren(button('head-button', 'Levels', () => levelsOf(child)), bar);
+  $('status').replaceChildren(button('head-button', 'Levels', pickPage), bar);
   drawRound();
 }
 
@@ -176,28 +173,24 @@ export default {
   image: 'art/reading/book.svg',
   color: '#fde6ee',
   minuteEachLevel: true, // each five stars, that is
-  choosesFirst: true, // from the home screen it always asks who is playing
+  choosesFirst: true, // from the home screen it always asks what to read
   progress: () => '',
   record: () => '',
-  place() { // shown when the app was closed in the middle
-    const { child: c, page } = now();
-    return c ? [c.name, page].filter(Boolean).join(': ') : '';
-  },
+  place: openPage, // shown when the app was closed in the middle
+  report: drawReport,
   start(shared, fresh) {
     app = shared;
     voiceOn(true);
-    const { child: last, page } = now();
-    if (fresh || !last) return who();
-    child = last;
-    if (page) playPage(page);
-    else levelsOf(child);
+    const page = openPage();
+    if (page && !fresh) playPage(page);
+    else pickPage();
   },
   leave() {
     stop();
     voiceOn(false);
   },
   skipLevel() { // test button: a minute's worth of stars
-    if (!child || $('board').hidden || roundDone(progress)) return;
+    if ($('board').hidden || roundDone(progress)) return;
     progress = { ...progress, count: wordsForMinute, round: { ...progress.round, done: [...progress.round.words], missed: ['skipped'] } };
     endRound();
   },

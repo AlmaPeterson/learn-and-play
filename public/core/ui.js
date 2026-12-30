@@ -3,10 +3,23 @@ import { stopConfetti } from './feedback.js';
 
 export const $ = (id) => document.getElementById(id);
 export const say = (text) => { $('message').textContent = text; };
-const screens = ['home', 'play', 'shop', 'show'];
+const screens = ['who', 'home', 'play', 'shop', 'show'];
 
 export function showScreen(name) {
   for (const id of screens) $(id).hidden = id !== name;
+}
+
+export function make(tag, className = '', text = '') {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  el.textContent = text;
+  return el;
+}
+export function button(className, text, run) {
+  const el = make('button', className, text);
+  el.type = 'button';
+  el.addEventListener('click', run);
+  return el;
 }
 
 export function picture(src) {

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { findPage, levels } from '../public/games/reading/levels.js';
 import {
-  answer, clash, cleanName, dealRound, finishRound, lookAlike, newProgress, newStar, nextId, starsOf, report, restore, restoreChildren, roundDone, rules, startPage,
+  answer, clash, dealRound, finishRound, lookAlike, newProgress, newStar, starsOf, report, restore, roundDone, rules, startPage,
 } from '../public/games/reading/rules.js';
 import { notTogether, pages } from '../public/games/reading/words.js';
 import { render, target } from '../scripts/make-reading-words.js';
@@ -164,13 +164,4 @@ test('progress is saved in the middle of a round, and damaged saves do no harm',
     assert.equal(fresh.round.words.length, rules.pairs);
     assert.equal(fresh.count, 0);
   }
-});
-
-test('children keep their own names and ids', () => {
-  assert.equal(cleanName('  Mary   Ann  '), 'Mary Ann');
-  const list = [{ id: 'c1', name: 'Sam', animal: 'frog' }];
-  assert.deepEqual(restoreChildren(JSON.stringify([...list, { id: 'x', name: 'Bad', animal: 'frog' }, null])), list);
-  assert.deepEqual(restoreChildren('nonsense'), []);
-  assert.equal(nextId(list, '4'), 'c5'); // 2, 3 and 4 were removed
-  assert.equal(nextId([], null), 'c1');
 });

@@ -171,13 +171,3 @@ export function restore(text) {
   }
   return progress;
 }
-
-export const MAX_NAME = 14;
-export const cleanName = (name) => String(name).replace(/\s+/g, ' ').trim().slice(0, MAX_NAME);
-export function restoreChildren(text) {
-  try {
-    return JSON.parse(text).filter((c) => c && /^c\d+$/.test(c.id) && cleanName(c.name) && /^[a-z]+$/.test(c.animal)).map(({ id, name, animal }) => ({ id, name: cleanName(name), animal }));
-  } catch { return []; }
-}
-// Ids are never used twice, so a new child cannot get an old child's progress.
-export const nextId = (children, last) => `c${Math.max(0, Number(last) || 0, ...children.map((c) => Number(c.id.slice(1)))) + 1}`;

@@ -14,15 +14,22 @@
 <link rel="stylesheet" href="fireworks/style.css">
 </head>
 <body>
-<main id="home" class="screen">
-  <h1>Learn &amp; Play</h1>
-  <div id="games"></div>
-  <div id="playtime"></div>
+<main id="who" class="screen" hidden>
+  <h1 id="who-title"></h1>
+  <div id="who-list"></div>
+  <div id="who-button"></div>
   <div id="about">
     <p id="offline" class="small" role="status"></p>
     <button id="update" hidden>Check for updates</button>
     <p class="small">Some pictures: openmoji.org, CC BY-SA 4.0</p>
   </div>
+</main>
+
+<main id="home" class="screen" hidden>
+  <h1>Learn &amp; Play</h1>
+  <button id="player"></button>
+  <div id="games"></div>
+  <div id="playtime"></div>
 </main>
 
 <main id="play" class="screen" hidden>

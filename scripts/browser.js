@@ -6,6 +6,15 @@ import { join } from 'node:path';
 
 export const sleep = (ms) => new Promise((r) => { setTimeout(r, ms); });
 
+// From the first screen to the home screen, as someone new.
+export async function newPlayer(b, name) {
+  await b.until(`!!document.querySelector('.child-card.add')`, 'it asks who is playing');
+  await b.press('.child-card.add');
+  await b.run(`document.getElementById('new-name').value = ${JSON.stringify(name)}`);
+  await b.press('.new-player .big');
+  await b.until(`!document.getElementById('home').hidden`, `${name} can pick a game`);
+}
+
 export async function openBrowser(name, home, debug) {
   const profile = mkdtempSync(join(tmpdir(), 'learn-and-play-'));
   const browser = spawn('chromium', ['--headless=new', '--no-first-run', '--mute-audio', '--autoplay-policy=no-user-gesture-required', `--remote-debugging-port=${debug}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });

@@ -1,6 +1,6 @@
 // Presses buttons the way children do, with fingers in a real browser (needs chromium).
 import assert from 'node:assert/strict';
-import { openBrowser, sleep } from './browser.js';
+import { newPlayer, openBrowser, sleep } from './browser.js';
 import { serve } from './serve.js';
 
 const server = await serve(8591);
@@ -22,7 +22,7 @@ async function presses(what, how, times, text) {
   assert.equal(await b.run('clicks'), times, text);
   console.log(`✓ ${text}`);
 }
-const fresh = async () => { await b.open(); await b.until(`document.querySelector('.game-card')`, 'the home screen is open'); };
+const fresh = async () => { await b.open(); await newPlayer(b, 'Test'); await b.until(`document.querySelector('.game-card')`, 'the home screen is open'); };
 const card = '.game-card:nth-child(2)'; // Word Match
 
 try {

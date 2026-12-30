@@ -20,7 +20,7 @@ let beatBest = false; // did this game set the record?
 let timer = null;
 
 // ---- saving ----
-const best = () => restoreBest(read(BEST)); // most hearts ever reached on this iPad
+const best = () => restoreBest(read(BEST)); // most hearts this player ever reached
 const level = () => levels.find((l) => l.name === state.category);
 const place = () => unpackPlace(read(PLACE), level().items);
 function save() {

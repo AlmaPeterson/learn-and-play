@@ -11,7 +11,7 @@ import { coin, loadSong, startSong, stopSong } from './song.js';
 
 export { stopSong };
 
-const SKY = 'sky'; // coins, upgrades and playtime, shared by every game
+const SKY = 'sky'; // coins, upgrades and playtime of whoever is playing, shared by every game
 const TURN = 'turn'; // a minute of fireworks cut off when the app closed
 const screens = `
 <main id="shop" class="screen" hidden>
@@ -31,7 +31,7 @@ const screens = `
 </main>`;
 
 let app = null; // what the app gave to setUpFireworks()
-let sky = null;
+let sky = restoreSky(null);
 let show = null; // the fireworks being played
 const saveSky = (next) => { sky = next; write(SKY, JSON.stringify(sky)); };
 const levelsText = (n) => `${n} more ${n === 1 ? 'level' : 'levels'}`;
@@ -42,7 +42,6 @@ const levelsText = (n) => `${n} more ${n === 1 ? 'level' : 'levels'}`;
 // goTo(back): go there.
 export function setUpFireworks(given) {
   app = given;
-  sky = restoreSky(read(SKY));
   $('overlay').insertAdjacentHTML('beforebegin', screens);
   $('playtime').innerHTML = '<div class="row"><button id="to-show"></button></div>';
   $('coins').innerHTML = '<span class="coin" aria-hidden="true"></span><span id="coin-count"></span>';
@@ -50,6 +49,9 @@ export function setUpFireworks(given) {
   $('stop').addEventListener('click', pressStop);
   document.addEventListener('visibilitychange', saveTurn);
 }
+
+// Call when another player is chosen: storage.js then reads that player's.
+export function loadSky() { sky = restoreSky(read(SKY)); }
 
 // ---- coins and minutes ----
 export const savedMinutes = () => (flags.playtime ? sky.minutes : 0);

@@ -1,19 +1,39 @@
-// The app around the games: picking a game, and what happens around it.
+// The app around the games: who is playing, picking a game, and what happens around it.
 // Coins, playtime and the shop are in fireworks/.
 import { endDrag } from './core/board.js';
 import { playSound, startConfetti } from './core/feedback.js';
 import { startOffline } from './core/offline.js';
+import { animalArt, choosePlayer, lastPlayer, moveOldPlayers } from './core/players.js';
 import { easyPresses } from './core/press.js';
 import { stayInGame } from './core/stay.js';
 import { read, testing, write } from './core/storage.js';
 import { $, overlayOpen, picture, showOverlay, showScreen } from './core/ui.js';
-import { addCoins, addMinutes, countLevel, drawCoins, drawPlaytime, drawStars, offerPlaytime, openShop, payAnswer, savedMinutes, setUpFireworks, startShow, stopSong, winsOf } from './fireworks/index.js';
+import { addCoins, addMinutes, countLevel, drawCoins, drawPlaytime, drawStars, loadSky, offerPlaytime, openShop, payAnswer, savedMinutes, setUpFireworks, startShow, stopSong, winsOf } from './fireworks/index.js';
 import { flags } from './flags.js';
 import { games } from './games/index.js';
+import { face, showWho } from './players.js';
 
 const OPEN = 'open'; // the screen a child is on, to come back to: { at: 'play', 'shop' or 'show', game }
+let player = null; // whose progress and coins are used
 let current = null; // the game being played
 const remember = (at, game) => write(OPEN, at ? JSON.stringify({ at, game: game?.id }) : '');
+
+// ---- who is playing ----
+function usePlayer(chosen) {
+  player = chosen;
+  choosePlayer(player);
+  loadSky();
+}
+function askWho() {
+  remember(null);
+  leaveGame();
+  usePlayer(null);
+  showWho(begin);
+}
+function begin(chosen) {
+  usePlayer(chosen);
+  showHome();
+}
 
 // ---- home ----
 function showHome() {
@@ -35,6 +55,8 @@ function showHome() {
     card.addEventListener('click', () => choose(game));
     return card;
   }));
+  $('player').replaceChildren(face(player), player.name);
+  $('player').setAttribute('aria-label', `${player.name} is playing. Change player`);
   drawPlaytime();
   showScreen('home');
 }
@@ -89,20 +111,26 @@ const shared = {
 };
 
 // The app was closed in the middle of something: one tap goes back to it. The tap also allows sound and full screen.
-function comeBack(text) {
+// It shows who was playing, so another child can change it.
+function comeBack() {
+  const last = lastPlayer();
+  if (!last) return;
+  usePlayer(last);
   let open;
-  try { open = JSON.parse(text); } catch { return; }
+  try { open = JSON.parse(read(OPEN)); } catch { return; }
   const game = games.find((g) => g.id === open?.game) || null;
   const fireworks = ['shop', 'show'].includes(open?.at) && savedMinutes() > 0;
   if (!fireworks && !game) return;
-  remember(open.at, game); // still there if the app closes again before the tap
+  const place = fireworks ? 'Fireworks' : [game.name, game.place?.() || game.progress()].filter(Boolean).join(': ');
+  showWho(begin); // behind the message
   showOverlay({
-    title: fireworks ? 'Fireworks' : game.name,
-    text: (!fireworks && game.place?.()) || '',
-    image: fireworks ? '' : game.image,
+    title: last.name,
+    text: place,
+    image: animalArt(last.animal),
     first: { text: 'Keep going', run: () => (!fireworks ? play(game) : open.at === 'show' ? startShow(game) : openShop(game)) },
-    second: { text: 'Home', run: showHome },
+    second: { text: 'Change player', run: askWho },
   });
+  return true;
 }
 
 // ---- start ----
@@ -114,10 +142,10 @@ setUpFireworks({
   at: (place, back) => remember(place || (back && 'play'), back),
   goTo: (back) => (back ? play(back) : showHome()),
 });
-const wasOpen = read(OPEN);
 $('quit').addEventListener('click', showHome);
-showHome();
-comeBack(wasOpen);
+$('player').addEventListener('click', askWho);
+moveOldPlayers();
+if (!comeBack()) askWho();
 if (testing) {
   $('test').hidden = false;
   $('test-skip').addEventListener('click', () => { if (current && !overlayOpen() && !$('play').inert) current.skipLevel(); });
