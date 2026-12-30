@@ -9,6 +9,10 @@ const $ = (id) => document.getElementById(id);
 const between = (a, b) => a + Math.random() * (b - a);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const facesLeft = ['bird', 'comet'];
+// Which way the front points in each picture once it faces right: up is negative. These turn to where they are going.
+// The rest have no front (UFO, satellite) or hang from a string (kite).
+const UP = -Math.PI / 4;
+const fronts = { plane: UP, rocket: UP, zoomer: UP, comet: -UP, bird: 0, helicopter: 0 };
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const FUSE = 0.14; // seconds for an explosion to spread to what it touches. With the song on, it waits for the beat:
 const SHORTEST = 0.08;
@@ -297,10 +301,18 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
     pen.restore();
   }
 
+  // Turns the pen so a picture points along its way. slope: 0 is level, up is negative.
+  // The pen must already be flipped for things that fly to the left.
+  function point(kind, slope) {
+    if (kind in fronts) pen.rotate(slope - fronts[kind]);
+    if (facesLeft.includes(kind)) pen.scale(-1, 1);
+  }
+
   // Where something fast is about to fly in: its picture at the edge, and a streak along its way.
   function paintComing() {
     for (const { thing: f, left, follows } of coming) {
       if (follows) continue; // one picture for the whole group
+      const slope = Math.atan2(f.vy, Math.abs(f.vx));
       const zooms = f.kind === 'zoomer', size = f.size * (zooms ? 0.8 : 0.55);
       const x = f.dir > 0 ? size * 0.6 : width - size * 0.6, long = width * (zooms ? 0.45 : 0.25);
       const shown = calm.matches ? 0.85 : 0.6 + 0.4 * Math.sin((skyRules.warning - left) * 18);
@@ -309,7 +321,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
       pen.translate(x, f.y);
       if (f.dir < 0) pen.scale(-1, 1);
       pen.save();
-      pen.rotate(Math.atan2(f.vy, Math.abs(f.vx)));
+      pen.rotate(slope);
       const streak = pen.createLinearGradient(0, 0, long, 0);
       streak.addColorStop(0, `rgba(${color},.6)`);
       streak.addColorStop(1, `rgba(${color},0)`);
@@ -318,8 +330,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
       pen.restore();
       pen.globalAlpha = shown;
       const image = sprite(f.kind, f.look);
-      if (facesLeft.includes(f.kind)) pen.scale(-1, 1);
-      if (zooms) pen.rotate(Math.PI / 4);
+      point(f.kind, slope);
       if (image) pen.drawImage(image, -size / 2, -size / 2, size, size);
       pen.restore();
     }
@@ -466,6 +477,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
     for (const r of rings) r.age += dt;
     rings = rings.filter((r) => r.age < 0.3);
     for (const f of flying) {
+      const fromX = f.x, fromY = f.y, fresh = !f.age;
       f.age += dt;
       f.shake = Math.max(0, (f.shake || 0) - dt);
       if (f.gone) f.gone += dt;
@@ -479,6 +491,7 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
       else if (f.kind === 'bird') f.y = f.y0 + Math.sin(f.age * 4 * f.beat + f.phase) * height * 0.06 * f.sway;
       else if (f.kind === 'balloon') f.x += Math.sin(f.age * 1.5 * f.beat + f.phase) * unit * 0.12 * f.sway * dt;
       else if (f.beat && f.size < 0.22 * unit) f.y += Math.sin(f.age * 2 * f.beat + f.phase) * height * 0.07 * f.sway * dt;
+      if (dt && !fresh) f.slope = Math.atan2(f.y - fromY, Math.abs(f.x - fromX)); // the first step may jump to its place in the sway
     }
     moveTricks(dt);
     if (star) moveStar(dt);
@@ -605,8 +618,10 @@ export function playShow(sky, { minutes = 1, onMinute, onDone, onBegin = () => {
       pen.globalAlpha = f.gone ? Math.max(0, 1 - f.gone / (leaves ? 0.9 : 0.35)) : 1;
       pen.translate(f.x + (f.shake ? Math.sin(f.shake * 90) * 5 : 0), f.y);
       if (f.kind === 'double') pen.rotate(Math.sin(f.age * 3) * 0.3);
-      if (files(f.kind) && (f.dir < 0) !== facesLeft.includes(f.kind)) pen.scale(-1, 1);
-      if (f.kind === 'zoomer') pen.rotate(Math.PI / 4); // the picture points up and to the right
+      if (files(f.kind)) {
+        if (f.dir < 0) pen.scale(-1, 1);
+        point(f.kind, f.slope || 0);
+      }
       const size = f.size * (f.gone ? (leaves ? 1 : 1 + f.gone * 1.5) : swell(bump));
       if (image) pen.drawImage(image, -size / 2, -size / 2, size, size);
       else { pen.fillStyle = '#dfe9ff'; pen.beginPath(); pen.arc(0, 0, size / 3, 0, 7); pen.fill(); }
