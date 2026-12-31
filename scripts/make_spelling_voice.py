@@ -155,15 +155,11 @@ def with_hum(phonemes, speed):
     head[-60:] = head[-60:] * (1 - mix) + hum[:60] * mix
     return fade(np.concatenate([head, hum[60:]]), 0.07)
 
-def with_w(extra=0.06):
-    """sw: the start of "swuh", said in one go, so the lips are already round during the S. Without that it sounds like "sl".
-    Ends just after the W opens, like the W of the alphabet game."""
-    sound, hiss = from_hiss(say('swˈʌ.', 0.7))
-    voice = parselmouth.Sound(np.pad(sound.astype(float), 2400), RATE).to_formant_burg(maximum_formant=5000)
-    time = len(hiss) / RATE + 0.05
-    while time < len(sound) / RATE and not (voice.get_value_at_time(1, 0.1 + time) > 480 and voice.get_value_at_time(2, 0.1 + time) > 800):
-        time += 0.005
-    return fade(sound[:int((time + extra) * RATE)], 0.05)
+def with_w():
+    """sw: "swoo" with the short oo of "foot", as the owner asked. Said in one go, so the lips are already round
+    during the S. Without that it sounds like "sl"."""
+    sound, hiss = from_hiss(say('swˈʊ.', 0.7))
+    return fade(sound[:len(hiss) + int(0.3 * RATE)], 0.05)
 
 def with_puff(phonemes, speed):
     """sp, sk: an S, then a whispered P or K."""
