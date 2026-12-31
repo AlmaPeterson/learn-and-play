@@ -53,10 +53,11 @@ export const lookalikes = [
   ['hot', 'day'], ['night', 'day'], ['night', 'asleep'],
   ['rocket', 'sun'], ['web', 'sun'], ['nest', 'elephant'], ['cat', 'kangaroo'], ['van', 'cat'],
   ['hamburger', 'sandwich', 'bread'],
-  ['car', 'taxi', 'police car'], ['truck', 'fire truck', 'ambulance'], ['ship', 'sailboat'],
-  ['bicycle', 'motorcycle', 'scooter'],
+  ['car', 'taxi', 'police car', 'van'], ['truck', 'fire truck', 'ambulance', 'garbage truck'], ['van', 'ambulance'], ['ship', 'sailboat'],
+  ['bicycle', 'motorcycle', 'scooter'], ['scooter', 'skateboard'],
   ['guitar', 'banjo', 'violin'],
-  ['orange', 'peach', 'mango'], ['mango', 'lemon', 'pear'], ['onion', 'garlic', 'radish'],
+  ['orange', 'peach', 'mango'], ['mango', 'lemon', 'pear'], ['lemon', 'lime'], ['strawberry', 'raspberry'], ['apple', 'pomegranate'],
+  ['plum', 'peach', 'fig'], ['wave', 'sailboat'], ['rain', 'umbrella'], ['leaf', 'rake'], ['onion', 'garlic', 'radish'],
   ['lettuce', 'cabbage'], ['broccoli', 'cauliflower', 'cabbage'], ['potato', 'sweet potato'], ['carrot', 'sweet potato'],
   ['celery', 'asparagus', 'green beans'], ['peas', 'green beans'],
   ['cup', 'mug', 'glass'], ['jug', 'glass', 'jar'], ['pot', 'pan', 'lid'],
@@ -67,7 +68,8 @@ export const lookalikes = [
   ['couch', 'lamp'], // there is a lamp behind the couch
   // A season and the things that belong to it
   ['winter', 'snowman'], ['winter', 'snowflake'], ['winter', 'mittens'],
-  ['fall', 'leaf'], ['fall', 'pumpkin'], ['summer', 'beach'], ['spring', 'flower'],
+  ['winter', 'ice skates'], ['fall', 'leaf'], ['fall', 'pumpkin'], ['fall', 'acorn'], ['fall', 'scarecrow'], ['fall', 'rake'],
+  ['summer', 'beach'], ['summer', 'sun'], ['spring', 'flower'], ['spring', 'rain'], ['spring', 'nest'],
 ];
 
 export const levels = [
@@ -103,7 +105,10 @@ export const levels = [
   },
   flags.fruitsLevel && {
     name: 'Fruits',
-    items: pics('apple banana orange strawberry grapes blueberry watermelon pineapple cherries peach mango kiwi coconut lemon pear'),
+    items: [
+      ...pics('apple banana orange strawberry grapes blueberry watermelon pineapple cherries peach mango kiwi coconut lemon pear raspberry lime pomegranate'),
+      ...named({ plum: 'reading/plum', fig: 'reading/fig' }),
+    ],
   },
   flags.superheroLevel && {
     name: 'Superheroes',
@@ -115,8 +120,8 @@ export const levels = [
   flags.vehiclesLevel && {
     name: 'Vehicles',
     items: [
-      ...pics('car truck bus train ship bicycle motorcycle helicopter tractor ambulance fire-truck police-car taxi sailboat scooter'),
-      { word: 'airplane', art: 'plane' },
+      ...pics('car truck bus train ship bicycle motorcycle helicopter tractor ambulance fire-truck police-car taxi sailboat scooter van rocket garbage-truck skateboard'),
+      ...named({ airplane: 'plane', submarine: 'reading/sub', sled: 'reading/sled' }),
     ],
   },
   flags.lettersLevel && {
@@ -151,14 +156,14 @@ export const levels = [
     name: 'Seasons',
     items: [
       ...always(pics('spring summer fall winter')),
-      ...pics('snowman snowflake mittens leaf pumpkin beach flower umbrella kite'),
+      ...pics('snowman snowflake mittens leaf pumpkin beach flower umbrella kite sun rain acorn scarecrow ice-skates nest rake'),
     ],
   },
   flags.beachLevel && {
     name: 'Beach',
     items: [
-      ...pics('crab wave palm-tree bucket shovel sandcastle starfish beach-ball sunglasses shorts towel'),
-      ...named({ shell: 'reading/shell', umbrella: 'beach-umbrella', 'flip-flops': 'flip-flops' }),
+      ...pics('crab wave palm-tree bucket shovel sandcastle starfish beach-ball sunglasses shorts towel seagull surfboard sunscreen lighthouse sailboat'),
+      ...named({ shell: 'reading/shell', umbrella: 'beach-umbrella', 'flip-flops': 'flip-flops', jellyfish: 'letters/jellyfish' }),
     ],
   },
   {
