@@ -7,17 +7,20 @@ import { flags } from '../flags.js';
 import { drawShop } from './shop.js';
 import { playShow, prepareShow } from './show.js';
 import { answerCoins, earn, levelsToGo, minutesText, passLevel, restoreSky, restoreTurn, short, spendMinute } from './sky.js';
+import { songNow, songs, useSong } from './music.js';
 import { coin, loadSong, startSong, stopSong } from './song.js';
 
 export { stopSong };
 
 const SKY = 'sky'; // coins, upgrades and playtime of whoever is playing, shared by every game
+const SONG = 'song'; // the song this player picked
 const TURN = 'turn'; // a minute of fireworks cut off when the app closed
 const screens = `
 <main id="shop" class="screen" hidden>
   <div id="shop-top"><h1>Firework shop</h1><div id="shop-coins" role="img"></div></div>
   <p id="shop-result" role="status"></p>
   <div id="shop-list">
+    <div id="songs" role="group" aria-label="Pick a song"></div>
     <h2>Upgrades</h2>
     <div id="upgrades" class="cards"></div>
     <h2>Get new fireworks</h2>
@@ -51,7 +54,10 @@ export function setUpFireworks(given) {
 }
 
 // Call when another player is chosen: storage.js then reads that player's.
-export function loadSky() { sky = restoreSky(read(SKY)); }
+export function loadSky() {
+  sky = restoreSky(read(SKY));
+  useSong(flags.songPicker ? read(SONG) : null);
+}
 
 // ---- coins and minutes ----
 export const savedMinutes = () => (flags.playtime ? sky.minutes : 0);
@@ -150,8 +156,31 @@ export function openShop(back = null) {
   $('shop-play').onclick = () => startShow(back);
   $('shop-home').textContent = back ? 'Keep going' : 'Home';
   $('shop-home').onclick = () => app.goTo(back);
+  drawSongs();
   drawShop(sky, bought);
   $('shop-list').scrollTop = 0;
+}
+
+// Tapping a song picks it and plays it, so children can choose by ear. It plays until they leave the shop.
+function drawSongs() {
+  $('songs').hidden = !flags.songPicker;
+  $('songs').replaceChildren(...songs.map(({ id, name, mark }) => {
+    const button = document.createElement('button');
+    const picked = id === songNow().id;
+    button.id = `song-${id}`;
+    button.className = 'song';
+    button.setAttribute('aria-pressed', picked);
+    button.innerHTML = `<span aria-hidden="true">${mark}</span> ${name}${picked ? ' <span aria-hidden="true">✓</span>' : ''}`;
+    button.addEventListener('click', () => {
+      stopSong();
+      useSong(id);
+      write(SONG, id);
+      startSong({ loop: true });
+      drawSongs();
+      $(`song-${id}`).focus({ preventScroll: true });
+    });
+    return button;
+  }));
 }
 
 // message: what the child just got, for screen readers. Everyone else sees the new level and hears a coin.

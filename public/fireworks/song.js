@@ -1,9 +1,10 @@
-// The winning song (a recording made by scripts/make_song.py) and the firework sounds, made in code.
+// Plays the firework song that was picked (see music.js), and the firework sounds, made in code.
 import { getAudio } from '../core/feedback.js';
-import { cannons, nextBeat, noteFor, waitForPulse } from './music.js';
+import { nextBeat, noteFor, songNow, waitForPulse } from './music.js';
 
 const SONG_VOLUME = 0.18; // about half as loud to the ear as the 0.55 it was at first
-let recording = null; // promise of the decoded song
+let recording = null; // promise of the decoded song. Only one is kept, because each takes about 24 MB of memory.
+let recorded = null; // the file it is from
 let song = null; // { out, source, audio, from, skipped, length } once playing
 let wanted = 0; // changes when the song is stopped, so a late download does not start it
 let noise = null;
@@ -33,11 +34,14 @@ function note(audio, out, key, from, length, wave, volume) {
 export function loadSong() {
   const audio = getAudio();
   if (!audio) return Promise.resolve(null);
-  recording ??= fetch(new URL('audio/finale.mp3', import.meta.url))
+  const { file } = songNow();
+  if (recorded === file && recording) return recording;
+  recorded = file;
+  recording = fetch(new URL(`audio/${file}.mp3`, import.meta.url))
     .then((response) => { if (!response.ok) throw new Error('no song'); return response.arrayBuffer(); })
     // Older iPads only support the callback form of decodeAudioData.
     .then((data) => new Promise((resolve, reject) => { audio.decodeAudioData(data, resolve, reject); }))
-    .catch(() => { recording = null; return null; }); // play on without it, and try again next time
+    .catch(() => { if (recorded === file) recording = null; return null; }); // play on without it, and try again next time
   return recording;
 }
 
@@ -94,7 +98,7 @@ export function keepBeat() {
   const at = audio.currentTime + wait;
   if (wait > DRUM_AHEAD || at < (song.drummed ?? 0) + 0.05) return; // too soon, or already set up
   song.drummed = at;
-  const big = cannons.has(beat);
+  const big = songNow().gold(beat);
   // Through the song's own volume, so the drum fades out with it.
   drum(audio, out, at, big ? 260 : 340, big ? 0.4 : 0.16, DRUM_VOLUME * (big ? 1.1 : 1) / SONG_VOLUME);
 }

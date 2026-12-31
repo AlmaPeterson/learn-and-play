@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { BEAT, beatAt, beatNow, beatRules, cannons, chordAt, lines, nextBeat, noteFor, notesAt, tune, waitForPulse, windowLight } from '../public/fireworks/music.js';
+import { existsSync, readFileSync } from 'node:fs';
+import { BEAT, beatAt, beatNow, beatRules, cannons, chordAt, lines, nextBeat, noteFor, notesAt, songNow, songs, tune, useSong, waitForPulse, windowLight } from '../public/fireworks/music.js';
 
 const at = (beat) => (beat + 0.01) * BEAT;
 
@@ -105,4 +105,49 @@ test('gold beats match the cannons in the recording', () => {
   assert.equal(bars.length, 6);
   const shots = bars.flatMap((bar, i) => bar.map((beat) => i * 4 + beat));
   assert.deepEqual([...cannons], [...shots.map((b) => 36 + b), 60, ...shots.map((b) => 80 + b)]);
+});
+
+const LENGTH = 66.87; // seconds of each recording
+for (const song of songs.slice(1)) test(`everything follows the beat of ${song.name}`, (t) => {
+  t.after(() => useSong(null));
+  useSong(song.id);
+  assert.ok(existsSync(new URL(`../public/fireworks/audio/${song.file}.mp3`, import.meta.url)));
+  const count = Math.floor(song.beatOf(LENGTH)) + 1;
+  assert.ok(song.timeOf(0) >= 0 && song.timeOf(0) < 0.1);
+  let gold = 0;
+  for (let beat = 0; beat < count; beat++) {
+    const at = song.timeOf(beat), gap = song.timeOf(beat + 1) - at;
+    assert.ok(gap > 0.8 && gap < 1.15, `beat ${beat} lasts ${gap}`);
+    assert.ok((beatRules.early + beatRules.late) / gap < 0.5);
+    assert.ok(Math.abs(song.beatOf(at + gap / 2) - beat - 0.5) < 1e-6);
+    assert.deepEqual([-0.2, -0.1, 0, 0.1, 0.2].map((off) => beatNow(at + off)), [null, beat, beat, beat, null]);
+    assert.ok(beatAt(at + 1e-6).high < 0.01 && beatAt(at + 1e-6).size > 0.99 && beatAt(at + gap / 2).high > 0.99);
+    gold += beatAt(at + 0.01).gold;
+    for (let step = 0; step < 20; step++) {
+      const key = noteFor(at + 0.01, step);
+      assert.ok(key >= 70 && key <= 94 && chordAt(at + 0.01).includes(key % 12));
+    }
+  }
+  assert.ok(gold > count / 5 && gold < count / 3);
+  for (let place = -0.3; place < LENGTH; place += 0.037) { // below 0: heard a little late through speakers
+    const wait = waitForPulse(place, 0.08);
+    assert.ok(wait >= 0.0799 && wait < 0.35, `${wait} at ${place}`);
+    assert.ok(beatAt(place).high >= 0 && windowLight(place, 1, 1) <= 1);
+    assert.deepEqual(notesAt(place), []);
+  }
+  // The drum plays every beat once, also when the song starts again.
+  const heard = [];
+  for (let time = 0, last = -1; time < LENGTH * 2; time += 0.016) {
+    const { beat, wait } = nextBeat(time % LENGTH, LENGTH);
+    if (wait > 0.2 || time + wait < last + 0.05) continue;
+    last = time + wait;
+    heard.push(beat);
+  }
+  const once = Array.from({ length: count }, (_, i) => i);
+  assert.deepEqual(heard.slice(0, count * 2), [...once, ...once]);
+});
+
+test('an unknown song is the first one', () => {
+  for (const id of [null, 'gone']) { useSong(id); assert.equal(songNow(), songs[0]); }
+  assert.equal(new Set(songs.map((s) => s.id)).size, songs.length);
 });

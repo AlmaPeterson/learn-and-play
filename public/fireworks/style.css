@@ -15,6 +15,9 @@
 #shop-list { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
 #upgrades { grid-template-columns: repeat(4, 1fr); }
+#songs { display: flex; gap: 10px; padding: 4px; }
+.song { flex: 1; font-size: 20px; min-height: 52px; padding: 6px 10px; color: #17324d; }
+.song[aria-pressed=true] { background: #ffd027; border-color: #b98a00; font-weight: bold; }
 .card { background: #fff; color: #17324d; border-radius: 18px; padding: 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .card { position: relative; }
 .card.pick { box-shadow: inset 0 0 0 4px #17803d; }
@@ -51,6 +54,8 @@
   #shop h2 { font-size: 20px; }
   .cards { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
   #upgrades { grid-template-columns: 1fr 1fr; }
+  #songs { gap: 6px; }
+  .song { font-size: 15px; padding: 4px; }
   .card h3 { font-size: 17px; }
   .card p { font-size: 15px; }
   #shop-home { font-size: 19px; padding: 6px 18px; min-height: 48px; }
@@ -67,6 +72,7 @@
   #shop h1 { font-size: 22px; }
   #shop h2 { font-size: 18px; margin: 4px 0; }
   #shop-coins { font-size: 22px; }
+  .song { font-size: 16px; min-height: 44px; padding: 2px 8px; }
   .card canvas { width: 60px; height: 60px; }
   #shop-buttons { flex-wrap: nowrap; }
   #shop-home { font-size: 18px; padding: 2px 18px; min-height: 44px; }

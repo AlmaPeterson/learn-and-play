@@ -1,3 +1,6 @@
+all-that-i-am.mp3 ("All That I Am", from Anna Caroleena) and integrity.mp3 ("Integrity in Me", from Andy Gustafson,
+lyrics by Hyrum Keddington) were made with AI and are used with permission. The license below is not about them.
+
 finale.mp3 is our own arrangement of the end of the 1812 Overture by Pyotr Ilyich Tchaikovsky (1880, public domain).
 It was performed with the MuseScore_General SoundFont, used under the MIT license below.
 

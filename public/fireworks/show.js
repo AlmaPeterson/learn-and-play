@@ -1,6 +1,6 @@
 // The firework game itself: minutes of tapping the sky. Rules and prices are in sky.js.
 import { flags } from '../flags.js';
-import { BEAT, beatAt, beatNow, cannons, notesAt, windowLight } from './music.js';
+import { BEAT, beatAt, beatNow, notesAt, songNow, songs, windowLight } from './music.js';
 import { boom, heardPlace, inTime, keepBeat, popNote, whoosh } from './song.js';
 import { loadSprites, sprite } from './sprites.js';
 import { blastHit, blastStrength, chainBonus, coinsFor, fireworkAt, hitsFor, pokeStrength, rainbowBonus, short, sizeAt, skyRules, things, tricks, tricksOf, zoneAt, zoomRules } from './sky.js';
@@ -249,11 +249,11 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
   // Is a pop now on the beat? The gold star has its own reward.
   function takeBeat(f) {
     const beat = bump && f.kind !== 'double' ? beatNow(heard) : null;
-    return beat === null ? null : { cannon: cannons.has(beat) };
+    return beat === null ? null : { gold: songNow().gold(beat) };
   }
-  function cheer(f, { cannon }, chain) {
-    chain.cheer = cannon ? 'Cannon! ' : 'On the beat! ';
-    if (cannon) boom(1.8);
+  function cheer(f, { gold }, chain) {
+    chain.cheer = gold ? `${songNow().cheer} ` : 'On the beat! ';
+    if (gold) boom(1.8);
     for (let i = 0; i < 14 && sparks.length < most; i++) {
       const a = i * Math.PI / 7;
       sparks.push({ x: f.x, y: f.y, vx: Math.cos(a) * unit * 0.8, vy: Math.sin(a) * unit * 0.8, hue: 48, age: 0, life: 0.6 });
@@ -279,7 +279,7 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
   // Everything bumps together, so nothing looks like the only right one to tap.
   const swell = (up) => (up && !calm.matches ? 1 + up.size * (up.gold ? 0.14 : 0.08) : 1);
   const drumSize = () => Math.max(44, Math.min(76, unit * 0.09));
-  // A ball that lands on a drum on every beat. y is the bottom of the drum. Gold when a cannon fires.
+  // A ball that lands on a drum on every beat. y is the bottom of the drum. Gold on a big beat.
   function paintDrum(x, y, d, { high, size, gold }) {
     const wide = d * 0.8, tall = d * 0.62, flat = d * 0.2, r = d * 0.25;
     const top = y - tall - flat;
@@ -529,7 +529,7 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
     const size = Math.min(110, height * 0.17, width * 0.2);
     const y = height * 0.41, tap = 1, gap = 0.4;
     const t = lesson % (BEAT * 7); // whole beats, so the ball never jumps: a finger taps the kite, and the explosion spreads along the row
-    const beat = flags.beatBonus ? { ...beatAt(t - tap + BEAT * 7), gold: false } : null; // the ball lands as the finger taps
+    const beat = flags.beatBonus ? { ...beatAt(t - tap + BEAT * 7, songs[0]), gold: false } : null; // the ball lands as the finger taps
     pen.textAlign = 'center';
     const drags = sky.using !== 'mix' && tricksOf(fireworkAt(sky.using)).includes('star'); // show dragging, not tapping
     ['kite', 'balloon', 'balloon'].forEach((kind, i) => {
