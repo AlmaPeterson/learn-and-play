@@ -15,7 +15,7 @@ Needs Node 22+ and Python 3. There is nothing to install.
     npm start    # play at http://localhost:8082
     npm test
     npm run check    # plays Level Reading in a real browser (needs chromium)
-    npm run check-offline    # loses saved files in a real browser and checks that they come back
+    npm run check-offline    # loses saved files in a real browser and checks that they come back, and that updates download only what changed
     npm run check-press    # holds and slides fingers on buttons in a real browser
     npm run build    # after ANY change in public/: refreshes the reading words and the offline file list
 
@@ -41,7 +41,7 @@ Open the address in Chrome, then menu > Add to Home screen, and play from that i
 
 To lock a child in completely, use the device's own lock: **app pinning** on Android (Settings > Security), or **Guided Access** on iPad and iPhone (Settings > Accessibility). A web app cannot do that by itself.
 
-To update, tap **Check for updates** on the home screen. The button shows how far the update is. To roll back, publish the earlier commit.
+To update, tap **Check for updates** on the home screen. Only the files that changed are downloaded, and the button shows how far the update is. To roll back, publish the earlier commit.
 
 ## How it fits together
 `app.js` is the home screen and what happens around a game. `core/` has what games share: the tap-and-drag board, spelling a word, sounds, messages, saving and offline play. Each folder in `games/` is one game, listed in `games/index.js`. `fireworks/` is everything about playtime: the firework game, shop, coins, saved minutes, styles, pictures and song. `sw.js` saves every file listed in the generated `precache.js`.

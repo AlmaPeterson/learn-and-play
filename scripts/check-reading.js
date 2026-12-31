@@ -225,7 +225,7 @@ const done = await Promise.all(Object.entries(parts).map(async ([name, part], i)
   const server = await serve(port, {
     folder: '/learn-and-play', // the app is in a folder of the website, not at its top
     change: (path, body) => (site.version === 1 ? body
-      : path === '/precache.js' ? String(body).replace(/"version": "/, '"version": "new')
+      : path === '/precache.js' ? String(body).replace(/"(version|\.\/|index\.html)": "/g, '"$1": "new')
         : path === '/index.html' ? String(body).replace('Some pictures', 'New version. Some pictures') : body),
   });
   site.stop = () => { server.closeAllConnections(); server.close(); };

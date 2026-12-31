@@ -1,7 +1,8 @@
-// Saves the whole game on the iPad. The file list in precache.js is made by `npm run build`.
+// Saves the whole game on the iPad. The file list in precache.js, with a fingerprint of each file, is made by `npm run build`.
 importScripts('precache.js');
 const PREFIX = 'learn-and-play-';
 const CACHE = PREFIX + self.PRECACHE.version;
+const FILES = Object.keys(self.PRECACHE.files);
 
 self.addEventListener('install', (event) => {
   // All or nothing: if one file fails, the old version stays in use.
@@ -11,21 +12,58 @@ self.addEventListener('install', (event) => {
   }));
 });
 
+// Copies the files that did not change from the version before, and downloads only the rest.
 // Tells the open pages how far it is, for the progress bar.
 async function saveAll() {
-  const { files } = self.PRECACHE;
   const cache = await caches.open(CACHE);
   const pages = await self.clients.matchAll({ includeUncontrolled: true });
   let saved = 0;
   let told = -1;
-  await Promise.all(files.map(async (f) => {
-    await cache.add(new Request(f, { cache: 'reload' }));
+  const oneMore = () => {
     saved += 1;
-    const percent = Math.floor(saved / files.length * 100);
+    const percent = Math.floor(saved / FILES.length * 100);
     if (percent === told) return;
     told = percent;
     for (const page of pages) page.postMessage({ updated: percent });
+  };
+  const changed = await copyUnchanged(cache, oneMore);
+  await Promise.all(changed.map(async (f) => {
+    await cache.add(new Request(f, { cache: 'reload' }));
+    oneMore();
   }));
+}
+
+// Gives the files that still have to be downloaded.
+async function copyUnchanged(cache, copied) {
+  const names = (await caches.keys()).filter((k) => k.startsWith(PREFIX) && k !== CACHE);
+  const before = await Promise.all(names.map((k) => caches.open(k)));
+  const left = [...FILES];
+  const changed = [];
+  const next = async () => {
+    for (let f = left.pop(); f; f = left.pop()) {
+      if (await copy(f, before, cache).catch(() => false)) copied();
+      else changed.push(f);
+    }
+  };
+  await Promise.all(Array.from({ length: 20 }, next)); // twenty at a time
+  return changed;
+}
+
+// Looks at what is really saved, so an old or damaged copy is never kept.
+async function copy(file, before, cache) {
+  for (const old of before) {
+    const hit = await old.match(file);
+    if (!hit || await fingerprint(await hit.clone().arrayBuffer()) !== self.PRECACHE.files[file]) continue;
+    await cache.put(file, hit);
+    return true;
+  }
+  return false;
+}
+
+// The same as fingerprint() in scripts/make-precache.js.
+async function fingerprint(body) {
+  const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', body));
+  return [...bytes.slice(0, 8)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 // Sent when someone taps the update button.
@@ -47,7 +85,7 @@ let repairing = null;
 
 async function missingFiles() {
   const saved = new Set((await (await caches.open(CACHE)).keys()).map((request) => request.url));
-  return self.PRECACHE.files.filter((f) => !saved.has(new URL(f, self.location).href));
+  return FILES.filter((f) => !saved.has(new URL(f, self.location).href));
 }
 
 async function repair(missing) {
