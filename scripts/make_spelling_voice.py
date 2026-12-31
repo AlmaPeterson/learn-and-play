@@ -1,6 +1,5 @@
 """Makes "B, R, says br, in" for each special sound, with Kokoro's "Michael". The game plays the word after it.
-Said as one sentence, "says sk" runs together, so each part is said by itself and joined with short pauses.
-Uses the letter names from make_letter_voice.py. Files that exist are kept, so to make one again, delete it first.
+"B, R, says" is said in one go. The special sound and "in" are said by themselves, because "says sk" runs together. Files that exist are kept, so to make one again, delete it first.
 Needs ffmpeg, node and the two Kokoro files described in make_sight_voice.py, in one folder.
 Run: uv run --python 3.12 --with kokoro-onnx --with faster-whisper --with praat-parselmouth scripts/make_spelling_voice.py FOLDER
 (then npm run build). Add 0/4, 1/4, 2/4 and 3/4 to share the work between four runs at once."""
@@ -159,12 +158,18 @@ def with_oo(phonemes):
     return fade(sound[:voice + int(0.3 * RATE)], 0.05)
 
 def with_l():
-    """spl: an S, a P right after it, and a short L from the alphabet game. It ends in the L, with no vowel, as the owner asked."""
-    hiss, air = from_hiss(say('splˈʌ.', 0.7))[1], puff('p')
-    if hiss is None or air is None:
+    """spl: an S, a P right after it, and a short L from the same breath. It ends in the L, with no vowel, as the owner asked."""
+    sound, hiss = from_hiss(say('splˈʌ.', 0.6))
+    air = puff('p')
+    if sound is None or air is None:
         return None
-    even = lambda sound, level: sound * 10 ** (level / 20) / np.sqrt(np.mean(sound ** 2))
-    held = even(trim(load('sound-l')), -17)[:int(0.17 * RATE)].copy()
+    start = len(hiss) + first_run(decibels(sound[len(hiss):], 80, 500) > -14, 6)[0] * STEP
+    loud = levels(sound[start:], 80, 3000)
+    end = start + np.flatnonzero(loud > 0.6 * loud[:60].max())[0] * STEP  # where the vowel begins
+    held = sound[start:end].astype(float)
+    held = call(parselmouth.Sound(held, RATE), 'Lengthen (overlap-add)', 75, 300, min(3, max(1.01, 0.16 * RATE / len(held)))).values[0]
+    even = lambda part, level: part * 10 ** (level / 20) / np.sqrt(np.mean(part ** 2))
+    held = even(held, -17)
     held[:int(0.015 * RATE)] *= np.linspace(0, 1, int(0.015 * RATE))
     return np.concatenate([fade(even(hiss, -22), 0.02), quiet(0.03), air[:int(0.05 * RATE)] * 0.8, fade(held, 0.05)])
 
@@ -211,52 +216,90 @@ def right(text, sound, word):
 
 quiet = lambda seconds: np.zeros(int(RATE * seconds), np.float32)
 
-def small_word(word, phonemes, hiss):
-    for speed in (0.85, 0.8, 0.9, 0.95, 0.75, 1.0):
-        take = say(phonemes, speed)
-        take = clean_start(take, True) if hiss else trim(take)
-        if take is not None and len(take) > RATE * 0.25 and re.sub('[^a-z]', '', heard(take).lower()) == word:
-            return take
-    sys.exit(f'No clear take of "{word}"')
+NAMES = dict(b='bˈiː', c='sˈiː', d='dˈiː', g='dʒˈiː', k='kˈeɪ', l='ˈɛl', m='ˈɛm', n='ˈɛn', p='pˈiː', q='kjˈuː', r='ˈɑːɹ',
+             s='ˈɛs', t='tˈiː', u='jˈuː', w='dˈʌbəljˌuː')
 
-def quick(sound, times):
-    """Said faster, in the same pitch."""
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', f'atempo={times}', '-f', 'f32le', '-'],
-                         input=sound.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
-    return np.frombuffer(raw, np.float32)
+# The recognizer writes some right takes this way. Used only if no take is heard exactly.
+SAME = dict(sl=('asellesays', 'aslsays'), sm=('asmsays',), sn=('asnsays',), sc=('ascsays',), squ=('askyouyousays', 'askqusays'))
 
-def sentence(sound, blend, says, in_):
-    """The letters and "in" go by quickly, with a little wait before "in". The special sound itself keeps its own speed."""
-    letters = [part for letter in sound
-               for part in (quick(trim(load(f'letter-{letter}')), 1.6 if letter == 'w' else 1.25), quiet(0.03))]
-    return np.concatenate([*letters, says, quiet(0.14), blend, quiet(0.3), quick(in_, 1.2)])
+def same_loudness(sound):
+    """Only the loudness is changed. Changing the pitch or the speed of a recording made it sound like a computer."""
+    loud = np.array([np.sqrt(np.mean(sound[i:i + 480] ** 2)) for i in range(0, len(sound) - 480, 240)])
+    sound = sound * LOUDNESS / np.sqrt(np.mean(loud[loud > 0.1 * loud.max()] ** 2))
+    return (sound * min(1, 0.9 / np.abs(sound).max())).astype(np.float32)
 
-def make_says():
-    """"says", cut from "it says" at normal speed. Said alone it was slow, and faded out so long that it sounded like
-    "sa" or "soys". Only the hiss of the Z is made louder."""
-    sound = say('ɪt sˈɛz.', 1.0)
-    high = levels(sound, 4000, 12000)
-    sound = clean_start(sound[max(0, np.flatnonzero(high > 0.3 * high.max())[0] - 2) * STEP:], True)
+def clear_z(sound):
+    """Makes the last Z louder: "says tw" sounded like "sa tw"."""
     high, low = levels(sound, 3000, 11000), levels(sound, 80, 3000)
-    vowel = np.flatnonzero(low > 0.5 * low.max())[-1]
-    z = (vowel + np.flatnonzero(high[vowel:] > low[vowel:])[0]) * STEP
-    step = int(0.02 * RATE)
-    louder = np.ones(len(sound), np.float32)
-    louder[z:] = 3
-    louder[z - step:z] = np.linspace(1, 3, step)
-    return fade(sound * louder, 0.03)
+    vowel = np.flatnonzero(low > 0.4 * low.max())[-1]
+    hiss = np.flatnonzero(high[vowel:] > low[vowel:])
+    if not len(hiss) or (vowel + hiss[0]) * STEP < 480:
+        return None
+    z, step, louder = (vowel + hiss[0]) * STEP, int(0.02 * RATE), np.ones(len(sound), np.float32)
+    louder[z:] = 2.5
+    louder[z - step:z] = np.linspace(1, 2.5, step)
+    return fade(sound * louder, 0.02)
 
-says = make_says()
-in_ = small_word('in', 'ˈɪn.', False)
+def spoken(sound, speed):
+    """"S, W, says" in one go, cut in two where the S of "says" starts: the letters, and "says"."""
+    between = ' — ' if sound == 'squ' else ', '  # with a comma, "S, Q" sounds like "ask you"
+    take, _ = kokoro.create(f"{between.join(NAMES[letter] for letter in sound)}, sˈɛz,", voice='am_michael', speed=speed,
+                            lang='en-us', is_phonemes=True)
+    take = same_loudness(trim(np.asarray(take).squeeze()))
+    hiss = levels(take, 3500, 11000) > levels(take, 80, 3000)
+    runs, start = [], None
+    for i, mark in enumerate([*hiss, False]):
+        if mark and start is None:
+            start = i
+        elif not mark and start is not None:
+            if i - start >= 6:
+                runs.append(start)
+            start = None
+    if len(runs) < 2:
+        return None
+    cut = runs[-2] * STEP  # the last hiss is the Z
+    return take[:cut], take[cut:]
+
+def phrase(sound):
+    """"S, W, says": the letters from a slow take, as the owner asked, and "says" from a normal one, because a slow
+    "says" sounds like "soys"."""
+    says = next(filter(None, (spoken(sound, speed) for speed in (0.9, 0.95, 0.85))))[1]
+    close = None
+    for speed in (0.72, 0.74, 0.7, 0.76, 0.78, 0.8, 0.82, 0.85):
+        parts = spoken(sound, speed)
+        if parts is None:
+            continue
+        letters, both = parts[0].copy(), 120  # 5 ms
+        mix = np.linspace(0, 1, both, dtype=np.float32)
+        take = clear_z(np.concatenate([letters[:-both], letters[-both:] * (1 - mix) + says[:both] * mix, says[both:]]))
+        if take is None:
+            continue
+        text = re.sub('[^a-z]', '', heard(take).lower())
+        if text == f'{sound}says':
+            print(f'  {sound} {speed}: letters {len(letters) / RATE:.2f}s', flush=True)
+            return take
+        if close is None and text in SAME.get(sound, ()):
+            close = take
+        print(f'  {sound} {speed}: heard {text}', flush=True)
+    return close
+
+def sentence(start, blend, in_):
+    """"S, W, says", the special sound, a little wait, "in"."""
+    return np.concatenate([same_loudness(start), quiet(0.12), same_loudness(blend), quiet(0.3), same_loudness(in_)])
+
+in_ = trim(say('ˈɪn.', 0.85))
 
 def record(sound, word):
     path = OUT / f'blend-{sound}.mp3'
-    takes = []
+    takes, start = [], phrase(sound)
+    if start is None:
+        print(f'FAILED {path.stem}: no clear letters', flush=True)
+        return
     for speed in (0.6, 0.7, 0.65, 0.75, 0.55, 0.8):
         blend = make_blend(SOUNDS[sound], speed)
         if blend is None:
             continue
-        take = sentence(sound, blend, says, in_)
+        take = sentence(start, blend, in_)
         takes.append((take, heard(np.concatenate([take, quiet(0.18), load(f'word-{word}')])), len(blend) / RATE))
         if right(takes[-1][1], sound, word):
             break
