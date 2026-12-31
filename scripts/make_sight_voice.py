@@ -23,6 +23,7 @@ LOUDNESS = 10 ** (-18.6 / 20)  # the same as the other words
 # Said the way they sound in a sentence. The recognizer cannot judge these two alone.
 # The "a" and "the" in use were made apart from this: 'lˈɪsən. ˈʌ.' and 'lˈɪsən. ðˈʌ.' at speed 0.6, with "Listen." cut off, for a steadier "uh". Keep those files.
 SOUNDS = {'a': 'ʌ', 'the': 'ðʌ'}
+# The "skirt" in use was made apart from this too: 'skˈɜːɹt.' at speed 1.1. Slower, it sounds like "skurd". Keep that file.
 # The voice leaves off the T of these when they are said alone, so they get the T of "not".
 NEEDS_T = ('it', 'at', 'sit')
 # These end with such a puff that they sound like "sheepa", so it is cut short.

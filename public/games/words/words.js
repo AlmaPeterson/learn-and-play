@@ -56,10 +56,14 @@ export const lookalikes = [
   ['car', 'taxi', 'police car'], ['truck', 'fire truck', 'ambulance'], ['ship', 'sailboat'],
   ['bicycle', 'motorcycle', 'scooter'],
   ['guitar', 'banjo', 'violin'],
-  ['orange', 'peach', 'mango'], ['mango', 'lemon', 'pear'], ['onion', 'garlic'],
-  ['cup', 'mug', 'glass'], ['jug', 'glass', 'jar'], ['pot', 'pan'],
-  ['shoe', 'boot'], ['pants', 'shorts'], ['coat', 'dress'], ['coat', 'shirt', 'vest'],
-  ['pencil', 'crayon', 'paintbrush'], ['book', 'paper'],
+  ['orange', 'peach', 'mango'], ['mango', 'lemon', 'pear'], ['onion', 'garlic', 'radish'],
+  ['lettuce', 'cabbage'], ['broccoli', 'cauliflower', 'cabbage'], ['potato', 'sweet potato'], ['carrot', 'sweet potato'],
+  ['celery', 'asparagus', 'green beans'], ['peas', 'green beans'],
+  ['cup', 'mug', 'glass'], ['jug', 'glass', 'jar'], ['pot', 'pan', 'lid'],
+  ['teapot', 'kettle', 'jug'], ['spoon', 'ladle', 'spatula'], ['plate', 'tray'],
+  ['shoe', 'boot'], ['pants', 'shorts', 'pajamas'], ['coat', 'dress'], ['coat', 'shirt', 'vest', 'sweater', 'raincoat', 'pajamas'],
+  ['mittens', 'gloves'], ['skirt', 'dress', 'shorts'], ['scarf', 'tie'],
+  ['pencil', 'crayon', 'paintbrush', 'marker'], ['book', 'paper'], ['lunch box', 'backpack'], ['computer', 'calculator'],
   ['couch', 'lamp'], // there is a lamp behind the couch
   // A season and the things that belong to it
   ['winter', 'snowman'], ['winter', 'snowflake'], ['winter', 'mittens'],
@@ -127,7 +131,7 @@ export const levels = [
   },
   flags.vegetablesLevel && {
     name: 'Vegetables',
-    items: pics('carrot corn broccoli potato tomato pepper cucumber peas onion garlic lettuce eggplant pumpkin'),
+    items: pics('carrot corn broccoli potato tomato pepper cucumber peas onion garlic lettuce eggplant pumpkin green-beans celery cabbage radish sweet-potato cauliflower asparagus'),
   },
   flags.foodLevel && {
     name: 'Food',
@@ -139,7 +143,7 @@ export const levels = [
   flags.clothesLevel && {
     name: 'Clothes',
     items: [
-      ...pics('shirt pants shoe sock hat mittens scarf boot shorts cap'),
+      ...pics('shirt pants shoe sock hat mittens scarf boot shorts cap gloves belt pajamas skirt sweater raincoat tie'),
       ...named({ dress: 'reading/dress', vest: 'reading/vest', coat: 'brown-coat' }),
     ],
   },
@@ -189,15 +193,15 @@ export const levels = [
   flags.dishesLevel && {
     name: 'Dishes',
     items: [
-      ...pics('bowl fork spoon knife pan teapot jar'),
-      ...named({ plate: 'reading/dish', cup: 'reading/cup', mug: 'reading/mug', glass: 'reading/glass', pot: 'reading/pot', jug: 'reading/jug' }),
+      ...pics('bowl fork spoon knife pan teapot jar tray kettle ladle spatula chopsticks'),
+      ...named({ plate: 'reading/dish', cup: 'reading/cup', mug: 'reading/mug', glass: 'reading/glass', pot: 'reading/pot', jug: 'reading/jug', lid: 'reading/lid', whisk: 'reading/whisk' }),
     ],
   },
   flags.schoolLevel && {
     name: 'School',
     items: [
-      ...pics('book pencil crayon backpack scissors ruler paintbrush globe paper computer'),
-      ...named({ desk: 'reading/desk', clock: 'reading/clock' }),
+      ...pics('book pencil crayon backpack scissors ruler paintbrush globe paper computer glue eraser marker bus lunch-box teacher calculator'),
+      ...named({ desk: 'reading/desk', clock: 'reading/clock', flag: 'reading/flag' }),
     ],
   },
   flags.instrumentsLevel && {
