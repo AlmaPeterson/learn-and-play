@@ -165,6 +165,15 @@ def apples(n):
         out += c(x, y + 3, 14, '#e0453a') + ln(f'M{x} {y - 10}q0 -5 3 -8', 3)
     return out
 
+def shorts():
+    """Bright beach shorts with yellow flowers, white side stripes and an orange waistband."""
+    shape = 'M16 22H84L92 82Q74 88 56 84L50 54L44 84Q26 88 8 82Z'
+    flower = lambda x, y: ''.join(flat(c(round(x + 5 * math.cos(math.radians(a)), 1), round(y + 5 * math.sin(math.radians(a)), 1), 3.8, '#ffd83d')) for a in range(-90, 270, 72)) + flat(c(x, y, 3, '#f2602b'))
+    stripe = ln('M17 24L9 86', 11, '#fff')
+    inside = mirror(stripe) + ''.join(flower(x, y) for x, y in ((31, 45), (67, 42), (28, 70), (73, 68)))
+    return p(shape, '#19a7c9') + clip(p(shape, ''), inside) + p(shape, 'none') + ln('M50 54V34', 2.5) + p('M15 14H85V28H15Z', '#ff8a2a') + ln('M50 23Q40 18 40 25Q42 29 50 23Q60 18 60 25Q58 29 50 23M50 23L45 35M50 23L55 35', 2.5, '#fff')
+M['shorts'] = shorts()
+
 def write(name, body, box='-2 -2 104 104'):
     (OUT / f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}">{body}</svg>\n')
 
