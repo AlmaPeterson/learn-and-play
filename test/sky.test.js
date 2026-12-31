@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import {
-  answerCoins, blastHit, blastStrength, buyFirework, buyUpgrade, chainBonus, coinsFor, earn, fireworkAt, hitsFor, levelsToGo, minutesText, newSky, passLevel, pokeStrength, rainbowBonus, restoreSky, restoreTurn, shopSize, short, sizeAt, spendMinute, strengthAt, things, tricks, tricksOf, upgradePrice, upgrades, zoneAt,
+  answerCoins, blastHit, blastStrength, buyFirework, buyUpgrade, chainBonus, closestOnWay, coinsFor, earn, fireworkAt, hitsFor, levelsToGo, minutesText, newSky, passLevel, pokeStrength, rainbowBonus, restoreSky, restoreTurn, shopSize, short, sizeAt, spendMinute, strengthAt, things, tricks, tricksOf, upgradePrice, upgrades, zoneAt,
 } from '../public/fireworks/sky.js';
 
 test('buying takes the coins and never goes below zero', () => {
@@ -151,6 +151,14 @@ test('the zooming rocket pops with one tap in every zone, and the fastest things
   assert.ok(coinsFor('zoomer', 5) > coinsFor('zoomer', 0));
   const fastest = Object.values(things).filter((t) => t.speed > 0.3);
   assert.ok(fastest.length && fastest.every((t) => t.warns));
+});
+
+test('a fast star touches what it flies past, but nothing beyond its ends', () => {
+  const a = { x: 0, y: 0 }, b = { x: 100, y: 0 };
+  assert.deepEqual(closestOnWay(a, b, { x: 50, y: 5 }), { x: 50, y: 0 });
+  assert.deepEqual(closestOnWay(a, b, { x: 150, y: 5 }), b);
+  assert.deepEqual(closestOnWay(a, b, { x: -20, y: 5 }), a);
+  assert.deepEqual(closestOnWay(a, a, { x: 50, y: 5 }), a);
 });
 
 test('a minute cut off by closing the app goes on from the same second', () => {

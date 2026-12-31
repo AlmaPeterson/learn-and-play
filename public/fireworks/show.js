@@ -3,7 +3,7 @@ import { flags } from '../flags.js';
 import { BEAT, beatAt, beatNow, notesAt, songNow, songs, windowLight } from './music.js';
 import { boom, heardPlace, inTime, keepBeat, popNote, whoosh } from './song.js';
 import { loadSprites, sprite } from './sprites.js';
-import { blastHit, blastStrength, chainBonus, coinsFor, fireworkAt, hitsFor, pokeStrength, rainbowBonus, short, sizeAt, skyRules, things, tricks, tricksOf, zoneAt, zoomRules } from './sky.js';
+import { blastHit, blastStrength, chainBonus, closestOnWay, coinsFor, fireworkAt, hitsFor, pokeStrength, rainbowBonus, short, sizeAt, skyRules, things, tricks, tricksOf, zoneAt, zoomRules } from './sky.js';
 
 const $ = (id) => document.getElementById(id);
 const between = (a, b) => a + Math.random() * (b - a);
@@ -407,18 +407,20 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
     }
   }
 
-  // The star flies after the finger, but only so fast, and pops what it touches.
+  // The star flies after the finger and pops everything on its way.
   function moveStar(dt) {
     const rule = tricks.star, finger = down.get(star.finger);
     star.age += dt;
     if (finger) {
       const dx = finger.x - star.x, dy = finger.y - star.y, far = Math.hypot(dx, dy);
+      const from = { x: star.x, y: star.y };
       const go = Math.min(1, rule.speed * unit * dt / (far || 1));
       star.x += dx * go;
       star.y += dy * go;
       if (sparks.length < most) sparks.push({ x: star.x, y: star.y, vx: between(-50, 50), vy: between(-50, 50), hue: 48, age: 0, life: 0.5 });
       for (const f of flying) {
-        if (!touching(f, star.x, star.y, rule.size * unit * 0.7)) continue;
+        const near = closestOnWay(from, star, f);
+        if (!touching(f, near.x, near.y, rule.size * unit * 0.7)) continue;
         f.safe = f.age + rule.again;
         if (star.chain.links >= rule.chain) star.chain = { links: 0, won: 0, word: null, seen: star.chain.seen && new Set() };
         hurt(f, star.firework, star.chain, { hit: pokeHit, small: true, beat: takeBeat(f) });
