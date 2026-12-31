@@ -155,6 +155,16 @@ def with_hum(phonemes, speed):
     head[-60:] = head[-60:] * (1 - mix) + hum[:60] * mix
     return fade(np.concatenate([head, hum[60:]]), 0.07)
 
+def with_w(extra=0.06):
+    """sw: the start of "swuh", said in one go, so the lips are already round during the S. Without that it sounds like "sl".
+    Ends just after the W opens, like the W of the alphabet game."""
+    sound, hiss = from_hiss(say('swˈʌ.', 0.7))
+    voice = parselmouth.Sound(np.pad(sound.astype(float), 2400), RATE).to_formant_burg(maximum_formant=5000)
+    time = len(hiss) / RATE + 0.05
+    while time < len(sound) / RATE and not (voice.get_value_at_time(1, 0.1 + time) > 480 and voice.get_value_at_time(2, 0.1 + time) > 800):
+        time += 0.005
+    return fade(sound[:int((time + extra) * RATE)], 0.05)
+
 def with_puff(phonemes, speed):
     """sp, sk: an S, then a whispered P or K."""
     hiss, air = from_hiss(say(f'{phonemes}ˈʌ.', speed))[1], puff(phonemes[1])
@@ -171,6 +181,8 @@ def no_uh(blend, phonemes):
     return middle(3) < 2000 if phonemes[-1] == 'ɹ' else middle(1) < 480
 
 def make_blend(phonemes, speed):
+    if phonemes == 'sw':
+        return with_w()
     how = with_r if phonemes[-1] == 'ɹ' else with_puff if phonemes in ('sp', 'sk') else with_hum
     blend = how(phonemes, speed)
     if blend is None or not no_uh(blend, phonemes):
@@ -202,6 +214,18 @@ def small_word(word, phonemes, hiss):
             return take
     sys.exit(f'No clear take of "{word}"')
 
+def quick(sound, times):
+    """Said faster, in the same pitch."""
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', f'atempo={times}', '-f', 'f32le', '-'],
+                         input=sound.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32)
+
+def sentence(sound, blend, says, in_):
+    """The letters, "says" and "in" go by quickly, with a little wait before "in". The special sound itself keeps its own speed."""
+    letters = [part for letter in sound
+               for part in (quick(trim(load(f'letter-{letter}')), 1.6 if letter == 'w' else 1.25), quiet(0.03))]
+    return np.concatenate([*letters, quick(says, 1.3), quiet(0.06), blend, quiet(0.3), quick(in_, 1.2)])
+
 says = small_word('says', 'sˈɛz.', True)
 in_ = small_word('in', 'ˈɪn.', False)
 
@@ -212,8 +236,7 @@ def record(sound, word):
         blend = make_blend(SOUNDS[sound], speed)
         if blend is None:
             continue
-        letters = [part for letter in sound for part in (trim(load(f'letter-{letter}')), quiet(0.1))]
-        take = np.concatenate([*letters, quiet(0.05), says, quiet(0.15), blend, quiet(0.2), in_])
+        take = sentence(sound, blend, says, in_)
         takes.append((take, heard(np.concatenate([take, quiet(0.18), load(f'word-{word}')])), len(blend) / RATE))
         if right(takes[-1][1], sound, word):
             break
