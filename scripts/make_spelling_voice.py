@@ -126,15 +126,10 @@ def with_r(phonemes, speed):
     return fade(start[:run[0] * STEP + int(0.26 * RATE)], 0.12) if run else None
 
 def with_hum(phonemes, speed):
-    """sm, sw: said slowly, cut just before the vowel, and the M, N, L or W held a little longer."""
-    if phonemes == 'tw':
-        sound, air = say('wˈʌ.', speed), puff('t')
-        if air is None:
-            return None
-    else:
-        sound, air = from_hiss(say(f'{phonemes}ˈʌ.', speed))[0], np.zeros(0)
-        if sound is None:
-            return None
+    """sm, squ: said slowly, cut just before the vowel, and the M, N, L or W held a little longer."""
+    sound = from_hiss(say(f'{phonemes}ˈʌ.', speed))[0]
+    if sound is None:
+        return None
     end = vowel_start(sound)
     if end is None:
         return None
@@ -148,18 +143,20 @@ def with_hum(phonemes, speed):
     hum = sound[start:end].astype(float)
     wanted = 0.12 if phonemes[-1] == 'w' else 0.2
     hum = call(parselmouth.Sound(hum, RATE), 'Lengthen (overlap-add)', 75, 300, min(3, max(1.01, wanted * RATE / len(hum)))).values[0]
-    if len(air):
-        return np.concatenate([air, fade(hum, 0.07)])
     mix = np.linspace(0, 1, 60)
     head = sound[:start + 60].copy()
     head[-60:] = head[-60:] * (1 - mix) + hum[:60] * mix
     return fade(np.concatenate([head, hum[60:]]), 0.07)
 
-def with_w():
-    """sw: "swoo" with the short oo of "foot", as the owner asked. Said in one go, so the lips are already round
-    during the S. Without that it sounds like "sl"."""
-    sound, hiss = from_hiss(say('swˈʊ.', 0.7))
-    return fade(sound[:len(hiss) + int(0.3 * RATE)], 0.05)
+def with_w(phonemes):
+    """sw, tw: "swoo" and "twoo" with the short oo of "foot", as the owner asked. Said in one go, so the lips are
+    already round for the W. Without that "sw" sounds like "sl". The T is not trimmed: clean_start() would cut it off."""
+    sound = say(f'{phonemes}ˈʊ.', 0.7)
+    if phonemes == 'sw':
+        sound, hiss = from_hiss(sound)
+        return fade(sound[:len(hiss) + int(0.3 * RATE)], 0.05)
+    voice = first_run(decibels(sound, 80, 400) > -14, 6)[0] * STEP
+    return fade(sound[:voice + int(0.3 * RATE)], 0.05)
 
 def with_puff(phonemes, speed):
     """sp, sk: an S, then a whispered P or K."""
@@ -177,8 +174,8 @@ def no_uh(blend, phonemes):
     return middle(3) < 2000 if phonemes[-1] == 'ɹ' else middle(1) < 480
 
 def make_blend(phonemes, speed):
-    if phonemes == 'sw':
-        return with_w()
+    if phonemes in ('sw', 'tw'):
+        return with_w(phonemes)
     how = with_r if phonemes[-1] == 'ɹ' else with_puff if phonemes in ('sp', 'sk') else with_hum
     blend = how(phonemes, speed)
     if blend is None or not no_uh(blend, phonemes):
@@ -217,12 +214,27 @@ def quick(sound, times):
     return np.frombuffer(raw, np.float32)
 
 def sentence(sound, blend, says, in_):
-    """The letters, "says" and "in" go by quickly, with a little wait before "in". The special sound itself keeps its own speed."""
+    """The letters and "in" go by quickly, with a little wait before "in". The special sound itself keeps its own speed."""
     letters = [part for letter in sound
                for part in (quick(trim(load(f'letter-{letter}')), 1.6 if letter == 'w' else 1.25), quiet(0.03))]
-    return np.concatenate([*letters, quick(says, 1.3), quiet(0.06), blend, quiet(0.3), quick(in_, 1.2)])
+    return np.concatenate([*letters, says, quiet(0.14), blend, quiet(0.3), quick(in_, 1.2)])
 
-says = small_word('says', 'sˈɛz.', True)
+def make_says():
+    """"says", cut from "it says" at normal speed. Said alone it was slow, and faded out so long that it sounded like
+    "sa" or "soys". Only the hiss of the Z is made louder."""
+    sound = say('ɪt sˈɛz.', 1.0)
+    high = levels(sound, 4000, 12000)
+    sound = clean_start(sound[max(0, np.flatnonzero(high > 0.3 * high.max())[0] - 2) * STEP:], True)
+    high, low = levels(sound, 3000, 11000), levels(sound, 80, 3000)
+    vowel = np.flatnonzero(low > 0.5 * low.max())[-1]
+    z = (vowel + np.flatnonzero(high[vowel:] > low[vowel:])[0]) * STEP
+    step = int(0.02 * RATE)
+    louder = np.ones(len(sound), np.float32)
+    louder[z:] = 3
+    louder[z - step:z] = np.linspace(1, 3, step)
+    return fade(sound * louder, 0.03)
+
+says = make_says()
 in_ = small_word('in', 'ˈɪn.', False)
 
 def record(sound, word):
