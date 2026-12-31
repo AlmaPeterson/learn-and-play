@@ -36,7 +36,13 @@ const SOUND_HINT = 'Tap or drag a sound to its picture';
 // Things a child could fairly mix up. No two from one line appear in the same round.
 export const lookalikes = [
   ['hat', 'cap'],
-  ['mouth', 'tooth'],
+  ['mouth', 'tooth', 'tongue'], ['mouth', 'chin'],
+  ['arm', 'elbow', 'muscle'], ['arm', 'hand'], ['hand', 'finger'],
+  ['leg', 'knee', 'foot'], ['leg', 'foot', 'toe'],
+  ['chin', 'hair', 'neck'],
+  ['lion', 'tiger', 'cat'], ['sheep', 'goat'], ['hen', 'duck'], ['fox', 'dog', 'cat'],
+  ['rice', 'soup', 'cereal'],
+  ['mop', 'broom'], ['bed', 'pillow', 'blanket'], ['rug', 'blanket'], ['sink', 'bathtub'],
   ['purple', 'pink'],
   ['red', 'orange'],
   ['square', 'rectangle', 'diamond'],
@@ -79,7 +85,11 @@ export const levels = [
   },
   flags.animalLevels && {
     name: 'Easy animals',
-    items: drawn('animal', 'cat dog pig cow duck fish horse bear frog lion mouse rabbit'),
+    items: [
+      ...drawn('animal', 'cat dog pig cow duck fish horse bear frog lion mouse rabbit sheep penguin'),
+      ...pics('hen fox'),
+      ...named({ goat: 'letters/goat', monkey: 'letters/monkey', tiger: 'letters/tiger', snake: 'letters/snake' }),
+    ],
   },
   flags.countingLevel && {
     name: 'Counting',
@@ -121,7 +131,10 @@ export const levels = [
   },
   flags.foodLevel && {
     name: 'Food',
-    items: [...pics('pizza bread cheese egg cookie corn cake milk lemon sandwich taco pear popcorn'), { word: 'hamburger', art: 'burger' }],
+    items: [
+      ...pics('pizza bread cheese egg cookie corn cake milk lemon sandwich taco pear popcorn ice-cream rice soup pasta pancakes cereal'),
+      ...named({ hamburger: 'burger', ham: 'reading/ham', jam: 'reading/jam' }),
+    ],
   },
   flags.clothesLevel && {
     name: 'Clothes',
@@ -146,7 +159,10 @@ export const levels = [
   },
   {
     name: 'My body',
-    items: pics('hand ear foot muscle eye nose tooth bone brain mouth'),
+    items: [
+      ...pics('hand ear foot muscle eye nose tooth bone brain mouth arm elbow finger knee toe neck hair tongue'),
+      ...named({ leg: 'reading/leg', chin: 'reading/chin' }),
+    ],
   },
   flags.biggerWordsLevel && {
     name: 'Bigger words',
@@ -155,8 +171,8 @@ export const levels = [
   flags.homeLevel && {
     name: 'At home',
     items: [
-      ...pics('bed chair couch table lamp door window mirror bathtub toilet broom television key'),
-      ...named({ clock: 'reading/clock' }),
+      ...pics('bed chair couch table lamp door window mirror bathtub toilet broom television key trash-can pillow blanket stairs sink'),
+      ...named({ clock: 'reading/clock', rug: 'reading/rug', mop: 'reading/mop', fan: 'reading/fan' }),
     ],
   },
   flags.bibleLevel && {

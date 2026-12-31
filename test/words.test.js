@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import {
-  answer, clash, dealLevel, findLevel, finishCategory, medalFor, newGame, nextRound, packPlace, pick, restore, restoreBest, rules, unpackPlace,
+  answer, clash, dealLevel, findLevel, finishCategory, markMatched, medalFor, newGame, nextRound, packPlace, pick, restore, restoreBest, restoreMatched, rules, unpackPlace,
 } from '../public/games/words/rules.js';
 import { levels, lookalikes } from '../public/games/words/words.js';
 
@@ -186,4 +186,29 @@ test('after a level is removed, a saved game is found by its words', () => {
   const food = levels.findIndex((l) => l.name === 'Food');
   const place = packPlace(dealLevel(levels[food].items, lookalikes), 0, []);
   assert.equal(findLevel(place, levels, food + 1), food);
+});
+
+test('new words come first, so every word is seen within a few games', () => {
+  for (const { name, items } of levels) {
+    for (let i = 0; i < 50; i++) {
+      let matched = {};
+      const seen = new Set();
+      let games = 0;
+      while (seen.size < items.length) {
+        assert.ok(++games <= Math.ceil(items.length / 10) + 2, `${name}: still missing ${items.map((x) => x.word).filter((w) => !seen.has(w))}`);
+        const words = dealLevel(items, lookalikes, Math.random, matched[name]).flat().map((x) => x.word);
+        for (const word of words) { seen.add(word); matched = markMatched(matched, name, word, items); }
+      }
+    }
+  }
+});
+
+test('matched words are kept for each category, and start over when all are matched', () => {
+  const items = [{ word: 'egg' }, { word: 'taco' }];
+  const one = markMatched({ Fruits: ['kiwi'] }, 'Food', 'egg', items);
+  assert.deepEqual(one, { Fruits: ['kiwi'], Food: ['egg'] });
+  assert.deepEqual(markMatched(one, 'Food', 'egg', items), one);
+  assert.deepEqual(markMatched(one, 'Food', 'taco', items), { Fruits: ['kiwi'], Food: [] });
+  for (const bad of [null, '', '{', '5', 'null']) assert.deepEqual(restoreMatched(bad), {});
+  assert.deepEqual(restoreMatched('{"Food":["egg"],"Fruits":3}'), { Food: ['egg'] });
 });

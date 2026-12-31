@@ -76,12 +76,14 @@ export function shuffle(list, random = Math.random) {
   return out;
 }
 
-export function dealLevel(items, lookalikes = [], random = Math.random) {
+// matched: words this player already matched here. The others come first, so nobody keeps missing some.
+export function dealLevel(items, lookalikes = [], random = Math.random, matched = []) {
+  const turn = (item) => (item.always ? 0 : matched.includes(item.word) ? 2 : 1);
   for (let attempt = 0; attempt < 500; attempt++) {
     const rounds = Array.from({ length: rules.roundsPerLevel }, () => []);
     const mixed = shuffle(items, random);
-    // Items that must appear are placed first.
-    for (const item of [...mixed.filter((i) => i.always), ...mixed.filter((i) => !i.always)]) {
+    // Items that must appear are placed first, then new ones.
+    for (const item of mixed.sort((a, b) => turn(a) - turn(b))) {
       const open = rounds.find(
         (r) => r.length < rules.pairsPerRound && !r.some((x) => clash(x, item, lookalikes)),
       );
@@ -90,6 +92,20 @@ export function dealLevel(items, lookalikes = [], random = Math.random) {
     if (rounds.every((r) => r.length === rules.pairsPerRound)) return rounds;
   }
   throw new Error('This level does not have enough different items');
+}
+
+// The words matched so far, for each category: { Food: ['egg', 'taco'] }. When all have been matched, it starts over.
+export function markMatched(matched, category, word, items) {
+  const words = [...new Set([...(matched[category] || []), word])];
+  return { ...matched, [category]: items.every((item) => words.includes(item.word)) ? [] : words };
+}
+
+export function restoreMatched(text) {
+  try {
+    const saved = JSON.parse(text);
+    if (saved && typeof saved === 'object') return Object.fromEntries(Object.entries(saved).filter(([, words]) => Array.isArray(words)));
+  } catch { /* fall through */ }
+  return {};
 }
 
 // Saved data may be missing, damaged, or from an older version.

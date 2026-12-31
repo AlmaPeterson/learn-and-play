@@ -6,11 +6,11 @@ import { $, picture, say } from '../../core/ui.js';
 import { hush, sayWord, voiceOn } from '../../core/voice.js';
 import { flags } from '../../flags.js';
 import {
-  answer, dealLevel, finishCategory, medalFor, newGame, nextRound, packPlace, pick, restore, restoreBest, rules, shuffle, unpackPlace,
+  answer, dealLevel, finishCategory, markMatched, medalFor, newGame, nextRound, packPlace, pick, restore, restoreBest, restoreMatched, rules, shuffle, unpackPlace,
 } from './rules.js';
 import { levels, lookalikes } from './words.js';
 
-const SAVE = 'words-game', PLACE = 'words-place', BEST = 'words-best';
+const SAVE = 'words-game', PLACE = 'words-place', BEST = 'words-best', MATCHED = 'words-matched';
 let app = null;
 let state = newGame();
 let rounds = [];
@@ -43,7 +43,7 @@ function heartReport(peak) {
   return beatBest ? `New record: ${peak} hearts!` : `Your most hearts: ${peak}. Record: ${best()}.`;
 }
 function newPlace() {
-  rounds = dealLevel(level().items, lookalikes);
+  rounds = dealLevel(level().items, lookalikes, Math.random, restoreMatched(read(MATCHED))[state.category]);
   round = 0;
   done = [];
   save();
@@ -179,7 +179,10 @@ function connect(word, pic) {
   const { peak } = state;
   const result = answer(state, correct);
   state = result.state;
-  if (correct) done.push(word.item.word);
+  if (correct) {
+    done.push(word.item.word);
+    write(MATCHED, JSON.stringify(markMatched(restoreMatched(read(MATCHED)), state.category, word.item.word, level().items)));
+  }
   const newRecord = checkBest();
   playSound(result.event === 'heart' ? 'heart' : correct ? 'right' : 'wrong');
 

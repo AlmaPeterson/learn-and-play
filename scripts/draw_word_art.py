@@ -174,11 +174,38 @@ def shorts():
     return p(shape, '#19a7c9') + clip(p(shape, ''), inside) + p(shape, 'none') + ln('M50 54V34', 2.5) + p('M15 14H85V28H15Z', '#ff8a2a') + ln('M50 23Q40 18 40 25Q42 29 50 23Q60 18 60 25Q58 29 50 23M50 23L45 35M50 23L55 35', 2.5, '#fff')
 M['shorts'] = shorts()
 
+# ---- more animals, food and things at home ----
+A['sheep'] = join(*[c(round(50 + 29 * math.cos(i * math.pi / 5), 1), round(44 + 28 * math.sin(i * math.pi / 5), 1), 14, '#fff') for i in range(10)], c(50, 44, 28, '#fff')) + mirror(e(18, 52, 13, 7, '#e8bd94', -20)) + p('M30 44Q32 34 50 34Q68 34 70 44Q72 78 50 90Q28 78 30 44Z', '#f3d3b0') + join(c(38, 32, 9, '#fff'), c(50, 28, 10, '#fff'), c(62, 32, 9, '#fff')) + eyes(54, 10, 4.5) + p('M45 70h10l-5 5z', '#f07c8c') + smile(75, 6)
+A['penguin'] = mirror(p('M32 86Q18 88 20 97H46V88Z', '#f58a1f') + p('M22 44Q4 58 6 80Q18 78 28 64Z', '#27466b')) + p('M50 4Q80 4 80 50Q84 92 50 93Q16 92 20 50Q20 4 50 4Z', '#34587f') + p('M50 32Q58 18 68 26Q74 36 68 46Q76 84 50 86Q24 84 32 46Q26 36 32 26Q42 18 50 32Z', '#fff') + eyes(34, 11, 4.5) + p('M40 42Q50 36 60 42Q56 52 50 54Q44 52 40 42Z', '#fbb516') + mirror(flat(e(31, 47, 4, 3, '#f9b7c0')))
+BOWL = 'M6 48H94Q92 82 68 90H32Q8 82 6 48Z'
+def bowl(color, stripe, inside): return p('M34 88H66V96H34Z', color) + p(BOWL, color) + clip(p(BOWL, ''), ln('M4 66H96', 7, stripe)) + p(BOWL, 'none') + e(50, 48, 44, 13, '#fff') + inside
+SPOON = ln('M66 46L92 8', 9) + ln('M66 46L92 8', 4, '#c9d2da')
+def steam(*xs): return ''.join(ln(f'M{x} 28Q{x - 7} 21 {x} 15Q{x + 7} 9 {x} 3', 3.5, '#9fb4c4') for x in xs)
+M['rice'] = bowl('#3a7fd0', '#bfe0fa', p('M12 50Q14 14 50 12Q86 14 88 50Q50 62 12 50Z', '#fff') + ln(''.join(f'M{x} {y}l{dx} {dy}' for x, y, dx, dy in ((28, 34, 5, -3), (40, 24, 5, 2), (54, 22, 5, -2), (68, 32, 4, 4), (24, 46, 5, 2), (38, 40, 5, -3), (52, 34, 3, 5), (62, 44, 5, -2), (76, 44, 3, 4), (46, 50, 5, 1))), 3, '#a9b8c6'))
+M['soup'] = steam(28, 46) + bowl('#e0453a', '#fbd434', e(50, 48, 37, 9, '#f58a1f') + flat(e(30, 47, 5, 3, '#fbd434')) + flat(e(44, 52, 5, 2.5, '#5c9e31')) + flat(e(42, 43, 4, 2.2, '#e0453a')) + flat(e(57, 50, 4, 2.4, '#fbd434')) + flat(e(78, 48, 4, 2.4, '#5c9e31')) + SPOON)
+M['cereal'] = bowl('#7b3f98', '#f9b7c0', SPOON + ''.join(ln(f'M{x - 4} {y}a4 3 0 1 0 8 0a4 3 0 1 0 -8 0', 6.5) + ln(f'M{x - 4} {y}a4 3 0 1 0 8 0a4 3 0 1 0 -8 0', 3, col) for x, y, col in ((22, 46, '#e0453a'), (36, 41, '#fbd434'), (37, 53, '#5cb531'), (51, 47, '#f58a1f'), (53, 38, '#3a8fd6'), (66, 54, '#e0453a'), (80, 47, '#fbd434'))))
+def pasta():
+    heap = 'M16 70Q12 48 30 42Q36 26 52 28Q72 26 74 44Q90 50 84 70Q50 84 16 70Z'
+    strands = 'M10 60Q30 40 44 56T80 52M14 72Q34 58 50 70T90 64M30 44Q44 32 56 44T78 44M24 54Q36 66 52 54T84 60'
+    return e(50, 72, 47, 20, '#fff') + e(50, 70, 37, 13, '#bfe0fa') + p(heap, '#fbd96b') + clip(p(heap, ''), ln(strands, 3, '#d99a2b')) + p('M30 42Q34 24 52 25Q70 24 74 42Q78 52 68 50Q62 58 56 50Q48 58 42 50Q32 54 30 42Z', '#e0352b') + c(42, 32, 9, '#8a4a22') + c(60, 30, 9, '#8a4a22') + c(52, 20, 9, '#8a4a22') + ln('M39 30l3 -2M57 28l3 -2M49 18l3 -2', 2.5, '#c98a5a') + p('M46 42Q50 34 58 38Q54 46 46 42Z', '#5cb531')
+M['pasta'] = pasta()
+M['pancakes'] = e(50, 84, 47, 12, '#bfe0fa') + ''.join(p(f'M14 {y}Q14 {y - 10} 50 {y - 10}Q86 {y - 10} 86 {y}V{y + 5}Q84 {y + 15} 50 {y + 15}Q16 {y + 15} 14 {y + 5}Z', '#d98a3a') + flat(e(50, y - 1, 34, 8, '#f3bd6c')) for y in (74, 60, 46)) + e(50, 44, 36, 11, '#f3bd6c') + p('M24 42Q34 34 54 35Q76 36 78 44Q80 50 74 50V64Q70 70 66 64V53Q56 55 46 54V70Q41 77 36 70V52Q22 50 24 42Z', '#a3501c') + ln('M32 43Q38 39 48 39', 3, '#e09a5a') + p('M40 32L56 27L66 34V41L50 46L40 39Z', '#fde36b') + ln('M40 32L50 38L66 34M50 38V46', 2.5)
+M['ice-cream'] = p('M27 52H73L50 98Z', '#e8a850') + clip(p('M27 52H73L50 98Z', ''), ln('M30 40L64 90M44 40L78 90M58 40L92 90M70 40L36 90M56 40L22 90M42 40L8 90', 2.5, '#a8622a')) + p('M27 52H73L50 98Z', 'none') + c(50, 24, 18, '#fff3c9') + p('M22 50Q20 26 50 26Q80 26 78 50Q76 60 68 54Q62 64 55 55Q48 64 41 55Q34 62 30 55Q22 58 22 50Z', '#f58fb5') + ln('M32 42Q35 34 44 33', 4, '#ffd0e0') + flat(''.join(ln(f'M{x} {y}l{a} {b}', 3.5, col) for x, y, a, b, col in ((56, 38, 4, 2, '#3a8fd6'), (66, 44, 2, 4, '#fbd434'), (48, 45, 4, -2, '#5cb531'), (42, 18, 3, 3, '#e0453a'), (57, 17, 3, -3, '#3a8fd6')))) + c(50, 7, 6, '#e0352b')
+M['trash-can'] = p('M20 28H80L73 96H27Z', '#5cb531') + ln('M37 40L40 86M50 40V86M63 40L60 86', 5, '#3a7d1f') + ln('M28 40L31 80', 3, '#b7e69a') + p('M12 18H88V30H12Z', '#7cc94f') + p('M38 18V8H62V18H56V13H44V18Z', '#7cc94f')
+M['pillow'] = p('M10 24Q6 12 18 16Q50 24 82 16Q94 12 90 24Q82 50 90 76Q94 88 82 84Q50 76 18 84Q6 88 10 76Q18 50 10 24Z', '#58b4e5') + ln('M24 26Q50 32 76 26M24 74Q50 68 76 74', 3, '#d3effc') + ln('M22 30Q27 50 22 70M78 30Q73 50 78 70', 3, '#d3effc') + ln('M46 50Q50 56 54 50', 3, '#2b7fb0') + ln('M16 20l7 6M84 20l-7 6M16 80l7 -6M84 80l-7 -6', 3)
+def blanket():  # spread out, with one corner turned over
+    shape = 'M8 14Q30 8 50 13Q72 18 92 12V62L70 86Q50 90 34 85Q20 82 8 86Z'
+    plaid = ln('M24 4V96M50 4V96M76 4V96M0 32H100M0 58H100', 9, '#b32c24') + ln('M37 4V96M63 4V96M89 4V96M0 20H100M0 45H100M0 71H100', 3, '#fbd434')
+    return ln('M12 84v10M20 82v10M28 82v10M36 84v10M44 86v10M52 87v10M60 86v10', 3.5, '#b32c24') + p(shape, '#f0685c') + clip(p(shape, ''), plaid) + p(shape, 'none') + p('M92 62Q78 58 68 62Q74 72 70 86Z', '#fde3a7')
+M['blanket'] = blanket()
+M['stairs'] = p('M4 96V78H27V60H50V42H73V24H96V96Z', '#d99a4e') + ln('M4 78H27M27 60H50M50 42H73M73 24H96', 6, '#e0453a') + ln('M27 78V96M50 60V96M73 42V96', 2.5, '#8a5a2b') + ln('M15 76V46M38 58V28M61 40V10', 4.5) + ln('M8 52L70 4', 8) + ln('M8 52L70 4', 3, '#fbd434')
+M['sink'] = p('M40 66H60L64 97H36Z', '#dbeaf3') + ln('M50 40V16Q50 6 62 6Q74 6 74 20', 11) + ln('M50 40V16Q50 6 62 6Q74 6 74 20', 5, '#b4c0ca') + p('M28 30H40V40H28Z', '#e0453a') + p('M60 30H72V40H60Z', '#3a8fd6') + p('M4 40H96V50Q92 74 66 76H34Q8 74 4 50Z', '#fff') + ln('M14 54Q20 67 38 68', 4, '#bcd8e8') + ln('M5 49H95', 2.5) + p('M74 23Q69 31 74 34Q79 31 74 23Z', '#58b4e5').replace('stroke-width="3"', 'stroke-width="2"')
+
 def write(name, body, box='-2 -2 104 104'):
     (OUT / f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}">{body}</svg>\n')
 
 for name, body in A.items(): write(f'animal-{name}', body)
 for name, body in H.items(): write(f'hero-{name}', body)
 for name, body in M.items(): write(name, body)
-for name in 'hand ear foot muscle eye nose tooth bone brain mouth'.split(): write(name, B[name])
+for name in 'hand ear foot muscle eye nose tooth bone brain mouth neck hair tongue arm elbow knee finger toe'.split(): write(name, B[name])
 for n in range(1, 11): write(f'count-{n}', apples(n), '0 0 200 90')

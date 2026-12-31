@@ -1,4 +1,4 @@
-"""Records the sight words and their sentences with Kokoro's "Michael", the voice of every game.
+"""Records the sight words and their sentences, and the words of Word Match, with Kokoro's "Michael", the voice of every game.
 Each word is tried a few ways until a speech recognizer hears it right. Files that exist are kept,
 so to record one again, delete it first. Needs ffmpeg, node, and two files from
 https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 in one folder:
@@ -25,6 +25,8 @@ LOUDNESS = 10 ** (-18.6 / 20)  # the same as the other words
 SOUNDS = {'a': 'ʌ', 'the': 'ðʌ'}
 # The voice leaves off the T of these when they are said alone, so they get the T of "not".
 NEEDS_T = ('it', 'at', 'sit')
+# These end with such a puff that they sound like "sheepa", so it is cut short.
+PUFFS = ('sheep', 'soup', 'sink')
 SAME = [set(s.split()) for s in (
     'to two too 2', 'no know', 'see sea c', 'their there', 'by buy bye', 'for four 4', 'write right', 'would wood',
     'some sum', 'i eye', 'one won 1', 'which witch', 'way weigh', 'or ore oar', 'made maid', 'been bin ben',
@@ -33,11 +35,12 @@ SAME = [set(s.split()) for s in (
 todo = json.loads(subprocess.run(['node', '--input-type=module', '-e', '''
 import { sets } from "./public/games/sight/sentences.js";
 import { fill } from "./public/games/sight/rules.js";
+import { levels } from "./public/games/words/words.js";
 globalThis.window = { addEventListener() {} };
 const { wordFile, sentenceFile } = await import("./public/core/voice.js");
 const items = sets.flat();
 console.log(JSON.stringify({
-  words: Object.fromEntries(items.map((i) => [wordFile(i.word), i.word])),
+  words: Object.fromEntries([...items, ...levels.flatMap((l) => l.items)].map((i) => [wordFile(i.word), i.word])),
   sentences: Object.fromEntries(items.map((i) => [sentenceFile(fill(i)), fill(i)])),
 }));'''], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 
@@ -62,6 +65,19 @@ def last_word(sound):
     loud = np.flatnonzero(np.abs(sound) > 0.01)
     pauses = np.flatnonzero(np.diff(loud) > RATE * 0.05)
     return sound[loud[pauses[-1] + 1] - 600:] if len(pauses) else sound
+
+def soft_end(sound, keep):
+    """For words that end in P or K: after the last little silence, keeps only the start of the puff, so sheep is not "sheepa"."""
+    loud = np.flatnonzero(np.abs(sound) > 0.01)
+    gaps = np.flatnonzero(np.diff(loud) > RATE * 0.02)
+    if not len(gaps):
+        return sound
+    start = loud[gaps[-1] + 1]
+    end = start + int(RATE * keep)
+    sound = sound[:end].copy()
+    fade = min(len(sound), end) - start
+    sound[start:] *= np.linspace(1, 0, fade)
+    return np.concatenate([sound, np.zeros(1200)])
 
 def add_t(sound):
     """Cuts where the vowel has faded, then adds a short silence and the T from word-not.mp3."""
@@ -97,6 +113,8 @@ def record(name, text, speeds):
             sound, _ = kokoro.create(said, voice='am_michael', speed=speed, lang='en-us', is_phonemes=text in SOUNDS)
             sound = np.asarray(sound).squeeze()
             sound = tidy(last_word(sound) if ' ' in said and ' ' not in text else sound)
+            if text in PUFFS:
+                sound = soft_end(sound, 0.05)
             got = heard(sound)
             takes.append((sound, got))
             if matches(got, plain(text)):

@@ -75,3 +75,28 @@ FACE = 'M20 34Q20 8 50 8Q80 8 80 34Q80 56 66 68Q58 76 50 76Q42 76 34 68Q20 56 20
 B['chin'] = (e(19, 40, 6, 8, skin) + e(81, 40, 6, 8, skin) + filled('face', FACE, skin, spot(50, 73, 17, 10, '#fb8f7c') + spot(30, 48, 6, 4, '#f9a894') + spot(70, 48, 6, 4, '#f9a894'))
              + ''.join(e(x, 36, 5.5, 6, '#fff').replace('stroke-width="3"', 'stroke-width="2"') + spot(x, 37, 3.4, 4, '#2f6b3a') + spot(x + 1, 35.5, 1.2, 1.2, '#fff') for x in (38, 62))
              + ln('M50 40Q46 47 51 48', 2.5, shade) + ln('M40 54Q50 61 60 54', 3.5, '#c2303f') + p('M15 36Q8 2 50 2Q92 2 85 36Q78 30 74 20Q52 28 38 18Q28 24 15 36Z', '#b5521f') + ln('M28 14Q40 8 52 9', 3, '#e58a4a') + up(77))
+
+# For Word Match. The arrow's tip is at x, y. turn 0 points right, 90 down, 180 left.
+def arrow(x, y, turn): return f'<g transform="translate({x} {y}) rotate({turn})">{ln("M-30 0H-2M-11 -10L0 0L-11 10", 5, "#1d4ed8")}</g>'
+def limb(d, w): return ln(d, w + 6) + ln(d, w, skin)
+def face(x, y): return (''.join(e(x + dx, y, 4.5, 5, '#fff').replace('stroke-width="3"', 'stroke-width="2"') + spot(x + dx, y + .5, 2.8, 3.4, '#5a3014') + spot(x + dx + 1, y - 1, 1, 1, '#fff') for dx in (-10, 10))
+                        + spot(x - 15, y + 10, 5, 3.5, '#f9a894') + spot(x + 15, y + 10, 5, 3.5, '#f9a894') + ln(f'M{x} {y + 3}Q{x - 4} {y + 9} {x + 1} {y + 10}', 2.5, shade) + ln(f'M{x - 8} {y + 15}Q{x} {y + 21} {x + 8} {y + 15}', 3, '#c2303f'))
+
+B['neck'] = (p('M4 98Q6 76 36 74H64Q94 76 96 98Z', '#2aa7a0') + filled('neck', 'M37 44H63V74Q50 88 37 74Z', skin, flat('M30 44H70V56Q50 66 30 56Z', shade)) + ln('M37 74Q50 88 63 74', 4, '#fbd434')
+             + p('M27 26Q26 4 50 4Q74 4 73 26Q72 52 50 53Q28 52 27 26Z', skin) + face(50, 27) + p('M25 28Q18 0 50 0Q82 0 75 28Q70 22 68 14Q48 20 38 12Q32 18 25 28Z', '#5a3014') + arrow(68, 65, 180))
+B['hair'] = (p('M12 88Q2 60 14 34Q20 4 50 4Q80 4 86 34Q98 60 88 88Q76 96 66 88H34Q24 96 12 88Z', '#e07b2a') + p('M26 44Q26 18 50 18Q74 18 74 44Q74 74 50 76Q26 74 26 44Z', skin) + face(50, 46)
+             + p('M22 46Q18 14 50 12Q82 14 78 46Q70 36 66 26Q48 36 36 26Q32 38 22 46Z', '#e07b2a') + ln('M18 48Q12 66 18 82M82 48Q88 66 82 82M30 18Q40 10 54 11', 3.5, '#ffb566') + p('M66 20L82 10V28L66 20L52 11V29Z', '#e8384f'))
+B['tongue'] = (p('M3 32Q22 18 36 9Q44 5 50 12Q56 5 64 9Q78 18 97 32Q84 72 50 74Q16 72 3 32Z', '#e8384f') + filled('tongueMouth', 'M14 33Q34 29 50 33Q66 29 86 33Q78 62 50 63Q22 62 14 33Z', '#7a1428', flat('M10 24H90V43Q50 50 10 43Z', '#fff') + ln('M26 26V46M38 26V48M50 26V48M62 26V48M74 26V46', 2, '#b9cbd8'))
+               + p('M29 56Q34 48 50 52Q66 48 71 56V78Q68 98 50 98Q32 98 29 78Z', '#ff8fa3') + ln('M50 58V82', 3, '#d9566f') + ln('M37 62V76', 4, '#ffc4cf'))
+SLEEVE = lambda d, f='#e0453a': p(d, f)
+def hand_end(x, y, t):  # an open hand whose wrist is at x, y; turn 0 reaches right
+    ways = (('M10 -6L30 -10', 6), ('M10 -2L34 -2', 6), ('M10 3L31 6', 6), ('M6 -8L14 -20', 6.5))
+    return f'<g transform="translate({x} {y}) rotate({t})">' + ''.join(ln(d, w + 6) for d, w in ways) + p('M-4 -9Q8 -14 16 -9V8Q8 13 -4 9Z', skin) + ''.join(ln(d, w, skin) for d, w in ways) + flat('M-7 -7.5Q8 -12 15 -8V7Q8 11 -7 7.5Z', skin) + '</g>'
+B['arm'] = limb('M24 26L64 64', 17) + hand_end(66, 66, 43) + ln('M34 30L58 53', 4, shine) + SLEEVE('M4 18Q8 2 26 4L50 26L26 52Q8 44 4 18Z') + ln('M43 25L25 45', 3.5, '#fbd434')
+B['elbow'] = '<g transform="translate(-4 7) scale(.87)">' + limb('M44 18V62H70', 18) + hand_end(72, 62, 0) + ln('M39 40V58', 4, shine) + SLEEVE('M28 4H60V36H28Z', '#3a8fd6') + ln('M29 29H59', 3.5, '#fbd434') + arrow(33, 75, -45) + '</g>'
+B['knee'] = (filled('knee', 'M26 24H62Q62 42 58 52Q60 66 54 82H32Q26 66 29 52Q24 40 26 24Z', skin, flat('M54 20Q54 44 51 54Q53 68 48 86H66V20Z', shade)) + ln('M33 45Q43 38 54 45M34 60Q43 66 53 60', 3, shade)
+             + f'<g transform="rotate(-24 43 53)">{p("M31 48H55Q59 53 55 58H31Q27 53 31 48Z", "#fbd434")}{ln("M39 53H47", 2.5)}</g>' + p('M20 2H66V28H20Z', '#5c9e31') + ln('M21 22H65', 3, '#c4e59a')
+             + p('M30 76H56V84Q58 97 46 97H14Q8 92 14 87Q26 86 30 76Z', '#e0453a') + ln('M13 92H52', 3, '#fff') + arrow(64, 53, 180))
+B['finger'] = (ln('M42 58V16', 21) + p('M26 54Q26 46 36 46H70Q78 48 78 58V68Q76 84 62 86H40Q24 80 26 54Z', skin) + ln('M42 60V16', 15, skin) + spot(42, 13.5, 5, 6, '#f59a8c') + ln('M38 26V46', 3.5, shine)
+               + ln('M54 48V64M66 48V64', 3) + p('M30 60Q28 70 40 70H54Q62 68 60 62Q56 58 44 60Z', skin) + p('M34 82H68V98H34Z', '#7b3f98') + ln('M36 90H66', 4, '#fbd434') + arrow(59, 24, 180))
+B['toe'] = f'<g transform="translate(2 12) scale(.93)">{B["foot"]}</g>' + arrow(16, 72, 90)
