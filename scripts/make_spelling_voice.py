@@ -148,7 +148,7 @@ def with_hum(phonemes, speed):
     head[-60:] = head[-60:] * (1 - mix) + hum[:60] * mix
     return fade(np.concatenate([head, hum[60:]]), 0.07)
 
-def with_w(phonemes):
+def with_oo(phonemes):
     """sw, tw: "swoo" and "twoo" with the short oo of "foot", as the owner asked. Said in one go, so the lips are
     already round for the W. Without that "sw" sounds like "sl". The T is not trimmed: clean_start() would cut it off."""
     sound = say(f'{phonemes}ˈʊ.', 0.7)
@@ -157,6 +157,16 @@ def with_w(phonemes):
         return fade(sound[:len(hiss) + int(0.3 * RATE)], 0.05)
     voice = first_run(decibels(sound, 80, 400) > -14, 6)[0] * STEP
     return fade(sound[:voice + int(0.3 * RATE)], 0.05)
+
+def with_l():
+    """spl: an S, a P right after it, and a short L from the alphabet game. It ends in the L, with no vowel, as the owner asked."""
+    hiss, air = from_hiss(say('splˈʌ.', 0.7))[1], puff('p')
+    if hiss is None or air is None:
+        return None
+    even = lambda sound, level: sound * 10 ** (level / 20) / np.sqrt(np.mean(sound ** 2))
+    held = even(trim(load('sound-l')), -17)[:int(0.17 * RATE)].copy()
+    held[:int(0.015 * RATE)] *= np.linspace(0, 1, int(0.015 * RATE))
+    return np.concatenate([fade(even(hiss, -22), 0.02), quiet(0.03), air[:int(0.05 * RATE)] * 0.8, fade(held, 0.05)])
 
 def with_puff(phonemes, speed):
     """sp, sk: an S, then a whispered P or K."""
@@ -175,7 +185,9 @@ def no_uh(blend, phonemes):
 
 def make_blend(phonemes, speed):
     if phonemes in ('sw', 'tw'):
-        return with_w(phonemes)
+        return with_oo(phonemes)
+    if phonemes == 'spl':
+        return with_l()
     how = with_r if phonemes[-1] == 'ɹ' else with_puff if phonemes in ('sp', 'sk') else with_hum
     blend = how(phonemes, speed)
     if blend is None or not no_uh(blend, phonemes):
