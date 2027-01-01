@@ -58,6 +58,9 @@ async function play(names, delay = 0, started = null) {
 
 // "bee ... b"
 export const sayLetter = (letter) => play([nameFile(letter), soundFile(letter)]);
+// "Tap every A", and with its sound: "Tap every A ... a"
+export const tapEvery = (letter) => `Tap every ${letter}`;
+export const sayTapEvery = (letter, { sound = false, delay = 0 } = {}) => play([sentenceFile(tapEvery(letter)), ...(sound ? [soundFile(letter)] : [])], delay);
 export const sayWord = (word, delay = 0) => play([wordFile(word)], delay);
 // The recordings for sounding out a word. sh, ck and the two letters at the end of doll each make one sound.
 const PAIRS = { ck: 'k', qu: 'q', wh: 'w', sh: 'sh', ch: 'ch', th: 'th' };

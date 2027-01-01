@@ -43,6 +43,12 @@ async function check(name, [width, height], port) {
       assert.ok(await b.run(`document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('header button, header .pop-goal')].every((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0; })`), `${game}: the top fits`);
       await tapOne(false);
       assert.equal(await left(), 7, 'a wrong letter costs nothing');
+      if (game === 'balloons') {
+        assert.ok(await b.run(`!!document.querySelector('.pop-stage.resting')`), 'a wrong letter starts a short rest');
+        await tapOne(true);
+        assert.equal(await left(), 7, 'nothing can be tapped during the rest');
+      }
+      await b.until(`!document.querySelector('.pop-stage.resting')`, 'the rest ends');
       for (let n = 1; n <= 7; n++) {
         await tapOne(true);
         await b.until(`document.querySelector('.pop-left b').textContent === '${7 - n}'`, `${game}: ${7 - n} left`, 20);

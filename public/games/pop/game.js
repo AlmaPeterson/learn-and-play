@@ -2,7 +2,7 @@
 import { playSound } from '../../core/feedback.js';
 import { read, write } from '../../core/storage.js';
 import { $, button, make, pickerTop, say } from '../../core/ui.js';
-import { hush, sayLetter, voiceOn } from '../../core/voice.js';
+import { hush, sayLetter, sayTapEvery, tapEvery, voiceOn } from '../../core/voice.js';
 import { games, sets } from './letters.js';
 import { startParade } from './parade.js';
 import { chooseSet, finishLetter, newGame, pickLetter, restore, rules, tap } from './rules.js';
@@ -17,6 +17,7 @@ let state = newGame();
 let section = null; // this game's part of the page. It is there only while the game is open
 let things = []; // { el, item, place } for everything on the stage
 let timer = null;
+let resting = null; // the timer of the short rest after a wrong letter
 let frame = 0;
 let begun = 0; // when the things on the stage began to move
 let stopParade = null;
@@ -29,6 +30,8 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function stop() {
   clearTimeout(timer);
+  clearTimeout(resting);
+  resting = null;
   cancelAnimationFrame(frame);
   watcher?.disconnect();
   stopParade?.();
@@ -106,8 +109,8 @@ function drawStatus({ letter, game, found }) {
   grid.setAttribute('aria-label', 'Pick a letter');
   grid.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/></svg>';
   const goal = make('div', 'pop-goal');
-  const big = button('pop-target', letter, () => sayLetter(letter));
-  big.setAttribute('aria-label', `Hear the letter ${letter}`);
+  const big = button('pop-target', letter, () => sayTapEvery(letter, { sound: true }));
+  big.setAttribute('aria-label', `Hear it again: ${tapEvery(letter)}`);
   const left = make('div', 'pop-left');
   left.setAttribute('role', 'img');
   left.setAttribute('aria-label', `${rules.find - found} left`);
@@ -125,7 +128,7 @@ function startGame() {
   pickerTop();
   const { letter, game, place } = now(), name = games[game], scene = scenes[name];
   drawStatus({ letter, game, found: place.tapped.length });
-  say(`${scene.find} every ${letter}`);
+  say(tapEvery(letter));
   const stage = make('div', `pop-stage ${name}`);
   const back = make('div', 'pop-back');
   back.innerHTML = scene.back;
@@ -147,7 +150,7 @@ function startGame() {
   arrange(name, stage);
   watcher = new ResizeObserver(() => arrange(name, stage));
   watcher.observe(stage);
-  sayLetter(letter);
+  sayTapEvery(letter, { sound: true });
 }
 
 // Puts everything where it belongs, and starts what moves.
@@ -192,18 +195,27 @@ function finish(thing, scene) {
   thing.el.setAttribute('aria-disabled', 'true');
 }
 
+// After a wrong letter: nothing can be tapped for a moment, while the voice says again what to do.
+function rest(letter) {
+  const stage = section.firstChild;
+  stage.classList.add('resting');
+  resting = setTimeout(() => { resting = null; stage.classList.remove('resting'); }, rules.rest);
+  sayTapEvery(letter, { delay: 0.3 }); // after the soft wrong sound
+}
+
 function touched(index) {
-  if (!state.set || !things[index] || things[index].stopped || $('play').inert) return;
+  if (!state.set || resting || !things[index] || things[index].stopped || $('play').inert) return;
   const { letter, game, place } = now(), set = state.set, name = games[game];
   const thing = things[index];
   const result = tap(state, index);
   if (result.event === 'again') return;
   if (result.event === 'wrong') {
     playSound('wrong');
-    say(`That is ${thing.item}. Find ${letter}!`);
+    say(`That is ${thing.item}. ${tapEvery(letter)}!`);
     thing.el.classList.remove('no');
     void thing.el.offsetWidth; // starts the wiggle again
     thing.el.classList.add('no');
+    rest(letter);
     return;
   }
   state = result.state;
@@ -217,7 +229,7 @@ function touched(index) {
   popSound(name, found);
   drawStatus({ letter, game, found });
   sayLetter(letter);
-  if (result.event === 'right') return say(`${scenes[name].find} every ${letter}`);
+  if (result.event === 'right') return say(tapEvery(letter));
   // The game is over: what is left joins the fun, but nothing can be tapped.
   for (const other of things) other.el.disabled = true;
   section.firstChild.classList.add('over');

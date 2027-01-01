@@ -5,6 +5,7 @@ Add to this whenever a recording teaches us something. The voice is Kokoro "Mich
 ## Which script
 - `scripts/make_drill_voice.py` records every word and sentence that has no file yet.
 - `scripts/fix_endings.py` records single words again, in many ways, and keeps the best. Use it for a word that sounds wrong.
+- `scripts/make_tap_voice.py` records "Tap every A" to Z, and the name of a letter again.
 - `scripts/ending.py` measures whether the end of a word can be heard. Both scripts use it.
 - The two model files are big and not in the project. On the owner's computer they are in `~/.cache/kokoro`.
 
@@ -14,6 +15,7 @@ Add to this whenever a recording teaches us something. The voice is Kokoro "Mich
 - **A burst of more than about 30 decibels** may sound like a second word ("pat-t"). Take a softer one if there is one.
 - **The first or last sound turns into another.** Ham was heard as "Damn", and sat as "sad". Listen to short words that rhyme with many others.
 - **A soft g, d or b at the end is often normal.** People do it too. Of 33 short words with g, 26 have no burst. Do not record them all again; ask the owner about the ones that sound wrong.
+- **Kay sounded like key.** The "eh" at the start of "ay" was too short, and the recognizer still wrote "K". `make_tap_voice.py` measures how long the mouth is open (the lowest resonance is above 400 Hz), and keeps a take where it lasts.
 - **A silent e counts:** spite ends in a t sound.
 
 ## What helps
@@ -33,3 +35,4 @@ Add to this whenever a recording teaches us something. The voice is Kokoro "Mich
 
 ## Still to check by ear
 - **sat** (2027-01-01): the t is clear now, but alone the recognizer hears "sad".
+- **The letter K** (2027-01-01): recorded again. Also "Tap every H" and "Tap every S", which the recognizer heard right only 2 times.

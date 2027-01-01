@@ -43,23 +43,23 @@ const dots = Array.from({ length: 34 }, (_, i) => `<circle cx="${(i * 61.8) % 10
 // moves: 'up' or 'along'. thing: how long a thing is along the way it moves, in sizes.
 export const scenes = {
   balloons: {
-    mark: '🎈', find: 'Pop', bits: bright, moves: 'up', speed: 38, thing: 1.35, gone: true,
+    mark: '🎈', bits: bright, moves: 'up', speed: 38, thing: 1.35, gone: true,
     draw: balloon, back: cloud(6, 10, 130) + cloud(66, 24, 170) + cloud(28, 62, 110),
   },
   corn: {
-    mark: '🍿', find: 'Pop', bits: ['#fffdf3', '#ffe08a', '#ffc31f'],
+    mark: '🍿', bits: ['#fffdf3', '#ffe08a', '#ffc31f'],
     draw: () => svg('100 100', kernel + fluffy), back: '<div class="flames"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="handle"></div><div class="pan"></div>',
   },
   fish: {
-    mark: '🐟', find: 'Tap', bits: ['#ffffff', '#c9f0ff', '#9fdcf5'], moves: 'along', speed: 42, thing: 1.3, gone: true,
+    mark: '🐟', bits: ['#ffffff', '#c9f0ff', '#9fdcf5'], moves: 'along', speed: 42, thing: 1.3, gone: true,
     draw: fish, back: `<div class="sand"></div>${weed(3, 34, '#1f8a5b')}${weed(13, 22, '#37a86f')}${weed(82, 28, '#1f8a5b')}${weed(91, 38, '#37a86f')}`,
   },
   stars: {
-    mark: '⭐', find: 'Light', bits: ['#ffd84d', '#fff3b8', '#ffffff'],
+    mark: '⭐', bits: ['#ffd84d', '#fff3b8', '#ffffff'],
     draw: () => star, back: `<svg class="sky" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" fill="#cfd8ff" aria-hidden="true">${dots}</svg><div class="hills"></div>`,
   },
   eggs: {
-    mark: '🐣', find: 'Tap', bits: ['#ffd93b', '#fffaf0', '#f6a9c4'],
+    mark: '🐣', bits: ['#ffd93b', '#fffaf0', '#f6a9c4'],
     draw: egg, back: '<div class="grass"></div>',
   },
 };

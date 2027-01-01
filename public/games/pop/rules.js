@@ -4,6 +4,7 @@ import { games, sets, tooAlike } from './letters.js';
 export const rules = {
   find: 7, // how many of the letter to tap in each game
   others: 4, // other letters on the screen, all different
+  rest: 1000, // ms in which nothing can be tapped after a wrong letter, so tapping everything does not help
   // Coins are paid on these taps only: 2 in each game, 10 for a letter, like the 10 answers of a level in other games.
   payOn: [4, 7],
 };

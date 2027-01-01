@@ -47,6 +47,9 @@
 .pop-thing:disabled { cursor: default; }
 .pop-thing.no svg, .pop-thing.no b { animation: pop-no .45s; }
 @keyframes pop-no { 20%, 60% { transform: translateX(-9%) rotate(-7deg); } 40%, 80% { transform: translateX(9%) rotate(7deg); } }
+/* The short rest after a wrong letter */
+.pop-stage .pop-thing { transition: opacity .15s; }
+.pop-stage.resting .pop-thing:not(.no):not(.found) { opacity: .5; }
 .pop-bit { position: absolute; width: 14px; height: 14px; border-radius: 50%; pointer-events: none; }
 
 .balloons { background: linear-gradient(#8fd3f7, #e4f6ff); }

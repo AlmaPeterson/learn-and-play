@@ -129,9 +129,12 @@ test('balloons and fish never touch, and always come back', () => {
   }
 });
 
-test('every letter has a note, its name and its sound', () => {
+test('every letter has a note, its name, its sound and its "Tap every"', async () => {
+  globalThis.window = { addEventListener() {} };
+  const { sentenceFile, tapEvery } = await import('../public/core/voice.js');
   assert.equal(abcTune.length, 26);
   for (const l of sets.lower) for (const kind of ['letter', 'sound']) assert.ok(existsSync(new URL(`../public/voice/${kind}-${l}.mp3`, import.meta.url)));
+  for (const set of Object.values(sets)) for (const l of set) assert.ok(existsSync(new URL(`../public/voice/${sentenceFile(tapEvery(l))}.mp3`, import.meta.url)), tapEvery(l));
   assert.ok(existsSync(new URL('../public/voice/word-great.mp3', import.meta.url)));
   assert.deepEqual(Object.keys(scenes), games);
 });
