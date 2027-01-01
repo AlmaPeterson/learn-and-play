@@ -15,5 +15,5 @@ def add_songs(made):
             songs[name] = dict(gold=int(gold), beats=json.loads(beats), chords=json.loads(chords))
     songs |= made
     rows = ''.join(f"  '{name}': {{\n    gold: {s['gold']},\n    beats: {json.dumps(s['beats'])},\n    chords: {json.dumps(s['chords'])},\n  }},\n" for name, s in songs.items())
-    FILE.write_text('// Made by scripts/cut_songs.py and make_little_light.py. Do not edit.\n// For each song: when every beat is, in seconds, the chord on it as steps above C,'
+    FILE.write_text('// Made by scripts/cut_songs.py. Do not edit.\n// For each song: when every beat is, in seconds, the chord on it as steps above C,'
                     f' and how many beats from one gold beat to the next.\nexport const recorded = {{\n{rows}}};\n')

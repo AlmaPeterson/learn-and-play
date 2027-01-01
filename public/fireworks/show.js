@@ -243,7 +243,7 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
   // ---- playing on the beat ----
   function moveBeats() {
     heard = begun ? heardPlace() : null; // no song, no beat
-    bump = heard !== null && flags.beatBonus && clock < seconds ? beatAt(heard) : null;
+    bump = heard !== null && flags.beatBonus && songNow().drum && clock < seconds ? beatAt(heard) : null;
     if (bump && flags.beatSound) keepBeat();
   }
   // Is a pop now on the beat? The gold star has its own reward.
@@ -531,7 +531,7 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
     const size = Math.min(110, height * 0.17, width * 0.2);
     const y = height * 0.41, tap = 1, gap = 0.4;
     const t = lesson % (BEAT * 7); // whole beats, so the ball never jumps: a finger taps the kite, and the explosion spreads along the row
-    const beat = flags.beatBonus ? { ...beatAt(t - tap + BEAT * 7, songs[0]), gold: false } : null; // the ball lands as the finger taps
+    const beat = flags.beatBonus && songNow().drum ? { ...beatAt(t - tap + BEAT * 7, songs[0]), gold: false } : null; // the ball lands as the finger taps
     pen.textAlign = 'center';
     const drags = sky.using !== 'mix' && tricksOf(fireworkAt(sky.using)).includes('star'); // show dragging, not tapping
     ['kite', 'balloon', 'balloon'].forEach((kind, i) => {

@@ -147,6 +147,10 @@ for (const song of songs.slice(1)) test(`everything follows the beat of ${song.n
   assert.deepEqual(heard.slice(0, count * 2), [...once, ...once]);
 });
 
+test('only the Cannon Song has the ball and drum', () => {
+  assert.deepEqual(songs.filter((song) => song.drum).map((song) => song.id), ['overture']);
+});
+
 test('an unknown song is the first one', () => {
   for (const id of [null, 'gone']) { useSong(id); assert.equal(songNow(), songs[0]); }
   assert.equal(new Set(songs.map((s) => s.id)).size, songs.length);

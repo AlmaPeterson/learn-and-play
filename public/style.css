@@ -256,7 +256,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
 
 /* An iPad held sideways: two rows of games, so none is off the screen and every name fits. */
-@media (min-width: 900px) and (min-height: 501px) { .game-card { flex: 0 0 calc(25% - 24px); padding: 12px 8px; } .game-card b { font-size: 26px; line-height: 1.1; } .game-card img { height: 13vh; } }
+@media (min-width: 900px) and (min-height: 501px) { .game-card { flex: 0 0 calc(25% - 24px); padding: 12px 8px; } .game-card b { font-size: 26px; line-height: 1.1; } .game-card img { height: 10.5vh; } }
 
 /* Small screens. Keep these last so they win over the rules above. */
 /* Phones held upright: title gets its own line, everything shrinks to fit. */

@@ -34,6 +34,7 @@ SONGS = {
     'steady': dict(start=199.09, speed=69.89, parts=2, fade=1.3, gold=4, even=True),
     'nebuchadnezzar': dict(start=167.84, speed=66.0, parts=2, fade=0.5, gold=4, even=True),
     'i-give-my-all': dict(start=165.84, speed=58.99, parts=2, fade=1.3, gold=4, even=True),
+    'little-light': dict(start=136.11, speed=51.5, parts=2, fade=0.5, gold=4, even=True),
 }
 
 

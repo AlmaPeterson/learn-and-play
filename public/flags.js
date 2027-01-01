@@ -10,7 +10,7 @@ export const flags = {
   victoryGame: true,
   // Shared by every game
   playtime: true, // coins, the firework game and saved minutes
-  beatBonus: true, // a ball bounces on a drum in the firework game, and a pop on the beat is worth more
+  beatBonus: true, // in the Cannon Song, a ball bounces on a drum, and a pop on the beat is worth more
   beatSound: true, // a drum sound as the ball lands (needs beatBonus)
   fastWarnings: true, // a picture at the edge before something fast flies in
   zoomingRocket: true, // a rare, very fast rocket worth many coins

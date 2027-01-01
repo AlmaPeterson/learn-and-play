@@ -23,7 +23,7 @@ async function presses(what, how, times, text) {
   console.log(`✓ ${text}`);
 }
 const fresh = async () => { await b.open(); await newPlayer(b, 'Test'); await b.until(`document.querySelector('.game-card')`, 'the home screen is open'); };
-const card = '.game-card:nth-child(2)'; // Word Match
+const card = '.game-card:nth-child(3)'; // Word Match
 
 try {
   await b.size(1024, 768);

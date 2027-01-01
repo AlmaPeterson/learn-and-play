@@ -11,7 +11,8 @@ const saved = (key) => `JSON.parse(localStorage.getItem('learn-and-play-${key}')
 const wordsLeft = `[...document.querySelectorAll('#left .tile:not(.done)')].map((t) => t.textContent)`;
 const pictureOf = (word) => `#right .tile[aria-label="Picture: ${word}"]`;
 
-const openGame = async (b) => { await b.press('.game-card:last-child'); await b.until(text('Pick what to read'), 'the game asks what to read'); };
+const openCard = (b, name) => b.run(`[...document.querySelectorAll('.game-card')].find((c) => c.textContent.includes('${name}')).click()`);
+const openGame = async (b) => { await openCard(b, 'Level Reading'); await b.until(text('Pick what to read'), 'the game asks what to read'); };
 const head = (b, label) => b.run(`[...document.querySelectorAll('#play header button')].find((el) => el.textContent === '${label}').click()`);
 const pick = (b, label) => b.run(`[...document.querySelectorAll('.page')].find((el) => el.textContent.startsWith('${label}')).click()`);
 const match = (b, word, pic = word) => b.run(`(() => { [...document.querySelectorAll('#left .tile')].find((t) => t.textContent === '${word}').click(); document.querySelector('${pictureOf(pic)}').click(); })()`);
@@ -86,7 +87,7 @@ const parts = {
     await b.until(text('Who is playing?'), 'the player can be changed');
     await newPlayer(b, 'Two');
     assert.equal(await b.run(`localStorage.getItem('learn-and-play-c2-sky')`), null);
-    await b.press('.game-card:nth-child(2)');
+    await openCard(b, 'Word Match');
     assert.equal(await b.run(`document.getElementById('coin-count').textContent`), '0', 'a new player has no coins');
     await b.press('#quit');
     await b.press('#player');
@@ -107,11 +108,11 @@ const parts = {
     await newPlayer(b, 'Three');
     assert.deepEqual(await b.run(`${saved('players')}.map((p) => p.id)`), ['c2', 'c3']);
     // The other games are not disturbed by this one's screens.
-    for (let i = 1; i <= 4; i++) {
-      if (i > 1) await b.press('#quit');
-      await b.press(`.game-card:nth-child(${i})`);
+    for (const [i, name] of ['Letter Pop', 'Alphabet Animals', 'Word Match', 'Special Sounds Spelling'].entries()) {
+      if (i) await b.press('#quit');
+      await openCard(b, name);
       await sleep(250);
-      assert.equal(await b.run(`document.getElementById('reading').hidden && !document.querySelector('#reading-bar, #status .head-button')`), true, `game ${i}`);
+      assert.equal(await b.run(`document.getElementById('reading').hidden && !document.querySelector('#reading-bar, #status .head-button')`), true, name);
     }
     console.log('✓ play: the other games open as before');
   },

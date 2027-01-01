@@ -56,5 +56,5 @@ What the current games taught us. Update this whenever a decision should apply t
    - `finishLevel(won)` counts the level. Call it as soon as the level is passed and saved.
    - `celebrate({ title, text, image, next, earned, won })` shows the message and playtime choice.
    - `message(...)` shows any other message.
-5. Put pictures in `public/art/NAME/`, and a recording of each word in `public/voice/word-NAME.mp3` (`scripts/make_drill_voice.py` records every missing word). Add a flag in `flags.js` and the game to `games/index.js`.
+5. Put pictures in `public/art/NAME/`, and a recording of each word in `public/voice/word-NAME.mp3` (`scripts/make_drill_voice.py` records every missing word). Add a flag in `flags.js` and the game to `games/index.js`, where the easiest games come first.
 6. Test the rules, that every picture exists, and that a round is always fair. Add a decision note.

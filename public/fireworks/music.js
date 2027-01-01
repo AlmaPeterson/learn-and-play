@@ -1,7 +1,6 @@
 // The firework songs, and what each is doing at every moment, so pops can play along. No sound here.
 // The first song, the overture, is written out here and must match scripts/make_song.py: the speed, and the chords
-// of each bar. The others are recordings. Their beats and chords are in beats.js, from scripts/cut_songs.py
-// and scripts/make_little_light.py.
+// of each bar. The others are recordings. Their beats and chords are in beats.js, from scripts/cut_songs.py.
 import { recorded } from './beats.js';
 
 export const BEAT = 60 / 98; // seconds
@@ -26,9 +25,10 @@ export const cannons = new Set([...shots.map((b) => 36 + b), 60, ...shots.map((b
 
 // ---- the songs to pick from ----
 // timeOf(beat) and beatOf(place) go between beats and seconds. parts: chains pop on this many moments in each beat.
-// gold: is it a big beat? cheer: what a pop on a gold beat says. Only the overture has cannons, and a tune to show as stars.
+// gold: is it a big beat? cheer: what a pop on a gold beat says. Only the overture has cannons, a tune to show as stars,
+// and the ball and drum, with more coins for a pop on the beat (the owner's choice, decision 045).
 const overture = {
-  id: 'overture', name: 'Cannon Song', mark: '🎆', file: 'finale', parts: BEAT / PULSE, cheer: 'Cannon!', tuned: true,
+  id: 'overture', name: 'Cannon Song', mark: '🎆', file: 'finale', parts: BEAT / PULSE, cheer: 'Cannon!', tuned: true, drum: true,
   timeOf: (beat) => beat * BEAT, beatOf: (place) => place / BEAT, chordOf: overtureChord, gold: (beat) => cannons.has(beat),
 };
 function recording(id, name, mark, parts) {
@@ -42,7 +42,7 @@ function recording(id, name, mark, parts) {
 }
 export const songs = [overture,
   recording('all-that-i-am', 'All That I Am', '💛', 6), recording('integrity', 'Integrity in Me', '🧭', 4),
-  recording('little-light', 'This Little Light of Mine', '🕯️', 4), recording('battle', 'The Battle Is the Lord’s', '🛡️', 4),
+  recording('little-light', 'This Little Light of Mine', '🕯️', 8), recording('battle', 'The Battle Is the Lord’s', '🛡️', 4),
   recording('keep-me-worthy', 'Keep Me Worthy of Forever', '🌹', 6), recording('steady', 'Steady in the Storm', '⛈️', 4),
   recording('nebuchadnezzar', 'Nebuchadnezzar Falls', '👑', 4), recording('i-give-my-all', 'I Give My All', '🎁', 4)];
 

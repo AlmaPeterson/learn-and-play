@@ -1,12 +1,11 @@
 all-that-i-am.mp3 ("All That I Am"), battle.mp3 ("The Battle Is the Lord's"), keep-me-worthy.mp3 ("Keep Me Worthy of
 Forever"), steady.mp3 ("Steady in the Storm"), nebuchadnezzar.mp3 ("Nebuchadnezzar Falls") and i-give-my-all.mp3
 ("I Give My All"), from Anna Caroleena, and integrity.mp3 ("Integrity in Me", from Andy Gustafson, lyrics by
-Hyrum Keddington) are used with permission. The first and the last were made with AI. The license below is not about them.
+Hyrum Keddington) are used with permission. The first and the last were made with AI. little-light.mp3 ("This Little Light
+of Mine", recorded by Listener Kids) is used with permission too. The license below is not about them.
 
 finale.mp3 is our own arrangement of the end of the 1812 Overture by Pyotr Ilyich Tchaikovsky (1880, public domain).
-little-light.mp3 is our own arrangement of "This Little Light of Mine" (traditional; the tune follows field recordings
-of 1934 and 1939 in the Library of Congress).
-Both were performed with the MuseScore_General SoundFont, used under the MIT license below.
+It was performed with the MuseScore_General SoundFont, used under the MIT license below.
 
 # MuseScore_General.sf2
 ---

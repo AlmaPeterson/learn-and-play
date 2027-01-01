@@ -8,4 +8,13 @@ import spelling from './spelling/game.js';
 import victory from './victory/game.js';
 import words from './words/game.js';
 
-export const games = [flags.lettersGame && letters, flags.wordsGame && words, flags.popGame && pop, flags.spellingGame && spelling, flags.victoryGame && victory, flags.sightGame && sight, flags.readingGame && reading].filter(Boolean);
+// Easiest first: letters, then matching words, then reading, then spelling.
+export const games = [
+  flags.popGame && pop,
+  flags.lettersGame && letters,
+  flags.wordsGame && words,
+  flags.readingGame && reading,
+  flags.spellingGame && spelling,
+  flags.sightGame && sight,
+  flags.victoryGame && victory,
+].filter(Boolean);
