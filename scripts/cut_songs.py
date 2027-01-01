@@ -1,4 +1,4 @@
-"""Cuts the recorded songs to the length of a turn and finds their beats and chords, so the fireworks can follow them.
+"""Cuts the recorded songs, so that they end with a turn, and finds their beats and chords, so the fireworks can follow them.
 
 Writes public/fireworks/audio/ID.mp3 and public/fireworks/beats.js. The songs were made with AI for this app; the
 full recordings are not kept here.
@@ -26,15 +26,16 @@ LOUD = -11.2  # LUFS, the same as finale.mp3
 # pause: (from, until, beats): in a long pause nothing can be measured, so the beats are spread evenly.
 # even: this song never speeds up or slows down, so one speed is fitted to all its drums together.
 # slower: (from, speed): an even song that ends a little slower.
+# full: the whole song is kept, up to the same end. A turn of a minute still plays only what comes after start.
 SONGS = {
     'all-that-i-am': dict(start=182.42, speed=54.8, parts=3, fade=1.3, gold=4),
     'integrity': dict(start=190.88, speed=69.8, parts=2, fade=0.3, gold=4, pause=(242.47, 248.21, 7)),
-    'battle': dict(start=254.61, speed=58.91, parts=2, fade=0.5, gold=4, even=True, slower=(301.47, 57.33)),
-    'keep-me-worthy': dict(start=230.97, speed=50.18, parts=3, fade=0.5, gold=4, even=True),
-    'steady': dict(start=199.09, speed=69.89, parts=2, fade=1.3, gold=4, even=True),
-    'nebuchadnezzar': dict(start=167.84, speed=66.0, parts=2, fade=0.5, gold=4, even=True),
-    'i-give-my-all': dict(start=165.84, speed=58.99, parts=2, fade=1.3, gold=4, even=True),
-    'little-light': dict(start=136.11, speed=51.5, parts=2, fade=0.5, gold=4, even=True),
+    'battle': dict(start=254.61, speed=58.91, parts=2, fade=0.5, gold=4, even=True, slower=(301.47, 57.33), full=True),
+    'keep-me-worthy': dict(start=230.97, speed=50.18, parts=3, fade=0.5, gold=4, even=True, full=True),
+    'steady': dict(start=199.09, speed=69.89, parts=2, fade=1.3, gold=4, even=True, full=True),
+    'nebuchadnezzar': dict(start=167.84, speed=66.0, parts=2, fade=0.5, gold=4, even=True, full=True),
+    'i-give-my-all': dict(start=165.84, speed=58.99, parts=2, fade=1.3, gold=4, even=True, full=True),
+    'little-light': dict(start=136.11, speed=51.5, parts=2, fade=0.5, gold=4, even=True, full=True),
 }
 
 
@@ -56,6 +57,33 @@ def steady(y, begin, first, until, speed, parts):
     at = np.interp(np.arange(np.ceil(count[0]), count[-1]), count, places)
     near = int(np.argmin(abs(at - first)))
     return [b for b in at[near::parts] if b < until]
+
+
+def before(y, beats, speed, parts):
+    """The beats from the beginning of the song up to the ones already found. They may drift a little, so they are followed
+    backwards, a few seconds at a time. Where nothing can be heard, the speed stays the same."""
+    drums = librosa.effects.percussive(y, margin=2.0)
+    level = librosa.power_to_db(librosa.feature.melspectrogram(y=drums, sr=RATE, hop_length=HOP, n_fft=1024, n_mels=60, fmax=8000), top_db=60)
+    hits = np.pad(np.maximum(0, level[:, 4:] - level[:, :-4]), ((0, 0), (2, 2))).mean(0)
+    t, gap = np.arange(len(hits)) * HOP / RATE, 60 / speed
+    late, step = np.arange(-1.2, 1.201, 0.01), 4  # seconds off the even beat, and between places that are measured
+    places = np.arange(beats[0], 0, -step)
+    near = lambda c: beats[0] + np.arange(np.ceil((c - 8 - beats[0]) / gap * parts), (c + 8 - beats[0]) / gap * parts) * gap / parts
+    fits = np.array([np.interp(near(c)[:, None] + late, t, hits, left=0, right=0).mean(0) for c in places]) / hits.mean()
+    best, came = np.where(abs(late) < 0.011, 0.0, -1e9), []
+    for fit in fits:
+        moves = np.stack([np.roll(best, m) - 0.25 * abs(m) for m in range(-3, 4)])
+        for m in range(-3, 4):  # nothing comes around from the other side
+            if m: moves[m + 3, slice(0, m) if m > 0 else slice(m, None)] = -1e9
+        came.append(moves.argmax(0) - 3)
+        best = moves.max(0) + fit
+    at, offs = int(best.argmax()), []
+    for back in reversed(came):
+        offs.append(late[at])
+        at -= back[at]
+    even = beats[0] - gap * np.arange(int(beats[0] / gap), 0, -1)
+    found = even + np.interp(even, places[::-1], offs)
+    return [float(b) for b in found if 0 <= b < beats[0] - gap / 2]
 
 
 def one_speed(y, begin, first, until, speed, parts, slower=None):
@@ -88,16 +116,18 @@ def chords(y, begin, beats, end):
     return found
 
 
-def cut(file, name, start, fade):
-    trim = ['-ss', str(start), '-t', str(LENGTH), '-i', str(file)]
+def cut(file, name, start, fade, full):
+    trim = ['-ss', str(start), '-t', str(LENGTH), '-i', str(file)]  # how loud it is, is measured here
     heard = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', *trim, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True, check=True).stderr
     louder = LOUD - float(re.findall(r'I:\s+(-[\d.]+) LUFS', heard)[-1])
-    change = f'volume={louder}dB,alimiter=limit=0.95:level=false,afade=t=in:d=0.02,afade=t=out:st={LENGTH - fade}:d={fade}'
+    length = start + LENGTH if full else LENGTH
+    if full: trim = ['-t', str(length), '-i', str(file)]
+    change = f'volume={louder}dB,alimiter=limit=0.95:level=false,afade=t=in:d=0.02,afade=t=out:st={length - fade}:d={fade}'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *trim, '-vn', '-map_metadata', '-1', '-af', change, '-ac', '2', '-ar', '44100', '-b:a', '128k',
                     str(PUBLIC / f'audio/{name}.mp3')], check=True)
 
 
-def prepare(folder, name, start, speed, parts, fade, gold, pause=None, even=False, slower=None):
+def prepare(folder, name, start, speed, parts, fade, gold, pause=None, even=False, slower=None, full=False):
     file = next(f for f in sorted(folder.iterdir()) if f.stem == name)
     begin, end = start - 8, start + LENGTH
     y = sound(file, begin, LENGTH + 12)
@@ -111,7 +141,11 @@ def prepare(folder, name, start, speed, parts, fade, gold, pause=None, even=Fals
     if pause:
         a, b, n = pause
         beats += list(np.linspace(a, b, n + 1))[:-1] + steady(y, begin, b, end, speed, parts)
-    cut(file, name, start, fade)
+    cut(file, name, start, fade, full)
+    if full:
+        y, begin = sound(file, 0, end + 4), 0
+        beats = before(y, beats, speed, parts) + list(beats)
+        start = 0
     return name, dict(beats=[round(float(b - start), 3) for b in beats], chords=chords(y, begin, beats, end), gold=gold)
 
 

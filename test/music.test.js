@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { BEAT, beatAt, beatNow, beatRules, cannons, chordAt, lines, nextBeat, noteFor, notesAt, songNow, songs, tune, useSong, waitForPulse, windowLight } from '../public/fireworks/music.js';
+import { lastPart } from '../public/fireworks/part.js';
 
 const at = (beat) => (beat + 0.01) * BEAT;
 
@@ -107,13 +108,14 @@ test('gold beats match the cannons in the recording', () => {
   assert.deepEqual([...cannons], [...shots.map((b) => 36 + b), 60, ...shots.map((b) => 80 + b)]);
 });
 
-const LENGTH = 66.87; // seconds of each recording
+const TURN = 66.87; // seconds of music in a turn of one minute
 for (const song of songs.slice(1)) test(`everything follows the beat of ${song.name}`, (t) => {
   t.after(() => useSong(null));
   useSong(song.id);
-  assert.ok(existsSync(new URL(`../public/fireworks/audio/${song.file}.mp3`, import.meta.url)));
+  const LENGTH = statSync(new URL(`../public/fireworks/audio/${song.file}.mp3`, import.meta.url)).size / 16000; // seconds
+  assert.ok(LENGTH > TURN - 0.1);
   const count = Math.floor(song.beatOf(LENGTH)) + 1;
-  assert.ok(song.timeOf(0) >= 0 && song.timeOf(0) < 0.1);
+  assert.ok(song.timeOf(0) >= 0 && song.timeOf(0) < 1.25);
   let gold = 0;
   for (let beat = 0; beat < count; beat++) {
     const at = song.timeOf(beat), gap = song.timeOf(beat + 1) - at;
@@ -145,6 +147,22 @@ for (const song of songs.slice(1)) test(`everything follows the beat of ${song.n
   }
   const once = Array.from({ length: count }, (_, i) => i);
   assert.deepEqual(heard.slice(0, count * 2), [...once, ...once]);
+});
+
+test('only the end of a long song is taken out of its file', () => {
+  const file = (name) => { const b = readFileSync(new URL(`../public/fireworks/audio/${name}.mp3`, import.meta.url)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); };
+  for (const { file: name } of songs) {
+    const whole = file(name), all = whole.byteLength / 16000;
+    for (const minutes of [1, 2, 3]) {
+      const seconds = TURN + (minutes - 1) * 60, { data, from } = lastPart(whole, seconds), got = data.byteLength / 16000;
+      if (all < seconds + 1) { assert.equal(data, whole); assert.equal(from, 0); continue; }
+      assert.ok(got >= seconds && got < seconds + 0.2, `${name}: ${got}`); // never more memory than the turn needs
+      assert.ok(Math.abs(from + got - all) < 0.06, `${name}: ends at ${from + got} of ${all}`);
+      assert.deepEqual([...new Uint8Array(data, 0, 2)], [0xff, 0xfb]);
+    }
+  }
+  const other = new ArrayBuffer(100); // not music: left as it is
+  assert.deepEqual(lastPart(other, 60), { data: other, from: 0 });
 });
 
 test('only the Cannon Song has the ball and drum', () => {

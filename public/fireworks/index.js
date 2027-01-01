@@ -131,8 +131,8 @@ function flyCoin(tile) {
 // back: where to go after playing. music: start the song behind the message.
 export function offerPlaytime({ title, text, image, earned, music, back, later }) {
   prepareShow();
-  loadSong();
-  if (music) startSong({ delay: 1.6, loop: true }); // after the trumpets
+  loadSong(sky.minutes);
+  if (music) startSong({ delay: 1.6, loop: true, minutes: sky.minutes }); // after the trumpets
   showOverlay({
     title,
     image,
@@ -149,7 +149,7 @@ export function openShop(back = null) {
   app.at('shop', back);
   stopSong();
   prepareShow();
-  loadSong();
+  loadSong(sky.minutes);
   showScreen('shop');
   $('shop-result').textContent = '';
   $('shop-play').textContent = `Play fireworks: ${minutesText(sky.minutes)}`;
@@ -175,7 +175,7 @@ function drawSongs() {
       stopSong();
       useSong(id);
       write(SONG, id);
-      startSong({ loop: true });
+      startSong({ loop: true, minutes: sky.minutes });
       drawSongs();
       $(`song-${id}`).focus({ preventScroll: true });
     });

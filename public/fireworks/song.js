@@ -1,11 +1,14 @@
 // Plays the firework song that was picked (see music.js), and the firework sounds, made in code.
 import { getAudio } from '../core/feedback.js';
 import { nextBeat, noteFor, songNow, waitForPulse } from './music.js';
+import { lastPart } from './part.js';
 
 const SONG_VOLUME = 0.18; // about half as loud to the ear as the 0.55 it was at first
-let recording = null; // promise of the decoded song. Only one is kept, because each takes about 24 MB of memory.
-let recorded = null; // the file it is from
-let song = null; // { out, source, audio, from, skipped, length } once playing
+const TURN = 66.87; // seconds of music in a turn of one minute, with the finale
+const MOST = 3; // minutes of a song to hold at once. Each takes about 24 MB of memory. Longer turns repeat them
+let recording = null; // promise of { buffer, from }: the decoded song, or its end, and how far into the song that begins
+let recorded = null; // which song and how many minutes. Only one is kept
+let song = null; // { out, source, audio, from, skipped, length, starts } once playing. starts: where in the song the recording begins
 let wanted = 0; // changes when the song is stopped, so a late download does not start it
 let noise = null;
 
@@ -31,47 +34,54 @@ function note(audio, out, key, from, length, wave, volume) {
   tone.stop(from + length + 0.02);
 }
 
-export function loadSong() {
+// minutes: how long the turn will be.
+export function loadSong(minutes = 1) {
   const audio = getAudio();
   if (!audio) return Promise.resolve(null);
   const { file } = songNow();
-  if (recorded === file && recording) return recording;
-  recorded = file;
+  const most = Math.min(MOST, Math.max(1, minutes));
+  const wants = `${file} ${most}`;
+  if (recorded === wants && recording) return recording;
+  recorded = wants;
   recording = fetch(new URL(`audio/${file}.mp3`, import.meta.url))
     .then((response) => { if (!response.ok) throw new Error('no song'); return response.arrayBuffer(); })
     // Older iPads only support the callback form of decodeAudioData.
-    .then((data) => new Promise((resolve, reject) => { audio.decodeAudioData(data, resolve, reject); }))
-    .catch(() => { if (recorded === file) recording = null; return null; }); // play on without it, and try again next time
+    .then((whole) => lastPart(whole, TURN + (most - 1) * 60))
+    .then(({ data, from }) => new Promise((resolve, reject) => { audio.decodeAudioData(data, (buffer) => resolve({ buffer, from }), reject); }))
+    .catch(() => { if (recorded === wants) recording = null; return null; }); // play on without it, and try again next time
   return recording;
 }
 
-// The last chord lands with the finale. For longer turns the song repeats, starting partway in
-// so that it still ends on time. played: seconds of the turn that are already over.
+// The last chord lands with the finale: the music starts partway into the song, so that it ends on time. A song that is
+// shorter than the turn repeats. loop: it goes on until it is stopped. played: seconds of the turn that are already over.
 export async function startSong({ delay = 0, loop = false, minutes = 1, played = 0 } = {}) {
   stopSong();
   const mine = wanted;
   const audio = getAudio();
   const asked = audio?.currentTime;
-  const buffer = await loadSong();
-  if (!buffer || mine !== wanted) return;
+  const loaded = await loadSong(minutes);
+  if (!loaded || mine !== wanted) return;
+  const { buffer, from: starts } = loaded;
   const source = audio.createBufferSource();
   const out = audio.createGain();
   source.buffer = buffer;
-  const length = buffer.duration + (minutes - 1) * 60 - played;
-  source.loop = loop || minutes > 1;
-  out.gain.value = SONG_VOLUME;
+  const length = TURN + (minutes - 1) * 60 - played;
+  source.loop = loop || length > buffer.duration;
   source.connect(out).connect(audio.destination);
   const from = Math.max(audio.currentTime, asked + delay);
-  const skipped = (buffer.duration - (length % buffer.duration)) % buffer.duration; // also right when partly played
+  const skipped = loop ? 0 : (buffer.duration - (length % buffer.duration)) % buffer.duration; // also right when partly played
+  // Starting in the middle of a song is softer.
+  out.gain.setValueAtTime(starts || skipped > 0.1 ? 0 : SONG_VOLUME, from);
+  out.gain.linearRampToValueAtTime(SONG_VOLUME, from + 0.5);
   source.start(from, skipped);
   if (!loop) source.stop(from + length);
-  song = { out, source, audio, from, skipped, length: buffer.duration };
+  song = { out, source, audio, from, skipped, length: buffer.duration, starts };
 }
 
 // How many seconds into the recording we are, or null if it is not playing.
 function songPlace() {
   if (!song || song.audio.currentTime < song.from) return null;
-  return (song.skipped + song.audio.currentTime - song.from) % song.length;
+  return song.starts + ((song.skipped + song.audio.currentTime - song.from) % song.length);
 }
 
 // Seconds until an explosion should happen, to be in time with the song. Without the song, just the usual wait.
