@@ -10,6 +10,7 @@ import { findPage } from './levels.js';
 import { drawReport } from './report.js';
 import { answer, finishRound, newStar, restore, roundDone, rules, shuffle, starsOf, startPage, wordsForMinute } from './rules.js';
 import { showLevels } from './screens.js';
+import { art, sounded } from './words.js';
 
 const SAVE = 'reading', PAGE = 'reading-page'; // PAGE: what is being played, or empty while picking
 let app = null;
@@ -73,12 +74,12 @@ function drawRound() {
   say('Tap or drag a word to its picture');
   drawStars();
   drawBoard({
-    left: { items: shuffle(words), decorate: (tile, word) => { tile.textContent = word; } },
+    left: { items: shuffle(words), decorate: (tile, word) => { tile.textContent = word; tile.style.setProperty('--letters', word.length); } },
     right: {
       items: shuffle(words),
       decorate: (tile, word) => {
         tile.setAttribute('aria-label', `Picture: ${word}`);
-        tile.append(picture(`art/reading/${word}.svg`));
+        tile.append(picture(`art/${art[word] || `reading/${word}`}.svg`));
       },
     },
     connect,
@@ -113,7 +114,7 @@ function connect(left, right) {
   if (roundDone(progress)) timer = setTimeout(endRound, star ? 2000 : 1300);
 }
 
-// Sounds the word out and lights up each sound. Then, as the whole word is said, it fills with light
+// Sounds the word out and lights up each sound (a word like cake is only said, because its letters do not sound alone). Then, as the whole word is said, it fills with light
 // from the first letter to the last, like reading it. Nothing can be pressed until it is done.
 function listen(word, tile) {
   listening = { word, tile, from: performance.now() };
@@ -121,7 +122,8 @@ function listen(word, tile) {
   $('play').classList.add('listening'); // older iPads do not know inert
   endDrag(); // another finger may be dragging
   const whole = make('span', 'sounds');
-  const parts = soundParts(word).map((letters) => { const part = make('span'); part.textContent = letters; return part; });
+  const alone = sounded.includes(word);
+  const parts = (alone ? soundParts(word) : [word]).map((letters) => { const part = make('span'); part.textContent = letters; return part; });
   whole.append(...parts);
   tile.replaceChildren(whole);
   tile.classList.add('heard');
@@ -131,7 +133,7 @@ function listen(word, tile) {
   };
   const longest = setTimeout(stop, 10000); // never stuck, even if a recording does not load
   timer = longest;
-  soundOut(word, 0.5, light).then((seconds) => {
+  soundOut(word, 0.5, light, alone ? undefined : []).then((seconds) => {
     if (seconds === null || timer !== longest) return;
     clearTimeout(longest);
     timer = setTimeout(stop, seconds * 1000);

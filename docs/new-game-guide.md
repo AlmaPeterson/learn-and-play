@@ -31,11 +31,12 @@ What the current games taught us. Update this whenever a decision should apply t
 - Say words out loud, so children link the sound, spelling and picture. Tapping a picture says its word.
 - One voice everywhere: a low male voice (Kokoro "Michael"), to go with the letter sounds. Check each word with an English speech recognizer: some voices mumble single words.
 - The owner picks voices by ear.
+- A word that cannot be pictured gets a short sentence with a line where the word belongs (`words/drill-pages.txt`).
 
 **Rewards (the app does these)**
 - Only two fingers count at once in the fireworks.
 - Coins for right answers, confetti and a ta-da for each level, and a minute of playtime every 3 levels in any game.
-- Finishing the whole game adds an extra minute.
+- Finishing the whole game adds an extra minute, and something to remember: a show made of what the child learned (a letter party, a trip to space). Save the win before the show, and let it be seen again.
 - Levels should take about as long as in the other games (6 to 10 matches), so playtime is fair. A much longer level can earn its own minute (`minuteEachLevel: true`).
 - A game without levels can earn by right answers instead (Level Reading: 5 words fill a star, 5 stars earn a minute).
 
@@ -55,5 +56,5 @@ What the current games taught us. Update this whenever a decision should apply t
    - `finishLevel(won)` counts the level. Call it as soon as the level is passed and saved.
    - `celebrate({ title, text, image, next, earned, won })` shows the message and playtime choice.
    - `message(...)` shows any other message.
-5. Put pictures in `public/art/NAME/`, and a recording of each word in `public/voice/word-NAME.mp3` (`scripts/make_sight_voice.py` shows how they are made). Add a flag in `flags.js` and the game to `games/index.js`.
+5. Put pictures in `public/art/NAME/`, and a recording of each word in `public/voice/word-NAME.mp3` (`scripts/make_drill_voice.py` records every missing word). Add a flag in `flags.js` and the game to `games/index.js`.
 6. Test the rules, that every picture exists, and that a round is always fair. Add a decision note.

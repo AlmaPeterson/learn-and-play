@@ -1,0 +1,2768 @@
+# The words of the Victory Drill Book pages, in the order of the book, for Level Reading and Victory Spelling.
+# The word lists are used at the owner's request. The sentences are our own. Names and words that do not suit small children are left out.
+# ## level | page in the book | title
+# word | pic | what the picture shows
+# word | say | a sentence with the word in it once
+# A fourth part names a picture that has another name. "extra" words are our own, added for Level Reading because few words of that page can be pictured.
+
+## 1 | 1 | Short a
+at | say | Meet me at the park.
+sat | say | The cat sat in the sun.
+mat | pic | a doormat in front of a door
+rat | pic | a gray rat with a long tail
+an | say | I ate an orange.
+fan | pic | an electric fan
+van | pic | a van
+ran | say | The dog ran to the gate.
+man | pic | a man with a beard
+am | say | I am happy today.
+jam | pic | a jar of strawberry jam
+ham | pic | a baked ham
+ad | say | We saw an ad for a toy.
+sad | pic | a crying face
+mad | pic | an angry red face
+pad | pic | a drawing pad with a sun, a house and a crayon
+dad | pic | a father holding his child's hand
+lap | pic | a kitten on a sitting person's lap
+tap | pic | a finger tapping a drum, with tap marks
+zap | say | The robot can zap the wall with light.
+map | pic | a folded map with a red X
+sap | say | Sticky sap drips from the tree.
+bag | pic | a paper shopping bag
+tag | pic | a price tag on a string
+sag | say | The old bed began to sag.
+wag | pic | a dog wagging its tail
+lag | say | Hurry up and do not lag behind.
+fat | say | The fat cat naps all day.
+nap | pic | a child asleep in a bed
+rap | say | I heard a rap on the door.
+pat | say | You may pat the puppy.
+pass | say | Please pass the salt.
+pan | pic | a frying pan
+bat | pic | a baseball bat
+add | say | I can add two and two.
+gas | pic | a gas pump
+
+## 1 | 2 | Short o
+bog | say | The frog lives in a wet bog.
+hog | pic | a big hairy pig with tusks
+log | pic | a log
+jog | pic | a person jogging
+dog | pic | a dog
+God | say | God made the sun and the stars.
+pod | pic | a pea pod with peas in it
+odd | say | A green dog would look odd.
+nod | pic | a face with arrows going up and down
+dot | pic | one big red dot
+rot | say | Old apples rot on the ground.
+hot | pic | a red, sweating face
+pot | pic | a cooking pot with a lid
+got | say | I got a new kite.
+not | say | A rock is not soft.
+pop | pic | a balloon popping
+sop | say | I sop up the soup with bread.
+cop | pic | a police officer
+hop | pic | a rabbit hopping
+mop | pic | a mop and a bucket
+doll | pic | a doll in a dress
+sob | pic | a face crying a river of tears
+job | say | My job is to feed the fish.
+rob | say | It is wrong to rob a bank.
+mom | pic | a mother holding her child's hand
+top | pic | a spinning toy top
+fog | pic | houses hidden in gray fog
+lot | say | We laugh a lot at home.
+moss | pic | a stone covered with soft green moss
+boss | say | Her boss thanked her for working hard.
+toss | say | Can you toss the ball to me?
+loss | say | The team was brave after the loss.
+
+## 1 | 4 | Short i
+it | say | I found a shell and kept it.
+mitt | pic | an oven mitt
+fit | say | These shoes fit my feet.
+sit | pic | a person sitting on a chair
+lit | say | Dad lit the candles on my cake.
+nip | say | The puppy gave my sock a nip.
+zip | pic | a zipper, half open
+rip | pic | a paper ripped in two
+sip | pic | a child drinking through a straw
+lip | pic | lips, with an arrow to one
+sin | say | We say sorry for our sin.
+win | pic | a gold trophy
+pin | pic | a red pushpin
+fin | pic | a shark's fin above the water
+rib | say | I felt a rib under my skin.
+fib | say | I told the truth, not a fib.
+bib | pic | a baby's bib
+mill | pic | a windmill on a hill
+hill | pic | a green hill with a path
+will | say | The sun will come up soon.
+him | say | My brother fell, so I helped him.
+big | pic | a big elephant next to a tiny mouse
+wig | pic | a curly wig on a stand
+pig | pic | a pink pig
+dig | pic | a shovel digging up dirt
+fig | pic | a purple fig, and one cut in half
+lid | pic | the lid of a pot
+kid | pic | a child
+miss | say | I miss my grandma when she goes home.
+pill | pic | a round white pill
+pit | say | A peach has a pit inside.
+hit | pic | a bat hitting a ball
+hip | say | She put one hand on her hip.
+fill | say | Please fill my glass with water.
+bin | pic | a trash bin
+dip | pic | a chip dipping into a bowl
+tip | say | The tip of the pencil is sharp.
+did | say | We did our best today.
+
+## 1 | 6 | Short u
+mug | pic | a mug of hot cocoa
+lug | say | I had to lug the heavy bag home.
+hug | pic | two people hugging
+bug | pic | a ladybug
+tug | pic | two people pulling on a rope
+bud | pic | a flower that has not opened yet
+mud | pic | a boot splashing in brown mud
+sum | say | The sum of one and one is two.
+hum | pic | a face humming, with music notes
+gum | pic | a pack of gum, and a face blowing a bubble
+bus | pic | a school bus
+fuss | say | The baby made a fuss at bedtime.
+run | pic | a girl running fast
+sun | pic | a yellow sun
+gun | pic | a green toy water gun
+bun | pic | a round bread bun
+hut | pic | a small hut with a straw roof
+but | say | I am small, but I am strong.
+mutt | say | Our mutt is a very good dog.
+hull | say | The hull of the boat is red.
+hub | say | The hub is in the middle of the wheel.
+dull | say | This dull knife will not cut bread.
+dug | say | The dog dug a hole.
+dud | say | The toy was a dud and never worked.
+fun | say | Going down the slide is fun.
+fuzz | say | A peach has soft fuzz on it.
+sub | pic | a yellow submarine under water
+pup | pic | a puppy's face
+buzz | pic | a buzzing bee
+puff | say | One puff of wind moved the feather.
+rug | pic | a striped rug with a fringe
+tub | pic | a bathtub with bubbles
+gull | pic | a white and gray seagull
+huff | say | I huff and puff up the stairs.
+nut | pic | peanuts
+
+## 1 | 8 | Short e
+men | pic | two men side by side
+hen | pic | a hen
+ten | pic | the number 10 with ten dots
+den | say | The bear sleeps in a den.
+fed | say | I fed the ducks some corn.
+red | pic | a splash of red paint
+net | pic | a butterfly net
+set | say | Please help me set the table.
+pet | pic | a hand petting a cat
+wet | pic | a child dripping wet in the rain
+jet | pic | a jet plane
+tell | say | Will you tell me a story?
+bell | pic | a gold bell
+well | pic | a wishing well with a bucket
+fell | pic | someone who slipped on a banana peel
+sell | say | They sell lemonade for a dime.
+mess | say | We cleaned up the mess together.
+yes | pic | a green check mark and a thumbs up
+less | say | Three is less than five.
+web | pic | a spider's web
+let | say | Mom let me stir the soup.
+led | say | The guide led us to the cave.
+beg | pic | a dog begging for a bone
+bed | pic | a bed
+bet | say | I bet you can jump over that.
+egg | pic | an egg
+yell | pic | a face yelling
+peg | say | Hang your coat on the peg.
+leg | pic | a leg
+pen | pic | a pen
+
+## 1 | 10 | c, k
+cut | pic | scissors cutting paper
+can | pic | a tin can
+kid | pic | a child
+cuff | say | There is a button on my shirt cuff.
+cab | pic | a yellow taxi with a sign on top
+cub | pic | a small bear next to its big mother
+cat | pic | a cat
+cud | say | The cow chews its cud.
+cup | pic | a plain cup with no handle
+kiss | say | Mom gave me a kiss good night.
+cot | pic | a folding camp bed
+kit | pic | a first aid kit
+cod | pic | a big gray fish
+cob | pic | corn on the cob
+cop | pic | a police officer
+cap | pic | a baseball cap
+kin | say | All my kin came to the party.
+
+## 1 | 11 | ck, qu
+rack | pic | a coat rack with coats and a hat
+rock | pic | a big gray rock
+lick | pic | a tongue licking an ice cream cone
+lock | pic | a gold lock
+back | pic | a child seen from behind, with an arrow to the back
+tuck | say | Will you tuck me in tonight?
+quit | say | Keep trying and never quit.
+dock | pic | a wooden dock on a lake, with a boat
+lack | say | Plants die if they lack water.
+quill | pic | a feather pen with ink
+deck | pic | a deck of cards
+kick | pic | a foot kicking a ball
+quiz | pic | a school paper with check marks and A+
+wick | say | The candle has a short wick.
+sock | pic | a striped sock
+quick | pic | a cheetah running fast
+duck | pic | a duck
+tick | say | I hear the clock tick.
+tack | pic | a thumbtack stuck in a note
+quack | pic | a duck with its bill open, quacking
+buck | pic | a male deer with antlers
+sick | pic | a sick face with a thermometer
+luck | say | Good luck on your spelling test!
+mock | say | It is not kind to mock others.
+pack | pic | a backpack
+sack | pic | a brown cloth sack tied with string
+neck | pic | a giraffe, with an arrow to its long neck
+muck | say | My boots got stuck in the muck.
+
+## 1 | 13 | sh, th, ch, wh
+this | say | Is this your hat?
+whip | pic | a long whip
+chum | say | My best chum lives next door.
+rush | say | Take your time and do not rush.
+that | say | Look at that tall tower!
+hush | pic | a face with a finger on its lips
+whiff | say | I got a whiff of fresh bread.
+chin | pic | a face, with an arrow to the chin
+ship | pic | a big ship at sea
+chick | pic | a yellow chick
+with | say | Come and play with me.
+chill | say | Put the juice in the fridge to chill.
+when | say | We sing when we are happy.
+gush | say | Water began to gush from the pipe.
+moth | pic | a brown moth by a lamp
+chap | say | The cold wind can chap your lips.
+cash | pic | paper money
+whim | say | We went to the zoo on a whim.
+then | say | Brush your teeth and then go to bed.
+such | say | You are such a good friend.
+rash | say | The itchy plant gave me a rash.
+fish | pic | an orange fish
+chop | pic | a knife chopping a carrot
+wham | say | The door shut with a loud wham!
+mash | say | We mash the potatoes with a fork.
+thick | pic | a thick book, with arrows
+wish | pic | a child blowing out birthday candles
+chat | say | Grandpa and I had a nice chat.
+dish | pic | a blue dish
+path | pic | a path through the woods
+shack | pic | a small old shack made of boards
+check | say | Please check if the door is locked.
+lash | say | A tiny lash fell from my eye.
+mush | say | The wet cereal turned to mush.
+thin | pic | a thin book, with arrows
+rich | say | The rich man gave food to everyone.
+bath | pic | a child in a bubble bath
+gash | say | The sharp rock left a gash in the tire.
+which | say | I wonder which shoe is mine.
+dash | say | We had to dash out of the rain.
+much | say | Thank you so much!
+sash | say | She tied a blue sash around her dress.
+them | say | I saw two birds and fed them.
+whack | say | Give the ball a good whack!
+ash | say | The fire left gray ash behind.
+duck | pic | a duck
+shock | say | The loud pop gave me a shock.
+
+## 1 | 15 | Blends with l and s
+flip | say | Watch me flip the pancake.
+snip | say | I snip the paper with scissors.
+snap | pic | fingers snapping, with snap marks
+flap | say | Birds flap their wings to fly.
+flag | pic | a red flag on a pole
+flash | say | I saw a flash of lightning.
+smash | say | The waves smash against the rocks.
+smack | say | The ball hit the wall with a smack.
+black | pic | a splash of black paint
+block | pic | a toy block with a letter
+clock | pic | a clock
+click | say | The belt closed with a click.
+slick | say | The icy road was very slick.
+slit | say | Light came in through a slit.
+spit | say | I spit out the seed.
+spin | pic | an ice skater spinning
+skin | pic | a hand and arm, with an arrow to the skin
+skip | pic | a child skipping with a rope
+clip | pic | a metal paper clip
+clap | pic | two hands clapping
+snack | pic | popcorn and a cookie
+glad | say | I am so glad you came!
+flock | pic | a flock of birds flying together
+pluck | say | I like to pluck the guitar strings.
+smell | pic | a nose smelling a flower
+stick | pic | a stick from a tree
+bled | say | My knee bled, but it is better now.
+swell | say | A bee sting can make your hand swell.
+slip | pic | someone slipping on a wet floor
+plot | say | The plot of this book is exciting.
+swim | pic | someone swimming
+scat | say | We told the raccoon to scat!
+plum | pic | a purple plum with a leaf
+spill | pic | a carton of juice tipped over
+glum | say | He was glum until his friend came.
+stop | pic | a red stop sign with a hand on it
+slat | say | One slat of the fence is loose.
+stem | pic | a flower, with an arrow to its green stem
+club | say | We made a club in the tree house.
+stub | say | Be careful not to stub your toe.
+snag | say | My sweater caught on a snag.
+sled | pic | a wooden sled on snow
+skull | say | Your skull keeps your brain safe.
+slap | say | The fish gave the water a slap.
+slack | say | There is some slack in the rope.
+
+## 1 | 16 | Blends with r
+trip | pic | someone tripping over a rock
+grip | say | Keep a good grip on the swing.
+drip | pic | a dripping faucet
+dress | pic | a pretty dress
+press | pic | a finger pressing a big red button
+trick | say | My dog can do a trick.
+trim | say | Dad will trim the bush today.
+brim | say | The brim of my hat keeps sun away.
+brush | pic | a hairbrush
+crush | say | I crush the cans before we recycle them.
+frill | say | Her dress has a white frill.
+grill | pic | a barbecue grill with smoke
+drill | pic | a power drill
+drab | say | We painted the drab wall bright yellow.
+drop | pic | a drop of water
+drum | pic | a drum with sticks
+drag | say | I had to drag the heavy box.
+brag | say | She won, but she did not brag.
+trap | pic | a mouse trap with cheese
+fresh | say | This bread is warm and fresh.
+crab | pic | a red crab
+crack | pic | an egg with a crack in it
+crash | say | The blocks fell with a crash.
+truck | pic | a truck
+grin | pic | a face with a big grin
+frog | pic | a green frog
+trot | say | The horse began to trot.
+
+## 2 | 18 | Long a, silent e
+lake | pic | a blue lake with trees around it
+fade | say | Blue jeans fade in the sun.
+make | say | Let us make a card for Mom.
+cape | pic | a red cape
+rate | say | We walked at a slow rate.
+late | say | Hurry, or we will be late!
+ate | say | The caterpillar ate the whole leaf.
+slate | say | He wrote with chalk on a slate.
+trade | say | I will trade my apple for your pear.
+drape | say | Drape the blanket over the chair.
+stale | say | The old crackers taste stale.
+plane | pic | an airplane in the sky
+pave | say | Workers will pave the bumpy road.
+same | say | The twins wear the same hat.
+daze | say | I woke up in a sleepy daze.
+came | say | My cousins came to visit.
+brave | say | Be brave and try again.
+whale | pic | a blue whale
+sane | say | A sane person does not wrestle bears.
+mate | say | The swan swims with its mate.
+quake | say | The ground shook in the quake.
+cane | pic | a wooden walking cane
+fake | say | The fake spider did not scare me.
+shame | say | It is a shame to waste food.
+safe | say | A seat belt keeps you safe.
+skate | pic | an ice skate
+name | say | What is your name?
+tape | pic | a roll of sticky tape
+pane | say | The ball broke a window pane.
+bake | say | We bake bread on Saturday.
+shave | pic | a man shaving his foamy chin
+male | say | A rooster is a male chicken.
+gate | pic | a garden gate in a fence
+game | say | This is my favorite game.
+cake | pic | a birthday cake
+plate | pic | a round plate
+sake | say | Please be careful for my sake.
+fate | say | It was their fate to be friends.
+blaze | say | Firefighters put out the blaze.
+rake | pic | a garden rake
+wave | pic | a big ocean wave
+snake | pic | a green snake
+take | say | You may take two cookies.
+sale | say | The toys are on sale today.
+blade | say | I found a blade of grass.
+date | say | Write the date at the top.
+blame | say | Do not blame the dog for that.
+mane | pic | a lion, with an arrow to its mane
+vale | say | A river runs through the green vale.
+made | say | I made this picture for you.
+case | say | Put your glasses in the case.
+chase | say | Kittens like to chase string.
+flake | say | A flake of snow landed on me.
+haze | say | The hills were hidden in the haze.
+spade | say | Grandpa digs with a spade.
+cave | pic | a dark cave in a hill
+gaze | say | I love to gaze at the moon.
+ape | pic | a gorilla
+lame | say | The lame horse is getting better.
+race | say | The turtle won the race.
+state | say | Which state do you live in?
+base | say | He ran to first base.
+shake | say | We shake hands when we meet.
+crate | pic | a wooden crate
+
+## 2 | 19 | Long i, silent e
+pine | pic | a pine tree with pine cones
+like | say | I like to read with you.
+shine | say | The stars shine at night.
+bite | say | Take a bite of this apple.
+mile | say | We walked one mile to school.
+pike | say | A pike is a long, fast fish.
+hike | pic | a child with a backpack walking up a mountain trail
+wide | say | The river is deep and wide.
+size | say | What size are your shoes?
+swine | say | Swine is another word for pigs.
+time | say | It is time for lunch.
+life | say | A tree has a long life.
+spite | say | We played in spite of the rain.
+pride | say | He showed his drawing with pride.
+tire | pic | a black car tire
+chime | say | I heard the church bells chime.
+ripe | say | This yellow banana is ripe.
+lime | pic | a green lime, cut in half
+bride | pic | a bride in a white dress
+hide | say | You count, and I will hide.
+spine | say | Your spine helps you stand tall.
+line | say | We wait in line for the slide.
+thine | say | Thine is an old word for yours.
+dime | pic | a small silver dime that says 10 cents
+white | say | The snow is white.
+ride | say | May I ride the pony?
+fire | pic | a campfire
+hire | say | The baker will hire a helper.
+smile | pic | a smiling face
+side | say | Sit by my side.
+site | say | We found a good site for our tent.
+dive | pic | a child diving into a pool
+quite | say | This soup is quite hot.
+dike | say | The dike holds back the sea.
+glide | say | Swans glide across the pond.
+vine | pic | a climbing vine with leaves
+tile | say | We washed each kitchen tile.
+spike | say | One spike on the fence is bent.
+mine | say | That red cup is mine.
+hive | pic | a beehive with bees
+pipe | pic | a metal water pipe
+five | pic | the number 5 with five dots
+dine | say | Tonight we dine with Grandma.
+fine | say | I fell, but I am fine.
+rile | say | Loud noises rile the horses.
+pile | say | We jumped in a pile of leaves.
+whine | say | Ask nicely and do not whine.
+file | say | Dad keeps his papers in a file.
+slide | pic | a playground slide
+kite | pic | a kite with a tail
+tide | say | The tide washed away our sandcastle.
+swipe | say | Swipe the crumbs off the table.
+bike | pic | a child's bike
+drive | pic | a person driving a car
+wife | say | A king and his wife live here.
+crime | say | It is a crime to rob a store.
+live | say | We heard a live band play.
+while | say | I hum while I work.
+prize | say | She won a prize at the fair.
+twine | say | Tie the box with twine.
+prime | say | Seven is a prime number.
+wire | say | A little bird sat on the wire.
+
+## 2 | 21 | Long o, silent e
+globe | pic | a globe of the world on a stand
+hole | say | My sock has a hole in it.
+rope | pic | a coil of rope
+lobe | say | An earring hangs from the ear lobe.
+stove | pic | a kitchen stove
+sole | say | The sole of my shoe is muddy.
+poke | say | Do not poke the sleeping bear.
+tone | say | She spoke in a kind tone.
+stole | say | The raccoon stole our sandwich.
+robe | pic | a fluffy bathrobe
+cone | pic | an orange traffic cone
+vote | say | We vote to pick a game.
+mope | say | Do not mope, come and play!
+stone | say | I skipped a flat stone on the lake.
+note | say | Mom put a note in my lunch.
+hope | say | I hope you feel better soon.
+rode | say | We rode the train to the city.
+bone | pic | a dog bone
+woke | say | The rooster woke us up.
+pole | say | The firefighter slid down the pole.
+mode | say | A bus is one mode of travel.
+cope | say | A hug helps me cope with sadness.
+grove | say | Oranges grow in the grove.
+smoke | pic | smoke rising from a chimney
+broke | say | The cup fell and broke.
+drove | say | Dad drove us to the lake.
+joke | say | Your funny joke made me laugh.
+spoke | say | The king spoke to the people.
+froze | say | The pond froze last night.
+slope | say | We went down the snowy slope.
+mole | pic | a mole coming out of its hill
+choke | say | Chew well so you do not choke.
+stoke | say | Stoke the fire to keep us warm.
+dome | pic | a building with a big round dome
+scope | say | I see the stars through a scope.
+doze | say | Cats doze in warm places.
+dote | say | Grandparents dote on the new baby.
+Rome | say | Rome is a very old city.
+home | say | After school we walk home.
+
+## 2 | 23 | Long u, silent e
+use | say | You can use my crayons.
+cube | pic | an ice cube
+flute | pic | a flute
+cute | say | What a cute little kitten!
+tube | pic | a tube of toothpaste
+rude | say | It is rude to push.
+pure | say | The mountain water is pure.
+rule | say | Our first rule is to be kind.
+fuse | say | The lights went out when a fuse blew.
+cure | say | Sleep is a good cure for tiredness.
+duke | say | The duke lived in a castle.
+June | say | School is out in June.
+lute | say | Long ago, people played the lute.
+mute | say | Press mute to turn off the sound.
+mule | pic | a mule with long ears
+tune | pic | see the picture | drill/tune
+prune | pic | see the picture | things/prunes
+crude | say | They made a crude raft from logs.
+fluke | say | My lucky shot was just a fluke.
+brute | say | The brute in the story became gentle.
+muse | say | Painters often look for a muse.
+
+## 2 | 25 | Long vowel teams ea, ee
+steel | say | The bridge is made of steel.
+deep | say | The ocean is very deep.
+seem | say | You seem happy today.
+neat | say | My desk is clean and neat.
+sweet | say | Honey tastes sweet.
+treat | say | The dog sat and got a treat.
+me | say | Will you help me?
+lean | say | You can lean on my shoulder.
+speech | say | The mayor gave a short speech.
+seen | say | Have you seen my other shoe?
+bean | pic | one green bean
+seat | say | Is this seat taken?
+tree | pic | a leafy green tree
+speak | say | Please speak a little louder.
+feet | pic | two bare feet
+three | pic | the number 3 with three dots
+heat | say | The oven gives off heat.
+free | say | The bird flew free.
+seam | say | Grandma sewed up the seam.
+beach | pic | a sandy beach with waves
+zeal | say | He sang with joy and zeal.
+peach | pic | a peach
+queen | pic | a queen with a crown
+preach | say | We heard him preach at church.
+sheet | say | I need a sheet of paper.
+feed | say | We feed the cat every morning.
+seed | pic | a seed with a sprout coming out
+beat | say | My heart beat fast.
+squeak | say | The mouse gave a little squeak.
+wheat | pic | golden wheat stalks
+beak | pic | a toucan, with an arrow to its big beak
+reap | say | Farmers reap what they plant.
+sheep | pic | a woolly sheep
+seal | pic | a gray seal
+wheel | pic | a wagon wheel
+steal | say | We never steal from others.
+deal | say | We made a deal to share.
+meet | say | I am glad to meet you.
+week | say | There are seven days in a week.
+reach | say | I can almost reach the shelf.
+bees | pic | three bees flying
+feel | say | Feel how soft this blanket is.
+sweep | pic | a child sweeping with a broom
+seek | say | Let us play hide and seek.
+team | say | Our team played very well.
+clean | say | My hands are clean.
+yeast | say | Yeast makes the bread dough rise.
+teach | say | Can you teach me that song?
+green | pic | a splash of green paint
+need | say | Plants need sun and water.
+weed | say | I pulled a weed from the garden.
+dream | pic | a sleeping child with a dream bubble
+eat | say | Rabbits eat carrots.
+heap | say | There is a heap of laundry.
+beast | say | The beast had a kind heart.
+tea | pic | a cup of hot tea with a tea bag
+peep | say | The baby chick says peep.
+steam | pic | a kettle with steam coming out
+steep | say | The hill is too steep to climb.
+leaf | pic | a green leaf
+east | say | The sun comes up in the east.
+bead | say | I put a red bead on the string.
+cheap | say | The little toy was cheap.
+beam | say | A beam of light came in.
+cheat | say | It is no fun to cheat.
+keep | say | You may keep the drawing.
+leap | say | Frogs can leap very far.
+weep | say | Sad movies make me weep.
+meat | pic | a steak with a bone in it
+weak | say | The new lamb was small and weak.
+
+## 2 | 26 | Long e, ea, ee
+deed | say | Helping a neighbor is a good deed.
+preach | say | We heard him preach at church.
+seen | say | Have you seen my other shoe?
+she | say | My aunt said she will come.
+me | say | Will you help me?
+beef | say | We put beef in the stew.
+steep | say | The hill is too steep to climb.
+peas | pic | green peas in a pod
+keep | say | You may keep the drawing.
+fleet | say | A fleet of ships sailed by.
+tree | pic | a leafy green tree
+speak | say | Please speak a little louder.
+meek | say | The meek lamb stayed near its mother.
+seed | pic | a seed with a sprout coming out
+squeak | say | The mouse gave a little squeak.
+beam | say | A beam of light came in.
+be | say | I want to be a doctor.
+neat | say | My desk is clean and neat.
+feel | say | Feel how soft this blanket is.
+heat | say | The oven gives off heat.
+dream | pic | a sleeping child with a dream bubble
+mean | say | What does this word mean?
+see | say | I can see the moon.
+each | say | Give one cookie to each child.
+tea | pic | a cup of hot tea with a tea bag
+feet | pic | two bare feet
+sweet | say | Honey tastes sweet.
+beets | pic | a bunch of red beets
+beak | pic | a toucan, with an arrow to its big beak
+clean | say | My hands are clean.
+cheek | pic | a face, with an arrow to one rosy cheek
+peach | pic | a peach
+speed | say | The train went at full speed.
+bean | pic | one green bean
+we | say | Yesterday we planted flowers.
+speech | say | The mayor gave a short speech.
+sleep | pic | a child asleep under a blanket
+weep | say | Sad movies make me weep.
+treat | say | The dog sat and got a treat.
+bead | say | I put a red bead on the string.
+need | say | Plants need sun and water.
+team | say | Our team played very well.
+squeal | say | Little pigs squeal for food.
+sheet | say | I need a sheet of paper.
+sheep | pic | a woolly sheep
+heal | say | The cut on my hand will heal.
+teach | say | Can you teach me that song?
+leap | say | Frogs can leap very far.
+reap | say | Farmers reap what they plant.
+deal | say | We made a deal to share.
+cream | say | I put cream on my berries.
+free | say | The bird flew free.
+queen | pic | a queen with a crown
+eat | say | Rabbits eat carrots.
+keen | say | Owls have keen eyes.
+weed | say | I pulled a weed from the garden.
+reed | say | A reed grows by the pond.
+feed | say | We feed the cat every morning.
+meat | pic | a steak with a bone in it
+leaf | pic | a green leaf
+he | say | My uncle says he can cook.
+seek | say | Let us play hide and seek.
+steam | pic | a kettle with steam coming out
+beach | pic | a sandy beach with waves
+cheat | say | It is no fun to cheat.
+green | pic | a splash of green paint
+
+## 2 | 27 | ai, ay
+pay | say | I will pay for the apples.
+grain | say | The hens peck at the grain.
+say | say | Always say thank you.
+aim | say | I aim the ball at the hoop.
+may | say | You may go out to play.
+rain | pic | a cloud with rain falling
+tray | pic | a serving tray
+vain | say | The vain peacock loved his own feathers.
+hay | pic | a bale of hay
+day | say | It is a sunny day.
+snail | pic | a snail
+pain | say | The pain in my knee went away.
+lay | say | Lay the baby in the crib gently.
+chain | pic | a metal chain
+mail | pic | a mailbox with letters in it
+stay | say | Please stay a little longer.
+ray | say | A ray of sunshine warmed my face.
+gain | say | We gain a lot by listening.
+clay | say | I made a bowl out of clay.
+hail | say | Little balls of hail hit the roof.
+bray | say | Donkeys bray very loudly.
+wait | say | Wait for the green light.
+tail | pic | a cat, with an arrow to its tail
+way | say | Do you know the way home?
+quail | pic | a quail
+bay | say | Our boat sailed into the bay.
+rail | say | Hold the rail on the stairs.
+sway | say | The trees sway in the wind.
+paid | say | Mom paid for the milk.
+faith | say | We have faith in God.
+maid | say | The maid made the beds.
+train | pic | a train
+pail | pic | a metal pail with a handle
+wail | say | The baby began to wail.
+bait | say | Put some bait on the hook.
+fail | say | If you fail, just try again.
+pray | pic | two hands together, praying
+braid | pic | long hair in a braid
+brain | pic | a pink brain
+trail | say | We followed the trail up the mountain.
+drain | say | The water went down the drain.
+play | say | Let us play outside.
+gray | pic | a splash of gray paint
+plain | say | I like plain rice.
+sail | say | The boat has a white sail.
+bail | say | We had to bail water out.
+main | say | The main road is busy.
+stain | say | Grape juice left a stain.
+
+## 3 | 29 | ar
+arm | pic | an arm
+ark | pic | Noah's ark with animals
+tar | say | The workers put tar on the roof.
+march | say | The band will march down the street.
+hard | say | The rock is hard.
+mark | say | Mark your place in the book.
+dart | say | The little fish dart away.
+shark | pic | a shark
+bark | say | Our dogs bark at the mailman.
+scarf | pic | a striped scarf
+park | say | We fed ducks at the park.
+scar | say | I have a tiny scar on my arm.
+cart | pic | a shopping cart
+are | say | You are my best friend.
+harm | say | The gentle dog would never harm you.
+star | pic | a yellow star
+arch | pic | a stone arch
+start | say | Ready to start the race?
+darn | say | Grandma can darn my old sock.
+farm | pic | a farm with a red barn, a silo and a fence
+far | say | The moon is very far away.
+marsh | say | Frogs sing in the marsh.
+card | say | I got a birthday card.
+bar | say | I shared my granola bar.
+art | say | We hang our art on the wall.
+sharp | say | Be careful, the scissors are sharp.
+yard | say | We play tag in the yard.
+spark | say | A spark flew from the fire.
+smart | say | Dolphins are very smart.
+barn | pic | a red barn
+jar | pic | an empty glass jar
+harp | pic | a harp
+chart | say | I put a sticker on my chart.
+yarn | pic | a ball of yarn with needles
+part | say | I know my part in the play.
+starch | say | Potatoes have a lot of starch.
+dark | say | The night is dark.
+charm | say | A tiny charm hangs on her bracelet.
+car | pic | a red car
+March | say | The wind blows hard in March.
+lard | say | Lard can make pie crust flaky.
+
+## 3 | 30 | or, ore
+or | say | Do you want milk or juice?
+forth | say | The swing goes back and forth.
+born | say | The calf was born last night.
+port | say | The ship came into port.
+stork | pic | a stork standing on one leg
+sport | say | Soccer is my favorite sport.
+form | say | Clouds form high in the sky.
+porch | say | Grandma rocks on the porch.
+fork | pic | a fork
+cork | pic | a cork from a bottle
+sort | say | Please sort the socks by color.
+horn | say | The truck driver honked the horn.
+fort | say | We built a fort with pillows.
+torn | say | The torn page needs tape.
+scorch | say | A hot iron can scorch a shirt.
+thorn | pic | a rose stem, with an arrow to a thorn
+short | say | A mouse has short legs.
+for | say | This gift is for you.
+lord | say | The lord of the castle was kind.
+shore | say | Waves roll onto the shore.
+core | say | He ate the apple down to its core.
+more | say | May I have more peas, please?
+sore | say | My legs are sore from running.
+score | pic | a scoreboard with two numbers
+wore | say | She wore a yellow raincoat.
+store | say | We buy bread at the store.
+chore | say | My chore is to feed the hens.
+tore | say | The puppy tore the newspaper.
+worn | say | My old shoes are worn out.
+pork | say | Pork comes from a pig.
+corn | pic | an ear of corn
+torch | pic | a burning torch
+cord | say | Plug the lamp cord into the wall.
+scorn | say | Be kind, and do not scorn anyone.
+north | say | Geese fly north in spring.
+storm | pic | a dark cloud with lightning and rain
+Lord | say | We sing praise to the Lord.
+morn | say | Morn is a short word for morning.
+
+## 3 | 31 | er, ir, ur, wor
+girl | pic | a girl
+clerk | say | The store clerk helped us.
+turn | say | Now it is your turn.
+furl | say | The sailors furl the big sail.
+sir | say | Thank you for your help, sir.
+perk | say | Dogs perk up their ears to listen.
+shirt | pic | a shirt
+hurt | say | I hurt my knee, but I am okay.
+spur | say | The cowboy has a spur on his boot.
+her | say | She lost her mitten.
+firm | say | The firm pillow is not soft.
+worth | say | A good friend is worth more than gold.
+herd | pic | a herd of cows in a field
+stern | say | The stern coach still smiled at us.
+third | say | I came in third in the race.
+curb | say | Stop at the curb and look.
+fir | say | A fir tree stays green all winter.
+curl | say | One curl fell over her eyes.
+word | say | Can you read this word?
+dirt | say | Worms live in the dirt.
+burn | say | The toast will burn if we forget it.
+burr | say | A prickly burr stuck to my sock.
+perch | say | The parrot sat on its perch.
+worm | pic | a pink worm
+birth | say | The horse gave birth to a foal.
+thirst | say | Cold water helps my thirst.
+whirl | say | The leaves whirl in the wind.
+squirm | say | Puppies squirm when you hold them.
+burst | say | The bubble burst.
+surf | pic | a person surfing on a wave
+fern | pic | a green fern plant
+churn | say | We churn the cream into butter.
+first | say | First we wash our hands.
+fur | say | The bunny has soft fur.
+church | pic | a church with a steeple
+twirl | say | Watch the dancer twirl.
+bird | pic | a little blue bird
+chirp | say | I hear the crickets chirp.
+skirt | pic | a skirt
+work | say | Ants work hard all day.
+squirt | say | Squirt some water on the plants.
+stir | say | Stir the soup with a spoon.
+birch | say | A birch tree has white bark.
+purr | say | Cats purr when they are happy.
+shirk | say | Good helpers do not shirk their jobs.
+worse | say | The storm got worse, then it stopped.
+world | say | There are many people in the world.
+worst | say | That was the worst joke ever!
+
+## 4 | 33 | Ending blends
+lamp | pic | a table lamp, switched on
+lend | say | Can you lend me a pencil?
+camp | say | We camp by the river.
+went | say | We went to the zoo.
+fact | say | It is a fact that fish swim.
+bent | say | The fork got bent.
+nest | pic | a bird's nest
+vest | pic | an orange safety vest
+limp | say | The sore paw made the dog limp.
+self | say | She drew her self in the mirror.
+help | say | I help Dad wash the car.
+last | say | He ate the last cookie.
+elf | pic | an elf with pointed ears and a green hat
+west | say | The sun sets in the west.
+hand | pic | a hand
+test | say | I studied for the test.
+hump | pic | a camel, with an arrow to its hump
+rest | say | Sit down and rest a while.
+melt | say | Ice will melt in the sun.
+list | say | Milk is on the shopping list.
+lump | say | There is a lump in my pillow.
+land | say | The plane will land soon.
+ask | say | You can always ask for help.
+desk | pic | a school desk
+lent | say | My friend lent me an umbrella.
+zest | say | She sang with zest.
+bulk | say | We buy rice in bulk.
+bump | say | The car went over a bump.
+felt | say | The kitten felt soft.
+milk | pic | a glass and a carton of milk
+gift | pic | a wrapped gift with a bow
+kept | say | She kept all my letters.
+pond | pic | a small pond with lily pads
+rust | say | There is rust on the old gate.
+and | say | I like jam and toast.
+sand | say | We dig in the sand.
+mist | say | The morning mist is cool.
+dust | say | I wrote my name in the dust.
+bond | say | Sisters share a strong bond.
+dump | say | The truck will dump the dirt here.
+just | say | The baby just woke up.
+fond | say | I am very fond of horses.
+dusk | say | Bats come out at dusk.
+left | say | Turn left at the corner.
+best | say | You are the best helper!
+jump | pic | a child jumping over a puddle
+must | say | We must wash our hands.
+tent | pic | a camping tent
+silk | say | Her scarf is made of silk.
+gulp | say | He drank the water in one gulp.
+fast | say | A rabbit is very fast.
+damp | say | The grass is damp with dew.
+send | say | Let us send a card to Grandma.
+bulb | pic | a light bulb
+end | say | This is the end of the story.
+hint | say | Give me a hint, please.
+belt | pic | a leather belt with a buckle
+lisp | say | My friend has a lisp and sings well.
+
+## 4 | 34 | ch, tch
+chum | say | My best chum lives next door.
+ranch | say | The cowboy works on a ranch.
+chin | pic | a face, with an arrow to the chin
+patch | pic | jeans with a colorful patch on the knee
+bunch | say | I picked a bunch of daisies.
+chick | pic | a yellow chick
+quench | say | Water will quench my thirst.
+hitch | say | Hitch the wagon to the horse.
+match | say | These two socks match.
+pinch | say | Add a pinch of salt.
+itch | say | This bug bite makes my arm itch.
+chill | say | Put the juice in the fridge to chill.
+chest | pic | a treasure chest
+lunch | say | We eat lunch at noon.
+chap | say | The cold wind can chap your lips.
+fetch | say | My dog likes to play fetch.
+chip | pic | a bag of chips
+much | say | Thank you so much!
+such | say | You are such a good friend.
+punch | say | We drank fruit punch at the party.
+bench | pic | a park bench
+rich | say | The rich man gave food to everyone.
+hatch | pic | a chick coming out of its egg
+pitch | say | He will pitch the baseball to me.
+witch | pic | a friendly witch with a pointed hat and broom
+ditch | say | The ball rolled into the ditch.
+hunch | say | I have a hunch it will snow.
+latch | say | Close the latch on the gate.
+chunk | say | I ate a chunk of melon.
+check | say | Please check if the door is locked.
+catch | say | Throw the ball and I will catch it.
+which | say | I wonder which shoe is mine.
+etch | say | Artists can etch pictures into glass.
+chat | say | Grandpa and I had a nice chat.
+chop | pic | a knife chopping a carrot
+
+## 4 | 35 | Endings -s, -ing
+lending | say | Thank you for lending me your book.
+chums | say | The two chums play every day.
+camping | pic | see the picture | drill/tent
+nesting | say | The birds are nesting in our tree.
+chicks | pic | three yellow chicks
+lakes | say | The mountains have many blue lakes.
+limping | say | The puppy is limping on one leg.
+helping | say | I like helping in the garden.
+chips | pic | a bowl full of chips
+takes | say | It takes an hour to get there.
+lasting | say | They made a lasting friendship.
+paves | say | The crew paves the new road.
+chills | say | The cold wind gives me chills.
+ending | say | The movie had a happy ending.
+brays | say | The donkey brays at the gate.
+hides | say | The cat hides under the bed.
+fasting | say | We are fasting, so we skip breakfast.
+hinting | say | She is hinting that she wants a puppy.
+trees | pic | three green trees
+words | say | I can spell these words.
+fails | say | If the plan fails, we make another.
+sending | say | I am sending you a letter.
+bending | say | The branch is bending in the wind.
+aims | say | The archer aims at the target.
+gulping | say | The thirsty dog is gulping water.
+hikes | say | My family goes on long hikes.
+paints | pic | a paint set with many colors and a brush
+feeds | say | Dad feeds the baby.
+jumping | pic | see the picture | drill/jump
+meets | say | Our class meets in this room.
+prays | say | She prays before she sleeps.
+stays | say | Our turtle stays in its shell.
+dumping | say | He is dumping the sand out.
+melting | say | Oh no, my snowman is melting!
+lays | say | The hen lays one egg a day.
+cures | say | Medicine cures many sick people.
+resting | say | The tired hikers are resting.
+dreams | say | I had funny dreams last night.
+seeds | pic | a seed packet with seeds next to it
+testing | say | We are testing our paper boats.
+likes | say | He likes to draw trains.
+plays | say | She plays the violin.
+tires | pic | a stack of black tires
+handing | say | The teacher is handing out paper.
+landing | say | The plane is landing now.
+burns | say | The campfire burns all night.
+speaks | say | My aunt speaks three languages.
+asking | say | Thank you for asking me to play.
+listing | say | I am listing my favorite foods.
+tunes | say | The band played happy tunes.
+bakes | say | Grandpa bakes the best pies.
+curls | say | The baby has soft curls.
+rates | say | The judge rates each cake.
+days | say | Three days until my birthday!
+lumping | say | We are lumping the clay together.
+feels | say | This pillow feels soft.
+rules | say | Learn the rules before you play.
+milking | say | The farmer is milking the cow.
+surfs | say | He surfs on the big waves.
+eats | say | The panda eats bamboo.
+fires | say | Firefighters put out fires.
+bumping | say | The boats keep bumping the dock.
+tapes | say | He tapes the box shut.
+sanding | say | Dad is sanding the rough board.
+misting | say | I am misting the plants with water.
+weeps | say | The lost lamb weeps for its mother.
+ropes | say | Two ropes hold up the swing.
+dives | say | The penguin dives into the sea.
+dusting | say | I am dusting the shelf.
+sleeps | say | The bat sleeps upside down.
+tubes | say | We floated on tubes down the river.
+pies | say | We baked two pumpkin pies.
+turns | say | We take turns on the swing.
+bonding | say | The new puppy is bonding with us.
+treats | say | The dog gets treats for sitting.
+rays | say | The sun sends out warm rays.
+smokes | say | The wet wood smokes in the fire.
+gates | say | They opened the tall gates.
+vines | say | Monkeys swing on vines.
+weeks | say | Two weeks is fourteen days.
+pokes | say | The turtle pokes its head out.
+votes | say | Count the votes to see who won.
+cubes | pic | three ice cubes
+works | say | My mom works at a school.
+treating | say | The vet is treating a sick cat.
+chilling | say | The pudding is chilling in the fridge.
+gifts | pic | three wrapped gifts
+flakes | say | Big flakes of snow fell.
+faxing | say | The office is faxing a letter.
+slips | say | The soap slips out of my hand.
+
+## 4 | 37 | Ending -ed
+parked | say | Mom parked the car.
+panted | say | The hot dog panted in the sun.
+hunted | say | We hunted for the lost key.
+jerked | say | The wagon jerked and then rolled.
+snapped | pic | see the picture | spelling/snap
+hissed | say | The snake hissed at us.
+boxed | say | We boxed up the old toys.
+pinched | say | The crab pinched my toe.
+patched | say | Dad patched the hole in my jeans.
+marched | say | The ants marched in a line.
+stepped | say | I stepped in a puddle.
+spotted | say | We saw a spotted cow.
+planned | say | We planned a big surprise.
+dropped | pic | see the picture | reading/drop
+huffed | say | The runner huffed up the hill.
+scuffed | say | My new shoes got scuffed.
+crashed | say | The toy cars crashed.
+planted | say | We planted a tree today.
+tasted | say | The soup tasted great.
+flocked | say | People flocked to see the parade.
+billed | say | The plumber billed us for the work.
+slammed | say | The wind slammed the door.
+hitched | say | He hitched the trailer to the truck.
+wicked | say | The wicked king became kind.
+fussed | say | The baby fussed until she ate.
+skidded | say | The bike skidded on the ice.
+buzzed | pic | see the picture | reading/buzz
+hushed | pic | see the picture | reading/hush
+rugged | say | We climbed the rugged mountain.
+stocked | say | The store stocked its shelves.
+pinned | say | She pinned a flower on her coat.
+blamed | say | He was blamed, but he was kind.
+wished | pic | see the picture | reading/wish
+blessed | say | We are blessed with good friends.
+rested | say | We rested under a tree.
+fished | say | Grandpa and I fished all day.
+skipped | pic | see the picture | reading/skip
+crammed | say | I crammed my toys into the box.
+canned | say | We ate canned peaches.
+stuffed | say | I sleep with a stuffed bear.
+matched | say | Her shoes matched her dress.
+tipped | say | The boat tipped over.
+matted | say | We brushed the dog's matted fur.
+mixed | pic | see the picture | reading/mix
+cracked | pic | see the picture | reading/crack
+filled | say | We filled the pool with water.
+puffed | say | The train puffed up the hill.
+kissed | say | Mom kissed me good night.
+helped | say | You helped me so much.
+gripped | say | I gripped the rope tightly.
+scaled | say | The climber scaled the cliff.
+called | say | Grandma called me on the phone.
+hatched | pic | see the picture | drill/hatch
+tripped | say | I tripped, but I got up again.
+added | say | We added blocks to the tower.
+baked | say | They baked a birthday cake.
+squished | say | I squished the clay flat.
+stopped | pic | see the picture | reading/stop
+robbed | say | A raccoon robbed our trash can.
+sniffed | say | The dog sniffed my hand.
+trapped | pic | see the picture | reading/trap
+charmed | say | The baby charmed us with a smile.
+needed | say | The plants needed water.
+lashed | say | Rain lashed against the window.
+wiped | say | He wiped the table clean.
+fixed | say | Dad fixed my bike.
+stitched | say | Grandma stitched a quilt.
+jumped | pic | see the picture | drill/jump
+whipped | pic | see the picture | reading/whip
+snacked | say | We snacked on apple slices.
+smoked | say | The old chimney smoked all day.
+nagged | say | My brother nagged me to play.
+marked | say | I marked the page with a sticker.
+barked | say | The puppy barked at the moon.
+squirted | say | The elephant squirted water at us.
+plucked | say | She plucked a berry from the bush.
+flipped | say | He flipped the pancake over.
+handed | say | She handed me a flower.
+kicked | pic | see the picture | reading/kick
+sledded | say | We sledded down the hill.
+bummed | say | I was bummed when the game ended.
+tricked | say | The magician tricked us all.
+
+## 4 | 38 | ng, nk, x
+inks | say | The artist inks her drawing.
+rung | say | Hold on to each rung and climb.
+fax | say | The office sent a fax.
+bang | say | The pan fell with a bang.
+hunk | say | I ate a hunk of bread.
+dunk | say | I dunk my cookie in milk.
+ox | pic | an ox with long horns
+ax | pic | an ax in a log
+gunk | say | We cleaned the gunk out of the sink.
+sing | say | Let us sing a happy song.
+bank | pic | a piggy bank with a coin
+tax | say | The tax helps pay for roads.
+hunks | say | Cut the cheese into big hunks.
+six | pic | the number 6 with six dots
+rank | say | The captain has a high rank.
+king | pic | a king with a crown and a beard
+lungs | say | Air fills our lungs.
+mink | say | A mink has thick brown fur.
+pink | pic | a splash of pink paint
+dunks | say | The tall player dunks the ball.
+wax | say | Candles are made of wax.
+hang | say | Please hang up your coat.
+rang | say | The phone rang all morning.
+sings | say | A bird sings outside my window.
+box | pic | an open box
+pang | say | I felt a pang of hunger.
+sung | say | We have sung this song before.
+links | say | The chain has many links.
+mix | pic | a spoon mixing in a bowl
+ink | say | My pen is out of ink.
+fix | say | Can you fix my toy?
+sang | say | The choir sang on Sunday.
+sunk | say | The old ship had sunk.
+ring | pic | a gold ring with a gem
+ping | say | The bell went ping.
+tanks | say | The fish live in big glass tanks.
+wings | pic | a butterfly, with arrows to its wings
+fox | pic | a fox
+junk | say | We cleaned the junk out of the garage.
+wing | pic | one feathered bird wing
+winks | say | Grandpa winks at me when he jokes.
+stung | say | A bee stung my arm.
+pangs | say | Hunger pangs told me it was lunchtime.
+sink | pic | a kitchen sink with a faucet
+kings | say | Three kings followed the star.
+link | say | One link in the chain broke.
+
+## 4 | 40 | Two-part words
+napkin | say | Wipe your mouth with a napkin.
+dishpan | say | Wash the cups in the dishpan.
+seaside | say | We found shells at the seaside.
+address | say | Write the address on the letter.
+ringlet | say | A ringlet is a curl of hair.
+chipmunk | pic | a striped chipmunk holding a nut
+locket | pic | an open heart locket on a chain
+fishpond | say | Goldfish swim in the fishpond.
+basket | pic | a woven basket
+catnip | say | Our kitten rolls in the catnip.
+bucket | pic | a bucket with a handle
+laptop | pic | an open laptop computer
+bellhop | say | The bellhop carried our bags.
+crossing | say | Use the crossing to get to school.
+quicksand | say | Stay out of the quicksand!
+dentist | pic | a dentist looking at a child's teeth
+goblin | say | The story had a silly goblin.
+birthday | say | Happy birthday to you!
+kitchen | pic | a kitchen with a stove, a sink and cupboards
+dustpan | pic | a dustpan with a little brush
+padlock | say | The shed has a padlock on it.
+spirit | say | The team has a cheerful spirit.
+tomcat | say | The big tomcat sat on the fence.
+shortest | say | The shortest child stood in front.
+exit | pic | a green exit sign with a running person
+upset | say | He was upset, so I hugged him.
+podcast | say | We heard a podcast about space.
+rabbit | pic | a rabbit
+bathtub | pic | a bathtub
+chicken | pic | a white chicken
+gladness | say | Her song was full of gladness.
+longest | say | The giraffe has the longest neck.
+frosting | say | The cupcake has pink frosting.
+lipstick | pic | a red lipstick
+biggest | say | The blue whale is the biggest animal.
+smartest | say | The smartest fox found the way out.
+scarlet | say | The bird has scarlet feathers.
+unfit | say | The muddy water is unfit to drink.
+buckskin | say | He wore a coat of soft buckskin.
+seaport | say | Many ships stop at the seaport.
+mailbox | say | I put the letter in the mailbox.
+vanish | say | The magician made the coin vanish.
+stocking | pic | a red Christmas stocking
+belong | say | These boots belong to me.
+sunbeam | say | The cat slept in a sunbeam.
+sunset | pic | the sun going down over the sea, with an orange sky
+lapdog | say | The tiny lapdog loves to cuddle.
+Sunday | say | We go to church on Sunday.
+robin | pic | a robin with a red chest
+spelling | say | I am good at spelling.
+zigzag | pic | a zigzag line
+tossing | say | We are tossing a beanbag.
+
+## 5 | 41 | Three-letter blends
+split | say | We split the sandwich in half.
+twin | say | My twin looks just like me.
+strip | say | Tear off a strip of paper.
+scrub | say | Scrub the pot until it shines.
+thrill | say | The roller coaster was a thrill.
+stripe | say | A skunk has a white stripe.
+scrap | say | I drew on a scrap of paper.
+shrug | say | He gave a shrug and smiled.
+squint | say | The bright sun makes me squint.
+swept | say | I swept the kitchen floor.
+twig | pic | a small twig with one leaf
+thrust | say | The rocket needs a big thrust.
+scrimp | say | They scrimp and save for a trip.
+scribe | say | The scribe wrote on a scroll.
+strap | say | My backpack has a broken strap.
+splint | say | The vet put a splint on the leg.
+shrimp | pic | a pink shrimp
+thrash | say | The fish began to thrash in the net.
+squirt | say | Squirt some water on the plants.
+strand | say | I found a strand of dog hair.
+thrift | say | We found a lamp at the thrift shop.
+shrank | say | My sweater shrank in the wash.
+string | say | The kite string got tangled.
+shrub | say | A rabbit hid behind the shrub.
+twist | say | Twist the lid to open the jar.
+splash | pic | a child splashing in water
+spring | say | Flowers bloom in the spring.
+stress | say | A walk outside helps with stress.
+shrink | say | Will this shirt shrink in hot water?
+strong | pic | a strong person lifting a heavy weight
+shred | say | We shred the cheese for tacos.
+throne | pic | a golden throne
+squish | say | Squish the clay in your hands.
+struck | say | The clock struck three.
+scrape | say | Scrape the ice off the window.
+splat | say | The tomato went splat on the floor.
+sprang | say | The cat sprang onto the chair.
+twirl | say | Watch the dancer twirl.
+scratch | say | The dog likes a good scratch.
+twitch | say | Bunny noses twitch all the time.
+strict | say | The rule about helmets is strict.
+twine | say | Tie the box with twine.
+prank | say | The silly prank made us giggle.
+splotch | say | There is a splotch of paint on me.
+thrive | say | Plants thrive in good soil.
+strum | say | I can strum a ukulele.
+squirm | say | Puppies squirm when you hold them.
+strut | say | Peacocks strut across the grass.
+throb | say | My bumped toe began to throb.
+shrine | say | People prayed at the shrine.
+shrill | say | The whistle was loud and shrill.
+stretch | say | Cats stretch after a nap.
+twang | say | The banjo made a twang.
+throng | say | A throng of people cheered.
+strawberry | extra | our own, only for Level Reading | strawberry
+squirrel | extra | our own, only for Level Reading | things/squirrel
+spring | extra | our own, only for Level Reading | spelling/spring
+square | extra | our own, only for Level Reading | spelling/square
+
+## 5 | 42 | oa, ow, old, olt, oll
+old | say | The castle is very old.
+blow | say | Blow out the candles!
+cold | say | Ice is cold.
+mow | say | My uncle will mow the grass.
+coat | pic | a warm winter coat
+blown | say | The leaves were blown away.
+low | say | The plane flew low over the field.
+loan | say | The library will loan you books.
+throat | say | Warm tea is good for a sore throat.
+goal | pic | a soccer ball going into a goal
+glow | say | Fireflies glow in the dark.
+roast | say | We roast marshmallows at camp.
+toe | pic | a foot, with an arrow to the big toe
+go | say | It is time to go to bed.
+shown | say | He has shown me how to swim.
+slow | pic | a turtle walking slowly
+loaf | pic | a loaf of bread
+boat | pic | a small boat on water
+row | say | We sat in the front row.
+toll | say | Drivers pay a toll at the bridge.
+bolt | pic | a metal bolt with a nut
+woe | say | The sad song was full of woe.
+roll | say | Roll the ball to the baby.
+moat | say | The castle has a moat around it.
+oak | pic | see the picture | tree
+roam | say | Buffalo roam across the plains.
+grow | say | Kittens grow into cats.
+oats | say | The horse eats oats.
+road | pic | a road with a yellow line going to the hills
+so | say | I was tired, so I lay down.
+foam | say | The waves left foam on the beach.
+bold | say | The bold knight crossed the bridge.
+grown | say | You have grown so tall!
+jolt | say | The bus stopped with a jolt.
+coast | say | We drove along the coast.
+foe | say | The knight made friends with his foe.
+scroll | pic | an old paper scroll
+coach | say | Our coach teaches us to pass.
+boast | say | It is not nice to boast.
+toad | pic | a brown bumpy toad
+load | say | Help me load the truck.
+goes | say | The elevator goes up.
+float | say | Ducks float on the water.
+growth | say | Milk is good for your growth.
+snow | pic | snow falling on a house
+soak | say | Soak the beans in water.
+goat | pic | a goat
+fold | say | I can fold my shirts.
+throw | say | Throw the ball to first base.
+soap | pic | a bar of soap with bubbles
+oath | say | The knights took an oath to help.
+colt | say | The colt ran beside its mother.
+coal | say | The snowman has buttons made of coal.
+gold | pic | a pile of gold coins and bars
+crow | pic | a black crow
+bowl | pic | an empty bowl
+sold | say | The baker sold all the bread.
+toast | pic | a slice of toast with butter
+doe | say | A doe is a mother deer.
+hold | say | Hold my hand when we cross.
+tow | say | The truck will tow the car.
+told | say | Grandpa told us a funny story.
+groan | say | The silly joke made us groan.
+mold | say | The old bread has green mold.
+
+## 5 | 43 | ind, ild, ie, y
+by | say | We sat by the window.
+grind | say | The mill can grind wheat into flour.
+child | pic | a child waving
+die | say | Flowers die without water.
+bind | say | Bind the pages with yarn.
+why | say | Tell me why the sky is blue.
+cry | pic | a baby crying
+kind | say | It is good to be kind.
+mind | say | I changed my mind and wore red.
+flies | say | An eagle flies high.
+shy | say | The shy kitten hid from us.
+find | say | Help me find my glasses.
+pie | pic | a whole pie with a lattice crust
+died | say | The old tree died last year.
+blind | say | The blind man has a guide dog.
+dried | say | I dried the dishes.
+sky | pic | see the picture | spelling/sky
+mild | say | The weather is warm and mild.
+lies | say | Honest people do not tell lies.
+fly | say | Penguins cannot fly.
+try | say | Always try your best.
+fried | say | I like fried eggs.
+tied | say | I tied my own shoes!
+my | say | This is my house.
+rye | say | He likes his sandwich on rye bread.
+wild | say | Foxes are wild animals.
+dry | say | The desert is hot and dry.
+tie | pic | a striped necktie
+fry | say | We fry fish in a pan.
+cries | say | The baby cries when she is hungry.
+spy | say | I spy something green.
+tried | say | I tried a new food today.
+fries | extra | our own, only for Level Reading | drill/fries
+butterfly | extra | our own, only for Level Reading | animal-butterfly
+
+## 5 | 45 | oi, oy
+toys | pic | a box full of toys
+point | pic | a hand with one finger pointing
+oil | say | Cook the onions in oil.
+coy | say | She gave a coy little smile.
+spoil | say | Milk will spoil if it gets warm.
+hoist | say | Sailors hoist the flag.
+foil | say | Wrap the potato in foil.
+broil | say | We broil the salmon for supper.
+joy | say | The puppy jumped for joy.
+soil | say | Seeds grow in soil.
+join | say | Come and join our game.
+coil | say | The snake curled up in a coil.
+boy | pic | a boy
+joint | say | Your elbow is a joint.
+moist | say | The cake is soft and moist.
+coin | pic | a gold coin
+toil | say | Farmers toil in the hot sun.
+cloy | say | Too much honey can cloy.
+boil | say | Water will boil on the stove.
+coins | pic | a stack of coins
+coils | say | The hose lies in coils.
+ploy | say | His clever ploy won the chess game.
+loin | say | The cook tied the pork loin.
+enjoy | say | I enjoy long walks.
+joints | say | Robots have joints that bend.
+oyster | extra | our own, only for Level Reading | drill/oyster
+cowboy | extra | our own, only for Level Reading | drill/cowboy
+
+## 5 | 46 | ou, ow
+out | say | The cat went out the door.
+count | say | I can count to one hundred.
+pouch | pic | a kangaroo with a baby in its pouch, with an arrow to the pouch
+mouth | pic | an open mouth with teeth
+drown | say | Too much water can drown a plant.
+hound | say | The hound sniffed the trail.
+owl | pic | an owl
+crown | pic | a gold crown
+sprout | say | A green sprout came up today.
+stout | say | The stout little pony pulled the cart.
+trout | say | Grandpa caught a trout in the stream.
+prowl | say | Cats prowl at night.
+cloud | pic | a white cloud
+shout | say | Do not shout in the library.
+frown | pic | a frowning face
+ouch | say | Ouch! That bee stung me.
+our | say | We love our grandma.
+pout | say | Smile, and do not pout.
+brown | pic | a splash of brown paint
+south | say | Birds fly south for the winter.
+found | say | I found a lucky penny.
+scout | say | The scout learned to tie knots.
+loud | say | Thunder is very loud.
+howl | pic | a wolf howling at the moon
+crouch | say | Crouch down to look under the bed.
+pound | say | The apples weigh one pound.
+grouch | say | Dad is a grouch before breakfast.
+clown | pic | a clown with a red nose
+fowl | say | Chickens and ducks are fowl.
+round | say | A ball is round.
+bound | say | Deer bound across the field.
+sour | say | Lemons taste sour.
+couch | pic | a couch
+growl | say | Hungry bears growl.
+how | say | Show me how you did that.
+spout | pic | a teapot, with an arrow to its spout
+proud | say | I am proud of you.
+now | say | We are leaving now.
+town | say | There is a bakery in our town.
+flour | pic | a bag of flour with a picture of wheat
+cow | pic | a cow
+down | pic | a big arrow pointing down
+ground | say | The worm went into the ground.
+foul | say | The old fish had a foul smell.
+sound | say | What sound does a duck make?
+gown | pic | a long fancy gown
+
+## 5 | 47 | alk, alt, all, aw, au
+haul | say | Trucks haul logs to the mill.
+wall | pic | a brick wall
+sprawl | say | The dogs sprawl on the rug.
+jaw | say | Your jaw moves when you chew.
+lawn | say | We play catch on the lawn.
+fall | say | Leaves fall from the trees.
+raw | say | Rabbits like raw carrots.
+yawn | pic | a sleepy face yawning
+law | say | The law says to stop at red.
+stalk | say | The bean stalk grew very tall.
+paw | pic | a dog's paw
+bawl | say | The lost calf began to bawl.
+thaw | say | The snow will thaw in spring.
+hall | say | Walk quietly in the hall.
+flaw | say | Each snowflake is pretty without a flaw.
+drawn | say | She has drawn a castle.
+launch | say | We watched the rocket launch.
+squawk | say | Parrots squawk when they want a cracker.
+halt | say | The guard told us to halt.
+balk | say | The mule may balk at the gate.
+claw | pic | a crab, with an arrow to its big claw
+ball | pic | a colorful ball
+dawn | say | Roosters crow at dawn.
+malt | say | I drank a chocolate malt.
+call | say | Please call me after school.
+walk | pic | a person walking a dog
+stall | say | The horse sleeps in its stall.
+saw | pic | a hand saw
+tall | pic | a tall person next to a short person, with an arrow up the tall one
+chalk | pic | pieces of colored chalk
+shawl | say | Grandma wears a warm shawl.
+fault | say | It was nobody's fault.
+hawk | say | A hawk circled over the field.
+salt | pic | a salt shaker
+small | say | A mouse is small.
+crawl | pic | a baby crawling
+taunt | say | Good sports never taunt the other team.
+squash | say | We grow squash in the garden.
+talk | say | Parrots can learn to talk.
+all | say | We ate all of the popcorn.
+draw | pic | a hand drawing with a pencil
+straw | pic | a glass with a drinking straw
+squat | say | Squat down and touch the floor.
+
+## 5 | 48 | oo
+broom | pic | a broom
+foot | pic | a foot
+roof | pic | a house, with an arrow to its roof
+stoop | say | We sat on the front stoop.
+mood | say | I am in a good mood.
+spool | pic | a spool of thread
+soon | say | Dinner will be ready soon.
+hook | pic | a fishing hook
+hoop | say | The ball went through the hoop.
+boot | pic | a boot
+coo | say | Doves coo in the morning.
+fool | say | You cannot fool my grandma.
+booth | say | We ate in a booth by the window.
+droop | say | Thirsty flowers droop.
+troop | say | A troop of monkeys sat in the trees.
+drool | say | Hungry dogs drool.
+look | say | Look at the rainbow!
+brood | say | The hen led her brood of chicks.
+smooth | say | The river stone is smooth.
+root | say | A carrot is a root.
+stool | pic | a wooden stool with three legs
+tool | say | A hammer is a tool.
+food | say | Save some food for later.
+moon | pic | a crescent moon at night
+spoon | pic | a spoon
+cool | say | The shade feels cool.
+boost | say | Give me a boost up the tree.
+noon | say | The sun is high at noon.
+boom | say | Fireworks go boom!
+zoo | say | We saw lions at the zoo.
+bloom | say | Roses bloom in June.
+cook | pic | a cook in a tall white hat
+tooth | pic | a white tooth
+room | say | I clean my room on Fridays.
+snoop | say | Do not snoop for your presents.
+shoot | say | Shoot the ball into the net.
+scoop | pic | an ice cream scoop with a ball of ice cream
+pool | pic | a swimming pool with a ladder
+hoot | say | Owls hoot at night.
+zoom | say | Race cars zoom around the track.
+too | say | I want to come too.
+toot | say | The train gave a toot.
+roost | say | Chickens roost in the coop.
+wool | say | Sheep give us wool.
+good | say | The pancakes taste good.
+soot | say | The chimney is black with soot.
+shook | say | The wet dog shook itself.
+nook | say | I read in a cozy nook.
+book | pic | an open book
+poor | say | They gave food to the poor.
+hood | say | My jacket has a hood.
+took | say | We took the bus to town.
+stood | say | The deer stood very still.
+brook | say | Little fish swim in the brook.
+wood | say | The table is made of wood.
+crook | say | The police caught the crook.
+
+## 5 | 49 | ue, ew
+blue | pic | a splash of blue paint
+strewn | say | Toys were strewn all over the floor.
+true | say | Is that story true?
+chew | say | Chew your food slowly.
+strew | say | The flower girls strew petals.
+crew | say | The ship has a brave crew.
+blew | say | The wind blew my hat off.
+news | pic | see the picture | drill/newspaper
+Jew | say | Queen Esther was a brave Jew.
+flew | say | The owl flew over the barn.
+stew | say | We had hot beef stew.
+new | say | I got new shoes today.
+screw | pic | a metal screw
+dew | say | Morning dew covers the grass.
+brew | say | Mom will brew some tea.
+pew | say | We sat in a church pew.
+drew | pic | see the picture | spelling/draw
+hue | say | Her coat has a bright hue.
+glue | pic | a bottle of glue
+slew | say | We have a slew of books to read.
+due | say | The library books are due today.
+threw | say | He threw a stick for the dog.
+blueberry | extra | our own, only for Level Reading | blueberry
+jewel | extra | our own, only for Level Reading | reading/gem
+
+## 5 | 51 | -ing, short vowels
+stopping | say | The bus is stopping at our street.
+letting | say | Thank you for letting me play.
+setting | say | The sun is setting.
+licking | pic | see the picture | reading/lick
+dipping | pic | see the picture | reading/dip
+shopping | pic | see the picture | reading/shop
+hopping | pic | see the picture | reading/hop
+filling | say | The rain is filling the barrel.
+picking | pic | see the picture | reading/pick
+scrimping | say | We are scrimping to buy a bike.
+falling | say | Snow is falling softly.
+whipping | say | Mom is whipping the egg whites.
+faxing | say | The office is faxing a letter.
+spelling | say | I am good at spelling.
+sagging | say | The old porch is sagging.
+spinning | pic | see the picture | reading/spin
+drumming | pic | see the picture | reading/drum
+pumping | say | I am pumping air into my tire.
+digging | pic | see the picture | reading/dig
+camping | pic | see the picture | drill/tent
+grabbing | say | The baby is grabbing my hair.
+fanning | say | She is fanning herself with a paper.
+topping | say | Cheese is my favorite pizza topping.
+nagging | say | My sister is nagging me for a turn.
+shedding | say | Our dog is shedding hair everywhere.
+packing | pic | see the picture | reading/pack
+brimming | say | The basket is brimming with berries.
+cutting | pic | see the picture | reading/cut
+scrapping | say | They are scrapping the rusty old car.
+hugging | pic | see the picture | reading/hug
+mopping | pic | see the picture | reading/mop
+gripping | say | He is gripping the bat.
+spitting | say | We are spitting out watermelon seeds.
+budding | say | The trees are budding in April.
+mixing | pic | see the picture | reading/mix
+shipping | say | They are shipping the box to us.
+buzzing | say | Bees are buzzing in the clover.
+quitting | say | She is tired but not quitting.
+bending | say | The branch is bending in the wind.
+fitting | say | The last puzzle piece is fitting in.
+skimming | say | The bird is skimming over the lake.
+slipping | say | My boots keep slipping on the ice.
+fibbing | say | He told the truth and was not fibbing.
+kidding | say | I was only kidding!
+canning | say | Grandma is canning peaches.
+fixing | say | The plumber is fixing our sink.
+tapping | pic | see the picture | reading/tap
+pressing | say | I am pressing flowers in a book.
+shutting | say | The store is shutting for the night.
+bedding | say | The hamster needs clean bedding.
+tanning | say | The lizard looks like it is tanning.
+skipping | say | The girls are skipping rope.
+stunning | say | The sunset was stunning.
+putting | say | I am putting my toys away.
+running | pic | see the picture | reading/run
+sitting | pic | see the picture | reading/sit
+panting | say | The dog is panting after his run.
+chipping | say | The paint is chipping off the fence.
+padding | say | My knee pads have thick padding.
+kissing | say | Mom is kissing the baby's toes.
+ticking | say | The clock is ticking.
+locking | say | Dad is locking the front door.
+rocking | say | Grandma is rocking the cradle.
+cupping | say | He is cupping a frog in his hands.
+ranting | say | The king stopped ranting and said sorry.
+milking | say | The farmer is milking the cow.
+shunning | say | We include everyone instead of shunning them.
+chilling | say | The pudding is chilling in the fridge.
+catching | say | The frog is catching bugs.
+rubbing | say | The cat is rubbing against my leg.
+dripping | pic | see the picture | reading/drip
+resting | say | The tired hikers are resting.
+trimming | say | We are trimming the Christmas tree.
+ripping | pic | see the picture | reading/rip
+matching | say | We wore matching hats.
+batting | pic | see the picture | reading/bat
+smelling | pic | see the picture | reading/smell
+
+## 5 | 52 | er, le
+simple | say | This puzzle is simple.
+tackle | say | We will tackle the messy room together.
+flicker | say | Candles flicker in the breeze.
+table | pic | a wooden table
+brittle | say | Dry leaves are brittle.
+crackle | say | I love to hear the fire crackle.
+bigger | say | A horse is bigger than a dog.
+Bible | say | We read a story from the Bible.
+ladder | pic | a ladder
+clatter | say | The pans fell with a clatter.
+hammer | pic | a hammer
+printer | say | The printer is out of paper.
+cattle | say | The cattle graze in the meadow.
+puzzle | pic | four puzzle pieces
+juggler | pic | a person juggling three balls
+snicker | say | The funny hat made us snicker.
+dipper | say | Scoop the water with a dipper.
+jumper | say | A kangaroo is a great jumper.
+apple | pic | a red apple
+cracker | pic | a square cracker with holes
+kettle | pic | a tea kettle
+skipper | say | The skipper steers the boat.
+humble | say | The humble king helped the farmers.
+sizzle | say | The sausages sizzle in the pan.
+angle | say | A square corner is a right angle.
+rubber | say | Rain boots are made of rubber.
+stopper | say | Put the stopper in the tub.
+letter | pic | an envelope with a stamp
+meddle | say | Do not meddle with his things.
+bottle | pic | a bottle
+upper | say | The plates are on the upper shelf.
+helper | say | I am Mom's best helper.
+farmer | pic | a farmer in overalls with a straw hat
+handle | say | Turn the handle to open the door.
+jogger | say | A jogger ran past our house.
+drizzle | say | It is only a light drizzle.
+pepper | pic | a red bell pepper
+drummer | say | The drummer played a loud beat.
+shopper | say | The shopper pushed a full cart.
+peddler | say | The peddler sold pots and pans.
+golfer | pic | a person swinging a golf club
+trigger | say | Squeeze the trigger on the spray bottle.
+supper | say | We had soup for supper.
+fizzle | say | Wet fireworks just fizzle out.
+platter | say | The turkey is on a big platter.
+uncle | say | My uncle plays the guitar.
+saddle | pic | a horse saddle
+settle | say | The birds settle down at night.
+jingle | say | Bells jingle on the sleigh.
+needle | pic | a sewing needle with thread
+single | say | Not a single cookie was left.
+blacker | say | The night grew blacker.
+glimmer | say | We saw a glimmer of light.
+tumbler | say | She drank milk from a tumbler.
+able | say | I am able to tie my shoes.
+candle | pic | a lit candle
+muddle | say | My socks are all in a muddle.
+dresser | pic | a dresser with drawers
+ankle | pic | a leg and foot, with an arrow to the ankle
+grumble | say | My tummy began to grumble.
+dinner | say | We set the plates for dinner.
+winner | say | The winner got a blue ribbon.
+driver | say | The bus driver waved to us.
+slipper | pic | one fuzzy slipper
+fiddle | say | He plays the fiddle at dances.
+cuddle | say | Puppies like to cuddle.
+shorter | say | My pencil is shorter than yours.
+summer | say | We swim every day in summer.
+riddle | say | Can you solve this riddle?
+mangle | say | A strong wind can mangle an umbrella.
+hobble | say | I had to hobble with one shoe.
+fumble | say | Hold the egg and do not fumble.
+snuggle | say | The kittens snuggle together.
+tangle | say | My hair has a big tangle.
+voter | say | Every voter picks one name.
+rocker | say | Grandpa naps in his rocker.
+writer | say | The writer made a new book.
+better | say | I feel much better now.
+differ | say | Our ideas may differ, and that is fine.
+former | say | We waved to our former teacher.
+flipper | say | The seal waved its flipper.
+order | say | Put the numbers in order.
+kicker | say | Our kicker scored a goal.
+limber | say | Dancers stay limber by stretching.
+barter | say | They barter corn for cloth.
+border | say | The quilt has a blue border.
+sleeper | say | A bear is a good winter sleeper.
+corner | say | Turn right at the next corner.
+render | say | Please render help if you can.
+fable | say | The fable about the fox is funny.
+worker | say | The worker fixed the road.
+older | say | My brother is older than me.
+pebble | say | I have a tiny pebble in my shoe.
+
+## 5 | 53 | Words that end in y
+berry | say | I found one ripe berry.
+lady | say | The lady smiled and waved.
+story | say | Read me a story, please.
+candy | pic | a wrapped candy
+worthy | say | Helping others is a worthy goal.
+foggy | say | It is hard to see when it is foggy.
+roomier | say | The new van is roomier than the car.
+snappy | say | The band played a snappy song.
+sleepily | say | The baby blinked sleepily.
+carry | say | I can carry the groceries.
+fussy | say | My cat is a fussy eater.
+puppies | pic | three puppies in a basket
+penny | pic | a copper penny that says 1 cent
+carried | say | Dad carried me to bed.
+ugly | say | The ugly duckling became a swan.
+happy | pic | a happy smiling face
+neatly | say | She writes her name neatly.
+thirty | say | April has thirty days.
+dirtiest | say | These are my dirtiest socks.
+sixty | say | One minute is sixty seconds.
+berries | pic | a few different berries
+ladies | say | The ladies sang in the choir.
+stories | say | Grandma knows many stories.
+candies | pic | many colorful candies
+silliest | say | That is the silliest hat ever!
+shady | say | We ate lunch in a shady spot.
+likely | say | It will likely rain tonight.
+hurries | say | The rabbit hurries to its hole.
+carries | say | The ant carries a big crumb.
+cozy | say | My blanket is warm and cozy.
+thirsty | say | The thirsty camel drank and drank.
+sadly | say | He waved goodbye sadly.
+witty | say | My witty aunt tells great jokes.
+happier | say | A song makes me happier.
+party | pic | balloons, a cake and party hats
+kitty | say | Here, kitty, come and eat.
+navy | say | He wore a navy blue suit.
+uglier | say | The mask got uglier and funnier.
+baby | pic | a baby
+pony | say | The little pony likes carrots.
+faintly | say | The stars shone faintly.
+scurried | say | The mouse scurried under the stove.
+daddy | say | I gave my daddy a hug.
+funny | say | The monkey made a funny face.
+daily | say | I brush my teeth daily.
+dizzy | say | Spinning makes me dizzy.
+muddy | pic | see the picture | reading/mud
+fifty | say | There are fifty states.
+happiest | say | This is my happiest day.
+jury | say | The jury listened to both sides.
+ivy | say | Green ivy grows on the wall.
+bunny | pic | see the picture | animal-rabbit
+parties | say | I love birthday parties.
+babies | pic | three babies sitting in a row
+ponies | say | Two ponies trotted by.
+fairies | say | The story is about tiny fairies.
+seventy | say | Grandpa is seventy years old.
+bodies | say | Exercise keeps our bodies strong.
+sunniest | say | Sit in the sunniest window.
+nutty | say | The bread has a nutty taste.
+chillier | say | It is chillier in the shade.
+funnier | say | This joke is funnier than that one.
+forty | say | It rained for forty days and nights.
+hardly | say | I can hardly wait!
+gravy | say | Pour gravy on the potatoes.
+twenty | pic | the number 20 with twenty dots
+happily | say | The birds sang happily.
+gladly | say | I will gladly help you.
+funniest | say | You tell the funniest stories.
+hurry | say | Hurry, the bus is here!
+
+## 6 | 54 | Two- and three-part words
+snowball | pic | a round snowball in a mitten
+herself | say | She made the cake by herself.
+Columbus | say | Columbus crossed the sea in three ships.
+agreement | say | We made an agreement to share.
+winner | say | The winner got a blue ribbon.
+yesterday | say | It rained all day yesterday.
+Thursday | say | Our class has music on Thursday.
+Tuesday | say | The day after Monday is Tuesday.
+hamburger | pic | a hamburger
+showers | say | April showers help the flowers.
+awnings | say | The shops have striped awnings.
+cartoon | say | We watched a funny cartoon.
+under | say | My shoes are under the bed.
+scarlet | say | The bird has scarlet feathers.
+oatmeal | say | I like raisins in my oatmeal.
+enjoyment | say | She reads books for enjoyment.
+punishment | say | His punishment was to miss the game.
+western | say | The sun sets in the western sky.
+window | pic | a window
+undercut | say | The river undercut its muddy bank.
+compliment | say | A nice compliment makes people smile.
+around | say | We walked around the pond.
+raincoat | pic | a yellow raincoat
+seaport | say | Many ships stop at the seaport.
+borrow | say | May I borrow your eraser?
+classroom | pic | a classroom with desks and a board
+September | say | School starts in September.
+gardener | say | The gardener planted tulips.
+mailbox | say | I put the letter in the mailbox.
+always | say | I always wear my helmet.
+joyful | say | We sang a joyful song.
+steamboat | say | The steamboat went down the river.
+numbers | pic | the numbers 1, 2 and 3 in different colors
+jeweler | say | The jeweler fixed her ring.
+swallow | say | Chew your food before you swallow.
+author | say | The author signed my book.
+railroad | say | The railroad goes through the mountains.
+Easter | say | We visit Grandma on Easter.
+belongs | say | This mitten belongs to my sister.
+widow | say | We take meals to the kind widow.
+reply | say | He sent a quick reply.
+shadow | pic | a child standing in the sun with a dark shadow on the ground
+pardon | say | Pardon me, may I get by?
+teaspoon | say | Add one teaspoon of sugar.
+sunbeam | say | The cat slept in a sunbeam.
+booklet | say | The game came with a booklet.
+computer | pic | a desktop computer with a keyboard
+electric | say | Our new car is electric.
+return | say | Please return the books on time.
+Jefferson | say | Jefferson was our third president.
+confess | say | I confess that I ate the cookie.
+counter | say | The bread is on the counter.
+shortest | say | The shortest child stood in front.
+Sunday | say | We go to church on Sunday.
+annoy | say | Loud drums annoy the cat.
+lantern | pic | a glowing lantern
+kangaroo | pic | a kangaroo
+Monday | say | We go back to school on Monday.
+yellow | pic | a splash of yellow paint
+November | say | The leaves are gone in November.
+continent | say | Africa is a large continent.
+flowers | pic | a bunch of flowers
+butterfly | pic | a butterfly
+tower | pic | a tall stone tower
+smartest | say | The smartest fox found the way out.
+repeat | say | Please repeat the question.
+untrue | say | The silly rumor was untrue.
+toaster | pic | a toaster with two slices of bread
+Saturday | say | We sleep late on Saturday.
+goodness | say | Her heart is full of goodness.
+understand | say | Now I understand the game.
+birthday | say | Happy birthday to you!
+Mexico | say | My friend comes from Mexico.
+August | say | It is very hot in August.
+burglar | say | The dog scared the burglar away.
+winter | pic | a snowy winter scene with bare trees
+seagull | pic | a white and gray seagull at the sea
+mineral | say | Salt is a mineral.
+moment | say | Wait here for a moment.
+spelling | say | I am good at spelling.
+unequal | say | The two slices are unequal.
+checker | say | I moved my red checker.
+pendulum | say | The pendulum swings back and forth.
+seaside | say | We found shells at the seaside.
+butter | pic | a stick of butter on a dish
+caboose | say | The last car is the caboose.
+remember | say | Remember to feed the fish.
+gladness | say | Her song was full of gladness.
+youthful | say | Grandma has a youthful laugh.
+zigzag | pic | a zigzag line
+harmony | say | The choir sang in harmony.
+dental | say | Brush well for good dental health.
+transfer | say | Transfer the plant to a bigger pot.
+internet | say | This game needs no internet.
+piston | say | The piston moves up and down.
+impact | say | Kind words have a big impact.
+
+## 6 | 56 | are, air, ear, eer
+care | say | We take good care of our pets.
+deer | pic | a brown deer with white spots
+wear | say | I wear mittens in winter.
+snare | say | He tapped the snare drum.
+fear | say | I have no fear of the dark.
+hair | pic | a head with long hair
+mare | say | The mare stood by her foal.
+air | say | The balloon is full of air.
+dear | say | You are a dear friend.
+fare | say | We paid the bus fare.
+spear | say | The hunter carved a spear.
+spare | say | We keep a spare tire in the trunk.
+chair | pic | a chair
+year | say | A year has twelve months.
+hare | say | The hare has long ears.
+stair | say | The cat sat on the bottom stair.
+clear | say | The water is so clear.
+share | say | Let us share this orange.
+pair | say | I need a new pair of gloves.
+near | say | We live near the school.
+rare | say | It is rare to see a comet.
+ear | pic | an ear
+bare | say | The trees are bare in winter.
+steer | say | Steer the sled to the left.
+square | pic | a blue square
+hear | say | I hear music outside.
+glare | say | Sunglasses stop the glare.
+fair | say | We take turns to be fair.
+pare | say | Pare the apple with a small knife.
+blare | say | The trumpets blare in the parade.
+dare | say | I would not dare to wake the bear.
+scare | say | The mask did not scare me.
+tear | say | One tear ran down my cheek.
+stare | say | It is not polite to stare.
+bear | pic | a brown bear
+flare | say | The boat sent up a bright flare.
+pear | pic | a green pear
+peer | say | Owls peer into the dark.
+cheer | say | We cheer for our team.
+
+## 6 | 57 | ce, ci, cy
+rice | pic | a bowl of white rice
+twice | say | I knocked twice on the door.
+mice | pic | three gray mice
+since | say | I have been up since six.
+mince | say | Mince the onion into tiny bits.
+princess | pic | a princess with a crown and a long dress
+recess | say | We play tag at recess.
+circus | pic | a striped circus tent
+cinch | say | That easy test was a cinch.
+parcel | say | A parcel came in the mail.
+mincing | say | The cook is mincing garlic.
+cereal | pic | a bowl of cereal with milk
+groceries | pic | a paper bag full of food
+citizen | say | A good citizen helps the town.
+chance | say | Give everyone a chance to play.
+glanced | say | He glanced at the clock.
+cent | say | A penny is one cent.
+mercy | say | The judge showed mercy.
+notice | say | Did you notice my new haircut?
+grace | say | We say grace before we eat.
+space | pic | planets and stars with a rocket
+service | say | The waiter gave us good service.
+city | pic | a city with tall buildings
+ace | pic | the ace of hearts, a playing card
+face | say | Wash your face with warm water.
+place | say | This is my favorite place to read.
+pencil | pic | a yellow pencil
+office | say | My aunt works in an office.
+braces | pic | a smile with braces on the teeth
+sentence | say | A sentence ends with a period.
+cell | say | A cell is too tiny to see.
+science | say | We grow beans in science class.
+forced | say | The storm forced us to stay inside.
+bouncing | say | The ball is bouncing down the steps.
+police | pic | a police car with lights
+glance | say | Take a quick glance at the map.
+sliced | say | Dad sliced the watermelon.
+ounces | say | The kitten drank two ounces of milk.
+lacy | say | The curtains are white and lacy.
+concert | say | We played drums in the concert.
+choice | say | You made a wise choice.
+circle | pic | a red circle
+fancy | say | She wore fancy shoes.
+spruce | say | A spruce stands by our house.
+advice | say | My grandpa gives good advice.
+prince | pic | a prince with a small crown and a cape
+icing | say | The cake has lemon icing.
+raced | say | We raced to the tree.
+pounced | say | The kitten pounced on the toy.
+fences | say | Horses can jump over fences.
+ounce | say | A slice of bread weighs one ounce.
+peace | say | We pray for peace.
+cider | say | We drink warm cider in the fall.
+France | say | Paris is a city in France.
+voice | say | Use a quiet voice indoors.
+center | say | Put the flowers in the center.
+practice | say | I practice the piano every day.
+officer | say | The officer helped us cross.
+traced | say | I traced my hand on paper.
+cyclist | pic | a person riding a bicycle with a helmet
+lace | say | Your shoe lace is loose.
+slice | pic | a slice of pizza
+truce | say | They stopped the game and called a truce.
+pace | say | The turtle keeps a slow pace.
+trace | say | Trace the letter with your finger.
+race | say | The turtle won the race.
+spaced | say | The fence posts are evenly spaced.
+cement | say | The workers poured cement.
+
+## 6 | 58 | ge, gi, gy, dge
+smudgy | say | My smudgy glasses need cleaning.
+edge | say | Stay away from the edge.
+cabbage | pic | a green cabbage
+fringe | say | The cowboy vest has a fringe.
+logic | say | Use logic to solve the puzzle.
+ridge | say | Goats stood on the mountain ridge.
+ginger | say | Mom put ginger in the cookies.
+hedge | say | A bird lives in the hedge.
+fidgety | say | The children got fidgety in the car.
+package | pic | a brown package tied with string
+pigeon | pic | a gray pigeon
+bulge | say | The squirrel's cheeks bulge with nuts.
+gem | pic | a blue gem
+forge | say | The blacksmith works at his forge.
+urge | say | I felt an urge to dance.
+fudge | pic | squares of chocolate fudge
+charging | say | The phone is charging.
+huge | say | The whale is huge.
+damaged | say | The storm damaged our roof.
+urgent | say | This letter is urgent.
+cage | pic | a bird cage
+nudged | say | The cow nudged her calf.
+sledge | say | Dogs pulled the sledge over the snow.
+danger | say | The sign warns us of danger.
+engineer | say | The engineer drives the train.
+manager | say | The manager runs the store.
+nudging | say | The goat is nudging my pocket.
+larger | say | An orange is larger than a grape.
+changing | say | The leaves are changing color.
+pledged | say | We pledged to keep the park clean.
+stingy | say | The stingy man learned to share.
+lodge | say | We slept in a lodge in the woods.
+gentleman | say | The gentleman held the door for us.
+budge | say | The heavy rock would not budge.
+digital | say | My digital watch lights up.
+ledge | say | The cat sat on the window ledge.
+wedge | say | I ate a wedge of cheese.
+strangers | say | New neighbors are not strangers for long.
+tinge | say | The sky had a tinge of pink.
+change | say | Change your wet socks.
+gym | say | We play basketball in the gym.
+wages | say | He saves part of his wages.
+page | say | Turn the page, please.
+nudges | say | The pony nudges me for treats.
+luggage | pic | two suitcases
+gently | say | Hold the baby gently.
+gadget | say | This gadget peels apples.
+strange | say | I heard a strange noise.
+bridge | pic | a bridge over a river
+budget | say | Our family has a budget.
+dodge | say | Dodge the ball if you can.
+stage | pic | a stage with red curtains
+badge | pic | a gold star badge
+rage | say | The king calmed his rage.
+germs | say | Soap washes away germs.
+grudge | say | Forgive, and do not hold a grudge.
+passage | say | A secret passage led outside.
+gymnast | say | The gymnast did a cartwheel.
+message | say | I left a message for you.
+manage | say | I can manage it by myself.
+general | say | The general led his army home.
+energy | say | Puppies have lots of energy.
+age | say | What age is your sister?
+engine | say | The car engine is loud.
+hinges | say | The door squeaks on its hinges.
+strangest | say | That is the strangest fish of all.
+garbage | say | We take out the garbage on Monday.
+orange | pic | an orange
+
+## 7 | 59 | -ing, long vowels
+saving | say | I am saving my coins for a bike.
+making | say | We are making a snow fort.
+fading | say | The sunlight is fading.
+lining | say | My coat has a warm lining.
+diving | pic | see the picture | drill/dive
+stroking | say | She is stroking the soft rabbit.
+hoping | say | I am hoping for snow.
+filing | say | He is filing the papers.
+liking | say | The soup is to my liking.
+scraping | say | Dad is scraping the old paint.
+flaking | say | The crust is flaking.
+waving | pic | see the picture | drill/child
+doting | say | The doting father hugged his son.
+tiling | say | They are tiling the bathroom floor.
+striping | say | The workers are striping the road.
+chasing | say | The dog is chasing a squirrel.
+shining | say | The sun is shining.
+tubing | say | We went tubing on the lake.
+gliding | say | The eagle is gliding above us.
+roping | say | The cowgirl is roping a calf.
+caving | pic | see the picture | drill/cave
+shaving | pic | see the picture | drill/shave
+riding | say | I am riding my scooter.
+taping | say | She is taping the torn map.
+waking | say | The baby is waking up.
+shaking | say | The wet dog is shaking.
+dating | say | I am dating each letter I write.
+timing | say | The coach is timing the race.
+dining | say | We ate in the dining room.
+ruling | say | A wise queen is ruling the land.
+moping | say | He stopped moping and came to play.
+grating | say | Mom is grating the cheese.
+sliding | pic | see the picture | spelling/slide
+using | say | Are you using the red crayon?
+raving | say | They are raving about your cookies.
+wiping | say | I am wiping up the spill.
+tuning | say | He is tuning his guitar.
+pruning | say | Grandpa is pruning the roses.
+rating | say | We gave the movie a good rating.
+driving | pic | see the picture | spelling/drive
+shading | say | I am shading my picture with gray.
+swiping | say | The cat is swiping at a fly.
+gazing | say | We are gazing at the stars.
+craving | say | I have a craving for pickles.
+stating | say | The sign is stating the rules.
+taming | say | She is taming the wild horse.
+mining | say | They are mining for gold.
+firing | say | We are firing our clay pots.
+paving | say | They are paving our street.
+snoring | say | Grandpa is snoring loudly.
+baking | say | We are baking banana bread.
+naming | say | We are naming the new kittens.
+sloping | say | The sloping yard is fun for sledding.
+taking | say | I am taking my dog for a walk.
+stapling | say | She is stapling the pages together.
+tiring | say | The long hike was tiring.
+spiking | say | The girl is spiking the volleyball.
+chiming | say | The tall clock is chiming.
+smiling | pic | see the picture | spelling/smile
+scoping | say | The bird is scoping out the garden.
+going | say | Where are you going?
+skating | pic | see the picture | drill/skate
+poking | say | A bunny is poking its head out.
+biking | pic | see the picture | drill/cyclist
+sizing | say | The tailor is sizing the jacket.
+
+## 7 | 61 | se, si, sy, the, thi
+pleased | say | The teacher was pleased with us.
+poise | say | The dancer stood with poise.
+pansy | say | A purple pansy grew in the pot.
+wither | say | Flowers wither when it is too dry.
+other | say | I found my other glove.
+soothing | say | The song was soft and soothing.
+father | say | My father can whistle.
+rather | say | I would rather have water.
+rouse | say | The smell of pancakes will rouse him.
+seething | say | The angry sea was seething.
+rose | pic | a red rose
+mother | say | The ducklings follow their mother.
+tease | say | Please do not tease the cat.
+amusing | say | The monkeys are amusing.
+fuse | say | The lights went out when a fuse blew.
+gather | say | Squirrels gather nuts.
+rosy | say | Her cheeks are rosy from the cold.
+noise | say | What made that noise?
+cheese | pic | a wedge of yellow cheese with holes
+brother | say | My brother shares his toys.
+praise | say | The coach gave us praise.
+teething | say | The baby is teething.
+noisy | say | The playground is noisy.
+easy | say | This game is easy.
+daisy | pic | a white daisy with a yellow middle
+bother | say | Do not bother the sleeping dog.
+excuse | say | Excuse me, is this your pen?
+pause | say | Pause the movie, please.
+wise | say | The wise man built on rock.
+closed | say | The store is closed today.
+lather | say | Shampoo makes a thick lather.
+nose | pic | a nose
+raise | say | Raise your hand to answer.
+close | say | Please close the door.
+hose | pic | a green garden hose with water coming out
+bathe | say | Elephants bathe in the river.
+these | say | Are these your mittens?
+breathe | say | Whales come up to breathe.
+whether | say | I wonder whether it will snow.
+choose | say | Choose a book for bedtime.
+please | say | May I please have a turn?
+rise | say | The balloons rise into the sky.
+because | say | I laughed because it was funny.
+those | say | I like those red boots.
+loathe | say | Cats loathe getting wet.
+supposing | say | Supposing it rains, we can play inside.
+suppose | say | I suppose we can stay longer.
+house | pic | a house with a door and windows
+
+## 7 | 62 | Silent letters
+listen | say | Listen to the rain.
+knitting | pic | two needles with half a scarf and a ball of yarn
+sign | say | The sign says the shop is open.
+wrap | say | Help me wrap the present.
+sword | pic | a sword
+bustle | say | The market is full of bustle.
+hasten | say | We must hasten to catch the train.
+castle | pic | a castle with towers
+wrote | say | I wrote a letter to my cousin.
+knelt | say | The knight knelt before the queen.
+knave | say | The knave took the tarts.
+thumb | pic | a hand, with an arrow to the thumb
+often | say | We often eat outside.
+gristle | say | The dog chewed the gristle.
+Psalm | say | We read a Psalm at church.
+gnarled | say | The old tree is gnarled.
+doubt | say | I have no doubt you can do it.
+wrong | say | I took the wrong turn.
+wreath | pic | a green Christmas wreath with a red bow
+answer | say | I know the answer!
+lamb | pic | a little white lamb
+christen | say | They will christen the baby today.
+numb | say | My toes are numb from the snow.
+knuckles | say | I tapped the door with my knuckles.
+kneel | pic | a person kneeling on one knee
+knock | say | I heard a knock at the door.
+hour | say | We waited for one hour.
+knack | say | She has a knack for drawing.
+aghast | say | He was aghast at the big mess.
+whistle | pic | a referee's whistle
+wrist | pic | a hand and arm, with an arrow to the wrist
+thistle | say | A thistle has sharp prickles.
+knife | pic | a table knife
+write | pic | a hand writing on lined paper
+comb | pic | a comb
+half | pic | half an apple
+debt | say | He paid his debt.
+written | say | She has written a poem.
+honor | say | It is an honor to meet you.
+design | say | I made a design with beads.
+fasten | say | Fasten your seat belt.
+know | say | I know your name.
+knit | say | Grandma will knit me a hat.
+knew | say | I knew you could do it!
+bristles | say | My toothbrush has soft bristles.
+gnu | say | A gnu is a big animal in Africa.
+calm | say | The lake is calm this morning.
+known | say | I have known her for years.
+climb | pic | a child climbing a tree
+wrest | say | The puppy tried to wrest the sock away.
+gnash | say | Beavers gnash their teeth on wood.
+gnat | say | A tiny gnat flew by my ear.
+knot | pic | a rope tied in a knot
+honest | say | An honest person tells the truth.
+hustle | say | Hustle, or we will miss the bus!
+wring | say | Wring the water out of the towel.
+yolk | pic | a fried egg, with an arrow to the yellow yolk
+wrench | pic | a metal wrench
+rustle | say | I hear the leaves rustle.
+rhyme | say | The words cat and hat rhyme.
+gnaw | say | Dogs like to gnaw on bones.
+plumber | say | The plumber fixed the leak.
+wretched | say | The wretched old shack fell down.
+wretch | say | The poor wretch found a kind friend.
+rhythm | say | Clap to the rhythm of the song.
+jostle | say | People jostle to see the parade.
+soften | say | The butter will soften in the sun.
+nestle | say | Chicks nestle under the hen.
+knee | pic | a leg, with an arrow to the knee
+wrestle | say | The bear cubs wrestle in the grass.
+knob | pic | a door, with an arrow to its round knob
+crumb | say | The ant found a crumb.
+limb | say | The owl sat on a limb of the tree.
+
+## 7 | 63 | Silent gh
+ought | say | We ought to say thank you.
+caught | say | I caught the ball!
+neighbor | say | Our neighbor gave us tomatoes.
+bought | say | We bought a new lamp.
+naught | say | All his worry was for naught.
+eight | pic | the number 8 with eight dots
+daughter | say | The queen has one daughter.
+night | pic | a dark sky with the moon and stars over a house
+freight | say | The long train carries freight.
+straight | say | Draw a straight line.
+thought | say | I thought of a good idea.
+sought | say | The explorer sought a new path.
+weight | say | The vet checked the puppy's weight.
+brought | say | He brought snacks for everyone.
+tight | say | These old shoes are too tight.
+eighty | say | My great-grandma is eighty.
+plight | say | They heard of the whale's plight and helped.
+fight | say | Good friends talk and do not fight.
+right | say | Turn right at the red barn.
+naughty | say | The naughty goat ate my hat.
+slight | say | I have a slight cold.
+fought | say | The firefighters fought the flames.
+taught | say | Dad taught me to ride a bike.
+sight | say | The rainbow was a lovely sight.
+light | pic | see the picture | drill/bulb
+eighteen | say | My cousin is eighteen years old.
+sigh | say | She sat down with a happy sigh.
+fright | say | The loud bang gave us a fright.
+sleigh | pic | a red sleigh in the snow
+flight | say | Our flight leaves at noon.
+weigh | say | Weigh the bananas on the scale.
+lightning | pic | a bolt of lightning
+thigh | say | Your thigh is above your knee.
+high | say | The kite is high in the sky.
+nigh | say | Nigh is an old word for near.
+bright | say | The sun is very bright.
+might | say | We might see a deer today.
+flashlight | extra | our own, only for Level Reading | drill/flashlight
+doughnut | extra | our own, only for Level Reading | things/donut
+
+## 7 | 64 | ph, gh that say f
+telephone | pic | an old telephone with a cord
+enough | say | We have enough cookies for everyone.
+trophy | pic | a gold trophy cup
+phone | pic | a cell phone
+orphan | say | The orphan found a loving family.
+laughter | say | The room was full of laughter.
+pamphlet | say | The museum gave us a pamphlet.
+cough | say | Cover your mouth when you cough.
+hyphen | say | A hyphen is a short line between words.
+roughly | say | It takes roughly ten minutes.
+elephant | pic | an elephant
+phonics | say | We learn letter sounds in phonics.
+phrase | say | Say the phrase after me.
+prophet | say | The prophet spoke to the people.
+alphabet | say | I can sing the alphabet.
+tough | say | A turtle has a tough shell.
+nephew | say | My uncle calls me his nephew.
+triumph | say | Learning to swim was a triumph.
+dolphin | pic | a dolphin jumping out of the water
+photograph | say | Smile for the photograph.
+photo | pic | a photo of a family in a frame
+paragraph | say | I wrote a paragraph about frogs.
+phoned | say | My aunt phoned us last night.
+autograph | say | The singer signed an autograph for me.
+trough | say | The pigs eat from a trough.
+coughing | say | I drank tea and stopped coughing.
+pharmacy | say | We get medicine at the pharmacy.
+laughs | say | My baby sister laughs at me.
+rough | say | The bark of the tree is rough.
+phony | say | The clown wore a phony nose.
+orphanage | say | They gave toys to the orphanage.
+laugh | pic | a laughing face
+physical | say | Running is good physical exercise.
+phonetic | say | A phonetic word sounds like it looks.
+laughing | say | We could not stop laughing.
+daughter | say | The queen has one daughter.
+
+## 7 | 66 | ea in heard, dread, steak
+earth | pic | the planet Earth
+pearl | say | The oyster had a pearl inside.
+heard | say | I heard an owl last night.
+search | say | We search for shells on the beach.
+learn | say | I want to learn to skate.
+dread | say | I do not dread the dentist.
+ready | say | Are you ready to go?
+breakfast | say | I eat eggs for breakfast.
+wealthy | say | The wealthy woman built a school.
+heaven | say | Our Father is in heaven.
+head | pic | see the picture | drill/boy
+threads | pic | see the picture | things/thread
+bread | pic | a loaf of sliced bread
+great | say | We had a great time.
+break | say | Be careful, the cup can break.
+steak | pic | see the picture | things/steak
+heavy | say | The box of books is heavy.
+deaf | say | My deaf friend talks with her hands.
+dead | say | We raked up the dead leaves.
+breaks | say | The sun breaks through the clouds.
+pearls | pic | a string of white pearls
+steady | say | Keep the ladder steady.
+sweat | say | Hot days make me sweat.
+leather | say | The boots are made of leather.
+feather | pic | one blue feather
+tread | say | Tread softly, the baby is asleep.
+breath | say | Take a deep breath.
+health | say | Vegetables are good for your health.
+spread | say | Spread the jam on the toast.
+heather | say | Purple heather grows on the hills.
+meant | say | I meant to call you.
+threaded | say | Mom threaded the needle.
+dreaded | say | The dreaded test was easy.
+sweater | pic | a knitted sweater
+wealth | say | Good friends are a kind of wealth.
+
+## 8 | 67 | ie, ui, u in push
+brief | say | The storm was loud but brief.
+grateful | say | I am grateful for my family.
+pierce | say | The needle can pierce the cloth.
+bashful | say | The bashful boy hid behind his dad.
+belief | say | My belief is that people are good.
+helpful | say | You are very helpful.
+fruitful | say | The apple tree was fruitful this year.
+believes | say | My mom believes in me.
+juicy | say | This peach is so juicy!
+piece | say | May I have a piece of cake?
+brownie | pic | a square chocolate brownie
+pier | say | We fish from the end of the pier.
+thief | say | The guard stopped the thief.
+bull | pic | a bull with horns
+cheerful | pic | see the picture | happy
+bush | pic | a round green bush
+awful | say | The medicine tastes awful.
+careful | say | Be careful on the ice.
+butcher | say | We buy meat from the butcher.
+fruit | pic | a bowl of fruit
+handful | say | Take a handful of nuts.
+fiend | say | The fiend in the tale ran away.
+wasteful | say | It is wasteful to leave lights on.
+grief | say | Friends help us in times of grief.
+pudding | say | We had chocolate pudding.
+push | pic | a child pushing a big box
+niece | say | My niece is two years old.
+full | say | The glass is full to the top.
+siege | say | The castle stood strong in the siege.
+yield | say | Cars must yield to people walking.
+priest | say | The priest blessed the people.
+fierce | say | The fierce lion roared.
+bullet | say | The bullet train is very fast.
+shrieked | say | We shrieked on the water slide.
+suit | pic | a man's suit with a tie
+bruise | say | I have a bruise on my knee.
+nuisance | say | That buzzing fly is a nuisance.
+chief | say | The fire chief let us see the truck.
+shriek | say | The children shriek with joy.
+cushion | say | Sit on the soft cushion.
+believe | say | I believe you can do it.
+shield | pic | a knight's shield
+thieves | say | The police caught the thieves.
+pushy | say | Wait your turn and do not be pushy.
+put | say | Put your shoes by the door.
+pushing | say | We are pushing the stuck car.
+pull | pic | a child pulling a wagon
+juice | pic | a glass of orange juice
+field | say | Cows graze in the field.
+
+## 8 | 68 | wa, qua, ou
+curious | say | The curious cat looked in the box.
+warrior | say | The brave warrior protected his people.
+what | say | Guess what I found!
+washing | pic | hands being washed under water with soap
+swamp | say | Alligators live in the swamp.
+trouble | say | Call me if you have trouble.
+squad | say | The rescue squad came fast.
+double | say | I would like a double scoop.
+touchy | say | Let him rest, he is touchy today.
+enormous | say | The dinosaur was enormous.
+quarrel | say | They had a quarrel and then made up.
+gorgeous | say | What a gorgeous sunset!
+warmer | say | It is warmer by the fire.
+swan | pic | a white swan
+watchful | say | The watchful dog guards the sheep.
+squash | pic | see the picture | things/butternut-squash
+cousins | say | All my cousins came to the lake.
+younger | say | I help my younger sister.
+wander | say | Sheep wander over the hills.
+squabble | say | Seagulls squabble over bread.
+quantity | say | We need a large quantity of flour.
+dangerous | say | Playing near the road is dangerous.
+wandering | say | We found the wandering lamb.
+quarter | pic | a silver quarter that says 25 cents
+generous | say | It was generous of you to share.
+reward | say | She got a reward for finding the dog.
+jealous | say | Our cat is jealous of the new kitten.
+want | say | I want to see the ocean.
+war | say | We pray for the war to end.
+quality | say | These boots are of good quality.
+serious | say | The judge had a serious face.
+nervous | say | I was nervous, but I sang well.
+courage | say | It takes courage to say sorry.
+famous | say | The famous singer waved to us.
+marvelous | say | The fireworks were marvelous.
+warden | say | The park warden feeds the deer.
+warn | say | Lighthouses warn ships of rocks.
+water | pic | a glass of water being poured
+watchman | say | The night watchman has a flashlight.
+young | say | The young bird cannot fly yet.
+swaddling | say | The baby lay in swaddling clothes.
+warfare | say | The treaty ended the warfare.
+cousin | say | My cousin taught me a card game.
+wardrobe | pic | see the picture | things/wardrobe
+warning | say | The red light is a warning.
+religious | say | We sing religious songs at church.
+couple | say | A couple of ducks swam by.
+watch | pic | a wrist watch
+waterfall | pic | a waterfall
+touch | say | Do not touch the hot stove.
+country | say | Canada is a large country.
+wash | say | Wash the apples before you eat them.
+couples | say | The couples danced to the music.
+squat | say | Squat down and touch the floor.
+
+## 8 | 69 | cial, sion, tion, sure, ture
+exception | say | Every rule has an exception.
+redemption | say | The sad story ended in redemption.
+addition | pic | see the picture | drill/addition
+permission | say | Ask for permission before you go.
+cautious | say | The cautious deer looked around.
+future | say | In the future I want to fly planes.
+delicious | say | The soup smells delicious.
+special | say | Today is a special day.
+question | pic | see the picture | drill/question
+action | say | The movie has lots of action.
+patient | say | Be patient while the cake bakes.
+vicious | say | The dog looked vicious but was gentle.
+nature | say | We saw birds on our nature walk.
+vacation | pic | see the picture | beach
+occasion | say | We dress up for a big occasion.
+mixture | say | Pour the mixture into the pan.
+nation | say | Our nation has a flag.
+gracious | say | The gracious lady gave us tea.
+television | pic | a television
+expression | say | He had a surprised expression.
+subtraction | pic | see the picture | drill/subtraction
+pictures | pic | see the picture | drill/photo
+pleasure | say | It is a pleasure to see you.
+salvation | say | We thank God for our salvation.
+measure | say | Measure the board with a ruler.
+station | say | The train stops at the station.
+precious | say | Every child is precious.
+anxious | say | The anxious puppy waited by the door.
+natural | say | Honey is a natural sweetener.
+mention | say | Did I mention that I love pizza?
+treasure | pic | see the picture | drill/treasure
+fraction | pic | see the picture | drill/fraction
+education | say | A good education helps you grow.
+usual | say | We sat in our usual seats.
+mansion | say | The mansion has twenty rooms.
+vacations | say | We love our summer vacations.
+fractions | say | We cut a pie to learn fractions.
+suspicious | say | The dog was suspicious of the vacuum.
+division | pic | see the picture | drill/division
+caution | say | Use caution on the wet floor.
+fiction | say | A story that is made up is fiction.
+pension | say | Grandpa gets a pension every month.
+racial | say | We learned about people who wanted racial fairness.
+attention | say | Pay attention to the teacher.
+social | say | Ants are social insects.
+casual | say | We wear casual clothes on Saturday.
+actual | say | The toy is half the actual size.
+picture | say | I drew a picture of our dog.
+auction | say | They sold the old car at an auction.
+separation | say | The friends met again after a long separation.
+visual | say | A map is a visual guide.
+missionary | say | The missionary taught people about Jesus.
+traction | say | Snow tires have good traction.
+mentioned | say | She mentioned that you like frogs.
+ancient | say | The pyramids are ancient.
+questions | say | My little brother asks many questions.
+
+## 8 | 70 | -ive, -or, -ance, -ence, -some
+visitor | say | A visitor knocked on our door.
+income | say | Selling eggs gives us some income.
+influence | say | Be a good influence on your friends.
+lonesome | say | The lonesome puppy found a friend.
+importance | say | We learned the importance of sleep.
+awesome | say | Your drawing is awesome!
+appearance | say | The sun made an appearance at noon.
+janitor | say | The janitor keeps our school clean.
+motor | say | The boat has a small motor.
+captive | say | They set the captive eagle free.
+sailor | pic | a sailor in a white hat and blue collar
+doctor | pic | a doctor in a white coat with a stethoscope
+outcome | say | We were happy with the outcome.
+residence | say | The White House is the president's residence.
+expensive | say | The gold ring is expensive.
+razor | pic | see the picture | drill/razor
+tailor | say | The tailor made him a suit.
+flavor | say | Mint is my favorite flavor.
+welcome | say | Welcome to our home!
+positive | say | I am positive that I locked the door.
+native | say | Kangaroos are native to Australia.
+detective | pic | a detective with a magnifying glass
+elevator | pic | an elevator with open doors and buttons
+providence | say | We trust in the providence of God.
+confidence | say | She sang with confidence.
+preference | say | My preference is apple juice.
+performance | say | The class clapped after our performance.
+annoyance | say | The dripping tap is an annoyance.
+maintenance | say | Cars need regular maintenance.
+bothersome | say | The flies were bothersome.
+troublesome | say | The troublesome knot came loose.
+worrisome | say | The dark clouds look worrisome.
+winsome | say | The baby has a winsome smile.
+handsome | say | The handsome prince rode a white horse.
+become | say | Caterpillars become butterflies.
+instructor | say | My swimming instructor is patient.
+tiresome | say | The long drive was tiresome.
+conductor | say | The conductor took our tickets.
+nuisance | say | That buzzing fly is a nuisance.
+patience | say | It takes patience to fish.
+attentive | say | The attentive nurse checked on me.
+twosome | say | The dancing twosome won a prize.
+gruesome | say | The gruesome mask was only rubber.
+tractor | extra | our own, only for Level Reading | tractor
+mirror | extra | our own, only for Level Reading | mirror
+scissors | extra | our own, only for Level Reading | scissors
+
+## 8 | 72 | Three-, four- and five-part words
+tomorrow | say | We leave for the beach tomorrow.
+yesterday | say | It rained all day yesterday.
+understand | say | Now I understand the game.
+unselfishly | say | She unselfishly gave away her seat.
+awkwardly | say | The baby giraffe walked awkwardly.
+transportation | say | Buses and trains are transportation.
+invitation | say | I got an invitation to a party.
+Americanism | say | The word cookie is an Americanism.
+misunderstand | say | Speak clearly so nobody will misunderstand.
+impractical | say | Sandals are impractical in the snow.
+patiently | say | We waited patiently in line.
+extraordinary | say | The magician did extraordinary tricks.
+wonderful | say | You did a wonderful job!
+Mississippi | pic | see the picture | states/mississippi
+independence | say | America celebrates its independence in July.
+resolution | say | My resolution is to read every day.
+Valentine | pic | see the picture | drill/valentine
+righteousness | say | The good king ruled with righteousness.
+decisions | say | Think before you make big decisions.
+February | say | The shortest month is February.
+Thanksgiving | pic | see the picture | things/roast-turkey
+fashionable | say | Her fashionable hat had a feather.
+multiplication | pic | see the picture | drill/multiplication
+thunderous | say | The crowd gave thunderous applause.
+newspapers | pic | see the picture | drill/newspaper
+medicine | pic | a medicine bottle and a spoon
+difficulty | say | We climbed the hill without difficulty.
+permanent | say | Permanent ink does not wash out.
+temporary | say | The butterfly tattoo is temporary.
+vegetation | say | The jungle has thick vegetation.
+conversation | say | We had a long conversation at lunch.
+tragedy | say | Neighbors helped each other after the tragedy.
+communication | say | Whale songs are a form of communication.
+demonstrate | say | Let me demonstrate how it works.
+composition | say | I wrote a composition about my summer.
+constitution | say | The constitution holds our nation's laws.
+librarian | say | The librarian helped me find a book.
+administrator | say | The school administrator greeted us.
+university | say | My sister studies at the university.
+secretary | say | The secretary answered the phone.
+restaurant | say | We had noodles at a restaurant.
+superintendent | say | The superintendent visited our school.
+information | say | Maps give us useful information.
+surroundings | say | The lizard blends into its surroundings.
+privilege | say | Staying up late is a privilege.
+religious | say | We sing religious songs at church.
+neighborhood | say | Our neighborhood has a big park.
+patriotism | say | They flew the flag to show patriotism.
+allegiance | say | The knights promised allegiance to the king.
+manufacture | say | Factories manufacture toys and cars.
+workmanship | say | The chair shows fine workmanship.
+affectionate | say | The affectionate dog licked my face.
+cheerfulness | say | Her cheerfulness made us all smile.
+fellowship | say | We enjoy fellowship with our friends.
+trustworthy | say | A trustworthy friend keeps promises.
+responsibility | say | Feeding the cat is my responsibility.
+disagreeable | say | The old milk had a disagreeable smell.
+companion | say | A dog is a loyal companion.
+cooperation | say | With cooperation, we finished the puzzle.
+instrument | pic | see the picture | guitar
+pronunciation | say | Practice the pronunciation of each word.
+toleration | say | Toleration helps people live in peace.
+translation | say | I read a translation of the story.
+government | say | The government builds roads and schools.
+appointment | say | I have an appointment with the dentist.
+inspiration | say | The mountains gave the painter inspiration.
+unhappiness | say | A hug can chase away unhappiness.
+emergency | pic | see the picture | ambulance
+president | say | The president gave a speech.
+attractive | say | The garden looks attractive in spring.
+wonderfully | say | The violin was played wonderfully.
+mysterious | say | We heard a mysterious sound.
+composer | say | The composer wrote a new song.
+reproduction | say | This painting is a reproduction.
+conclusion | say | The story has a happy conclusion.
+geography | say | We study maps in geography.
+population | say | The population of our town is growing.
+magnificent | say | The view from the top was magnificent.
+convenience | say | Answer the letter at your convenience.
+vocabulary | say | Reading builds your vocabulary.
+butterfly | extra | our own, only for Level Reading | animal-butterfly
+umbrella | extra | our own, only for Level Reading | umbrella
+helicopter | extra | our own, only for Level Reading | helicopter
+elephant | extra | our own, only for Level Reading | animal-elephant
+strawberry | extra | our own, only for Level Reading | strawberry
+banana | extra | our own, only for Level Reading | banana
+dinosaur | extra | our own, only for Level Reading | things/dinosaur
+refrigerator | extra | our own, only for Level Reading | things/refrigerator
+
+# Never in the same round of Level Reading, because both could be right. Words with the same picture, and one and
+# many of something (chick, chicks), are never together either: the build sees to that.
+not with: hill mill, moss rock, gull duck chick hen chicken robin chicks hatch hatched flock quack, buck ox ram deer, shack hut shed, black dot, stem bud, clip pin, kit pack sack bag
+not with: lake beach wave pool swim dive, cape robe, pine tree vine leaf oak trees twig bush fern, pipe tube hose, peas bean beans beets seed seeds, feet toe foot ankle slipper leg, three five six ten eight twenty numbers ace, steam smoke tea kettle, meat steak ham, dream sleep nap, hay wheat flour, tail mane, chain rope, gray green pink blue black yellow brown red, quail crow robin bird pigeon seagull gull stork owl swan wing, plate tray dish, braid bride girl hair, bride queen princess king prince crown throne, drive car bike cyclist cart police, smile cheek grin happy cheerful mouth laugh smiling frown, rain storm lightning snow, plane jet, pail bucket, peach plum prune, sheep lamb, cave caving, bee bees hive, slide sliding, whale shark seal dolphin fish cod, mail letter, cake pie party, fire torch candle, globe earth, mule ox, flute tune harp instrument, cone dome
+not with: farm barn house church shack roof, car cart, girl shirt skirt dress boy child, yarn scarf knitting spool threads, star badge, herd farm cow bull ox, thorn rose, fern bush, corn cob, worm snake snail, surf wave swim, arm hand wrist thumb elbow, fork spoon, jar jug jam
+not with: elf king witch, gift gifts box package chest present, chin lip lipstick neck cheek, chip chips, bench desk chair stool table, ring locket jewel gem pearls, wing wings butterfly, sink bathtub kitchen pond pool bath tub washing, mix mixed mixing, jump jumping jumped hop hopping skip skipped, cube cubes, tire tires wheel, lamp bulb light lantern candle, camping tent, exit stop stopped, stocking sock, dentist doctor, kitchen stove, sunset beach, chick chicks chicken, fox dog, basket bucket, rabbit bunny, hand point write, hump camel, trap trapped, sweep broom mop mopping dustpan, drop dropped dripping drip, crack cracked egg hatch hatched, kick kicked, buzz buzzed bug bees, hush hushed, wish wished, snap snapped, whip whipped
+not with: gold coin coins penny dime quarter treasure bank, toast loaf bread, goal ball batting, snow sky cloud rain raincoat, boat ship, goat sheep deer, toad frog, cry frown yawn, child boy girl cowboy baby babies crawl tall walk head cook clown farmer golfer juggler waving, brown gown, couch down chair, spout kettle steam, saw draw drew write, paw claw, salt pepper, straw juice milk water, boot foot slipper shoe skate skating, scoop snow, mouth tooth braces, screw bolt needle, news newspapers letter book, candy candies, puppies dog pup, berries blueberry strawberry, splash swim dive water, squirrel chipmunk, strong child, toys doll puzzle, cowboy farmer saddle, pie apple fries, moon night, hook bait, bottle glue, happy cowboy, ladder dresser, muddy mud, running walk walking jog, licking lick, tapping drumming drum tap, cutting scissors, picking apple, packing bag luggage, shopping cart groceries shop, sitting chair, ripping tear, butterfly bird bee, spinning top, hugging mom dad, smelling nose smell flower flowers
+not with: window house square, winter snowball snow snowflake, shadow child, tower castle city, circle globe, cereal rice, police car, pencil write, cabbage groceries, luggage package suitcase, hair head princess prince, orange circle, computer laptop television, cage bird pigeon seagull, raincoat coat suit cape robe, toaster toast, flowers daisy rose, butter cheese, stage circus, slice pie cake, fudge brownie, hamburger bread, kangaroo pouch, mice mouse cat
+not with: daisy rose, knee kneel leg, light flashlight, telephone phone, photo pictures, laugh smiling, eight numbers, sleigh sled, head shaving laugh waving smiling, skating sliding, biking driving, diving sliding, threads knitting, sweater shirt, half apple, knob door, comb hair, wrist hand, yolk egg, wreath daisy, climb kneel, steak bread
+not with: fruit juice banana strawberry squash, push pull, suit wardrobe, washing water waterfall, quarter watch, doctor medicine, addition subtraction division multiplication question fraction, vacation waterfall, mirror television, bush fruit, shield badge, bull elephant, emergency doctor, umbrella Mississippi, dinosaur elephant

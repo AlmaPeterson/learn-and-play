@@ -19,17 +19,21 @@ const inSlot = (i) => tiles.find((t) => t.slot === i);
 
 // clue: what to show above the letters. blue: how many letters at the start are blue.
 // introduce(): what to say while the whole word is shown, instead of just the word.
+// again(): what to say when the picture is tapped while spelling, instead of just the word.
 // sounds: [{ letters, files }], to sound the word out once it is spelled, lighting up the letters.
 // done(clueButton, heard): the word was spelled right. heard: a promise for when it has been sounded out, never if the child left.
-export function spell({ word: next, clue, blue = 0, introduce = () => sayWord(next), sounds = null, done }) {
+export function spell({ word: next, clue, blue = 0, introduce = () => sayWord(next), again = () => sayWord(next), sounds = null, done }) {
   stopSpelling();
   word = next;
-  show = { clue, blue, introduce, sounds, done };
+  show = { clue, blue, introduce, again, sounds, done };
   misses = 0;
   $('spell').hidden = false;
+  $('spell').style.setProperty('--letters', word.length);
+  $('spell').classList.toggle('long', word.length > 8);
+  $('spell').style.setProperty('--row', word.length > 10 ? Math.ceil(word.length / 2) : word.length); // letters in a row on a narrow screen
   $('spell-picture').onclick = () => {
     if (busy) return;
-    if (looking) show.introduce(); else sayWord(word);
+    if (looking) show.introduce(); else show.again();
   };
   showWord();
 }

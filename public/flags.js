@@ -6,6 +6,8 @@ export const flags = {
   spellingGame: true,
   sightGame: true,
   readingGame: true,
+  popGame: true,
+  victoryGame: true,
   // Shared by every game
   playtime: true, // coins, the firework game and saved minutes
   beatBonus: true, // a ball bounces on a drum in the firework game, and a pop on the beat is worth more
@@ -41,6 +43,18 @@ export const flags = {
   beachLevel: true,
   homeLevel: true,
   dishesLevel: true,
+  proteinLevel: true,
+  dessertsLevel: true,
+  weatherLevel: true,
+  christmasLevel: true,
+  parkLevel: true,
+  toysLevel: true,
+  furnitureLevel: true,
+  appliancesLevel: true,
+  babyLevel: true,
+  sewingLevel: true,
+  toolsLevel: true,
+  statesLevel: true,
   schoolLevel: true,
   // Characters owned by Marvel and DC. Turn off before selling or widely promoting the app.
   superheroLevel: true,

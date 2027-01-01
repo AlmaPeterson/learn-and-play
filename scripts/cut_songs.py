@@ -3,9 +3,9 @@
 Writes public/fireworks/audio/ID.mp3 and public/fireworks/beats.js. The songs were made with AI for this app; the
 full recordings are not kept here.
 Needs: pip install numpy librosa, and ffmpeg.
-Run: python scripts/cut_songs.py FOLDER, with one full recording in it for each song, named ID.something
+Run: python scripts/cut_songs.py FOLDER, with the full recordings of the songs to make, named ID.something. Songs that
+are not in the folder stay as they are.
 """
-import json
 import re
 import subprocess
 import sys
@@ -15,7 +15,8 @@ from pathlib import Path
 import librosa
 import numpy as np
 
-PUBLIC = Path(__file__).parent.parent / 'public/fireworks'
+from beats_file import PUBLIC, add_songs
+
 RATE, HOP = 22050, 128
 LENGTH = 66.87  # seconds, the same as finale.mp3, so that the last note lands with the finale
 LOUD = -11.2  # LUFS, the same as finale.mp3
@@ -23,9 +24,16 @@ LOUD = -11.2  # LUFS, the same as finale.mp3
 # start: where to cut, just before a strong beat. speed: slow, swaying beats a minute. parts: quick notes in each beat.
 # fade: seconds at the end. gold: every so many beats, a big one.
 # pause: (from, until, beats): in a long pause nothing can be measured, so the beats are spread evenly.
+# even: this song never speeds up or slows down, so one speed is fitted to all its drums together.
+# slower: (from, speed): an even song that ends a little slower.
 SONGS = {
     'all-that-i-am': dict(start=182.42, speed=54.8, parts=3, fade=1.3, gold=4),
     'integrity': dict(start=190.88, speed=69.8, parts=2, fade=0.3, gold=4, pause=(242.47, 248.21, 7)),
+    'battle': dict(start=254.61, speed=58.91, parts=2, fade=0.5, gold=4, even=True, slower=(301.47, 57.33)),
+    'keep-me-worthy': dict(start=230.97, speed=50.18, parts=3, fade=0.5, gold=4, even=True),
+    'steady': dict(start=199.09, speed=69.89, parts=2, fade=1.3, gold=4, even=True),
+    'nebuchadnezzar': dict(start=167.84, speed=66.0, parts=2, fade=0.5, gold=4, even=True),
+    'i-give-my-all': dict(start=165.84, speed=58.99, parts=2, fade=1.3, gold=4, even=True),
 }
 
 
@@ -47,6 +55,21 @@ def steady(y, begin, first, until, speed, parts):
     at = np.interp(np.arange(np.ceil(count[0]), count[-1]), count, places)
     near = int(np.argmin(abs(at - first)))
     return [b for b in at[near::parts] if b < until]
+
+
+def one_speed(y, begin, first, until, speed, parts, slower=None):
+    """Beats from first until until, at one speed: the one that lands best on the drums. The start and the speed given must be close."""
+    drums = librosa.effects.percussive(y, margin=2.0)
+    level = librosa.power_to_db(librosa.feature.melspectrogram(y=drums, sr=RATE, hop_length=HOP, n_fft=1024, n_mels=80, fmax=8000), top_db=60)
+    hits = np.pad(np.maximum(0, level[:, 4:] - level[:, :-4]), ((0, 0), (2, 2))).mean(0)
+    t = np.arange(len(hits)) * HOP / RATE + begin
+    last = slower[0] if slower else until
+    fits = lambda speed, at: np.interp(np.arange(at, last, 60 / speed / parts), t, hits).mean()
+    speed, at = max(((s, first + o) for s in speed * np.arange(0.997, 1.003, 0.0001) for o in np.arange(-0.1, 0.1, 0.005)), key=lambda fit: fits(*fit))
+    beats = list(np.arange(at, last + 0.1, 60 / speed))
+    if slower:
+        beats += list(np.arange(beats[-1], until, 60 / slower[1]))[1:]
+    return [b for b in beats if b < until]
 
 
 def chords(y, begin, beats, end):
@@ -73,12 +96,17 @@ def cut(file, name, start, fade):
                     str(PUBLIC / f'audio/{name}.mp3')], check=True)
 
 
-def prepare(folder, name, start, speed, parts, fade, gold, pause=None):
+def prepare(folder, name, start, speed, parts, fade, gold, pause=None, even=False, slower=None):
     file = next(f for f in sorted(folder.iterdir()) if f.stem == name)
     begin, end = start - 8, start + LENGTH
     y = sound(file, begin, LENGTH + 12)
     first = start + 0.03
-    beats = steady(y, begin, first, pause[0] - 0.3 if pause else end, speed, parts)
+    if even:
+        beats = one_speed(y, begin, first, end, speed, parts, slower)
+        start = beats[0] - 0.03
+        end = start + LENGTH
+    else:
+        beats = steady(y, begin, first, pause[0] - 0.3 if pause else end, speed, parts)
     if pause:
         a, b, n = pause
         beats += list(np.linspace(a, b, n + 1))[:-1] + steady(y, begin, b, end, speed, parts)
@@ -87,8 +115,7 @@ def prepare(folder, name, start, speed, parts, fade, gold, pause=None):
 
 
 if __name__ == '__main__':
+    folder = Path(sys.argv[1])
+    here = {f.stem for f in folder.iterdir()}
     with ThreadPoolExecutor() as pool:
-        made = dict(pool.map(lambda song: prepare(Path(sys.argv[1]), song[0], **song[1]), SONGS.items()))
-    rows = ''.join(f"  '{name}': {{\n    gold: {s['gold']},\n    beats: {json.dumps(s['beats'])},\n    chords: {json.dumps(s['chords'])},\n  }},\n" for name, s in made.items())
-    (PUBLIC / 'beats.js').write_text('// Made by scripts/cut_songs.py. Do not edit.\n// For each song: when every beat is, in seconds, the chord on it as steps above C,'
-                                     f' and how many beats from one gold beat to the next.\nexport const recorded = {{\n{rows}}};\n')
+        add_songs(dict(pool.map(lambda song: prepare(folder, song[0], **song[1]), [song for song in SONGS.items() if song[0] in here])))

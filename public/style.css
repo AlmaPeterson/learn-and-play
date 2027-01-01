@@ -77,7 +77,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 
 
 /* iPads held upright: three rows of games. */
-@media (orientation: portrait) and (min-width: 601px) { .game-card img { height: 7.5vh; } #home { gap: 16px; } #home h1 { font-size: 52px; } #games { gap: 16px; } }
+@media (orientation: portrait) and (min-width: 601px) { .game-card { flex: 0 0 calc(33.3% - 11px); } .game-card b { font-size: 26px; line-height: 1.1; } .game-card img { height: 9vh; } #home { gap: 16px; } #home h1 { font-size: 52px; } #games { gap: 16px; } }
 
 /* Word Match: picking a category. Finished ones are green with a check mark. */
 #categories { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px;
@@ -139,7 +139,8 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 @keyframes star { 40% { transform: scale(1.5) rotate(20deg); } }
 @media (prefers-reduced-motion: reduce) { .reading-star.full { animation: none; } .reading-star span { transition: none; } }
 #reading-bar::after { content: "🎆"; font-size: 30px; margin-left: 4px; }
-[data-game=reading] .tile { font-size: clamp(34px, 8vmin, 72px); line-height: 1; }
+/* Long words get smaller letters, so they fit: a tile is 34% of the board, and a letter about 0.6 as wide as it is tall. */
+[data-game=reading] .tile { font-size: min(clamp(34px, 8vmin, 72px), calc(min(94vw, 1000px) * .6 / var(--letters, 1))); line-height: 1; }
 /* After a mistake: the sound being said lights up, and the rest waits. The whole word then fills with light from left to right. */
 .listening { pointer-events: none; }
 .listening header button, .listening .tile:not(.heard):not(.wrong) { opacity: .4; }
@@ -186,7 +187,8 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 #spell { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 10px; }
 #spell-picture { flex: 0 1 auto; padding: 8px 24px; min-height: 0; }
 #spell-picture img { display: block; height: min(230px, 26vh); pointer-events: none; }
-#whole-word { font-size: clamp(56px, 13vmin, 120px); letter-spacing: .06em; line-height: 1.1; }
+/* No word is wider than the screen: a letter is about 0.6 as wide as it is tall. */
+#whole-word { font-size: min(clamp(56px, 13vmin, 120px), calc(145vw / var(--letters, 1))); letter-spacing: .06em; line-height: 1.1; }
 #whole-word b { color: #1d4ed8; }
 #slots, #tray { --size: min(100px, 10.2vw, 15vh); display: flex; justify-content: center; gap: min(12px, 1.4vw); min-height: var(--size); }
 .slot, .home { position: relative; width: var(--size); height: var(--size); border-radius: 18px; }
@@ -201,6 +203,19 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 /* The sound being said, after the word is spelled. */
 .letter.now { background: #ffd84d; border-color: #17324d; }
 #spell-button:not(.big) { font-size: 20px; padding: 8px 24px; min-height: 48px; }
+
+/* Long words (more than 8 letters): smaller letters in one row. Held upright, the letters to pick from get two rows and stay big, and on a phone so do the longest words. */
+.long #slots, .long #tray { gap: 4px; --size: min(100px, 15vh, calc((94vw - 24px) / var(--letters) - 4px)); }
+@media (orientation: portrait) { .long #tray { --size: min(84px, 10.6vw); flex-wrap: wrap; max-width: calc((var(--size) + 4px) * 8); gap: 8px 4px; } }
+@media (orientation: portrait) and (max-width: 600px) { .long #slots { --size: min(44px, calc((94vw - 24px) / var(--row) - 4px)); flex-wrap: wrap; max-width: calc((var(--size) + 4px) * var(--row)); gap: 8px 4px; } .long .slot { border-width: 2px; border-radius: 8px; } }
+
+/* Victory Spelling */
+.victory-page { display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.victory-page small { font-size: 16px; }
+.victory-page.done { background: #bfeccb; border-color: #17803d; color: #17324d; }
+.victory-sentence { display: block; max-width: 800px; padding: 8px 0; font-size: clamp(24px, 5.4vmin, 44px); line-height: 1.35; pointer-events: none; }
+.victory-together { white-space: nowrap; }
+.victory-blank { display: inline-block; width: 3.2em; height: .9em; margin: 0 .12em; border-bottom: 5px solid #1d4ed8; }
 
 /* Sight Words */
 #sight { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 1000px; margin: 0 auto; }
@@ -240,8 +255,8 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 /* The test buttons sit under the game, not on top of it. */
 body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
 
-/* An iPad held sideways: every game in one row, so none is off the screen. */
-@media (min-width: 900px) { #games { flex-wrap: nowrap; } }
+/* An iPad held sideways: two rows of games, so none is off the screen and every name fits. */
+@media (min-width: 900px) and (min-height: 501px) { .game-card { flex: 0 0 calc(25% - 24px); padding: 12px 8px; } .game-card b { font-size: 26px; line-height: 1.1; } .game-card img { height: 13vh; } }
 
 /* Small screens. Keep these last so they win over the rules above. */
 /* Phones held upright: title gets its own line, everything shrinks to fit. */
@@ -288,10 +303,12 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   #sight-words { gap: 8px; }
   .sight-word { font-size: clamp(22px, 7vw, 32px); border-width: 3px; border-radius: 14px; }
   .clue { gap: 12px; }
-  /* Two games beside each other, then the rest. */
+  /* Three games beside each other. */
   #games { flex-wrap: wrap; }
-  .game-card { flex: 0 0 calc(50% - 5px); }
-  .game-card img { height: 11vh; }
+  .game-card { flex: 0 0 calc(33.3% - 7px); }
+  .game-card b { font-size: min(17px, 4.3vw); line-height: 1.1; }
+  .game-card .place { font-size: 15px; padding: 4px 8px; }
+  .game-card img { height: 9vh; }
   .game-card .records { padding: 0 6px; }
   .big { font-size: 24px; padding: 12px 28px; }
   .small { font-size: 15px; }
@@ -397,5 +414,5 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   .new-player { gap: 8px; }
   #new-name { font-size: 22px; padding: 4px 12px; }
   .animal img { width: 48px; height: 48px; }
-  [data-game=reading] .tile { font-size: 32px; }
+  [data-game=reading] .tile { font-size: min(32px, calc(47vw / var(--letters, 1))); }
 }

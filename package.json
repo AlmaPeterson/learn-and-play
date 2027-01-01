@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "start": "npm run build && python3 -m http.server 8082 -d public",
-    "build": "node scripts/make-reading-words.js && node scripts/make-precache.js",
+    "build": "node scripts/make-reading-words.js && node scripts/make-victory-pages.js && node scripts/make-precache.js",
     "test": "node --test",
     "check": "node scripts/check-reading.js",
+    "check-pop": "node scripts/check-pop.js",
+    "check-victory": "node scripts/check-victory.js",
     "check-offline": "node scripts/check-offline.js",
     "check-press": "node scripts/check-press.js"
   },

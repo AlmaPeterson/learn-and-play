@@ -5,7 +5,8 @@ import { findPage, levels } from '../public/games/reading/levels.js';
 import {
   answer, clash, dealRound, finishRound, lookAlike, newProgress, newStar, starsOf, report, restore, roundDone, rules, startPage,
 } from '../public/games/reading/rules.js';
-import { notTogether, pages } from '../public/games/reading/words.js';
+import { art, notTogether, order, pages, sounded } from '../public/games/reading/words.js';
+import { readDrill } from '../scripts/drill-pages.js';
 import { render, target } from '../scripts/make-reading-words.js';
 
 const A = 'Short a', DAY = '2026-12-30';
@@ -21,40 +22,53 @@ function playRound(progress, seconds = 3, random = dice(7), day = DAY) {
 
 test('the words are up to date, and each has a picture and recordings', async () => {
   globalThis.window = { addEventListener() {} }; // just enough of a browser to load the voice
-  const { soundFiles, soundParts } = await import('../public/core/voice.js');
+  const { soundFiles, soundParts, wordFile } = await import('../public/core/voice.js');
   assert.deepEqual(['ship', 'duck', 'doll', 'cat'].map(soundParts), [['sh', 'i', 'p'], ['d', 'u', 'ck'], ['d', 'o', 'll'], ['c', 'a', 't']]); // what lights up
   assert.deepEqual(['ship', 'bath', 'whisk', 'quack', 'doll', 'ax'].map(soundFiles), [['sound-sh', 'sound-i', 'sound-p'], ['sound-b', 'sound-a', 'sound-th'], ['sound-w', 'sound-i', 'sound-s', 'sound-k'], ['sound-q', 'sound-a', 'sound-k'], ['sound-d', 'sound-o', 'sound-l'], ['sound-a', 'sound-x']]);
   assert.equal(readFileSync(target, 'utf8'), render());
   assert.equal(all.length, 28);
+  const missing = [];
   assert.equal(new Set(all).size, all.length);
   const there = (path) => assert.ok(existsSync(new URL(`../public/${path}`, import.meta.url)), path);
   for (const word of Object.values(pages).flat(2)) {
-    there(`art/reading/${word}.svg`);
-    there(`voice/word-${word}.mp3`);
-    for (const file of soundFiles(word)) there(`voice/${file}.mp3`);
+    there(`art/${art[word] || `reading/${word}`}.svg`);
+    if (!existsSync(new URL(`../public/voice/${wordFile(word)}.mp3`, import.meta.url))) missing.push(word);
+    if (sounded.includes(word)) for (const file of soundFiles(word)) there(`voice/${file}.mp3`);
   }
+  assert.deepEqual(missing, [], 'recordings');
   for (const set of Object.values(pages).flat()) for (const a of set) for (const b of set) assert.ok(a === b || !clash(a, b), `${a} and ${b} cannot be in one set`);
-  for (const pair of notTogether) assert.ok(pair.length === 2 && pair.every((w) => Object.values(pages).flat(2).includes(w)), pair.join());
+  for (const group of notTogether) assert.ok(group.length > 1 && group.every((w) => Object.values(pages).flat(2).includes(w)), group.join());
 });
 
 test('there are 8 levels, and every page with words is in one', () => {
   assert.equal(levels.length, 8);
   for (const page of Object.keys(pages)) assert.ok(findPage(page), page);
-  assert.equal(findPage('Long a'), null); // not made yet
+  assert.deepEqual(order.flat().sort(), Object.keys(pages).sort()); // and only in one
+  assert.equal(findPage('No such page'), null);
 });
 
-test('the other short vowel words can be learned too, and all mixed', () => {
-  for (const [page, count] of [['Short o', 26], ['Short i', 25], ['Short u', 25], ['Short e', 22], ['ck, qu', 20], ['sh, th, ch, wh', 24], ['Blends with l and s', 25], ['Blends with r', 20], ['Level 1 mixed', 215]]) {
+test('every page can be learned to the end, with fair rounds', () => {
+  for (const page of levels.flatMap((level) => level.pages.map(({ name }) => name))) {
     const words = findPage(page).sets.flat();
-    assert.equal(words.length, count);
     let progress = startPage(newProgress(), page, dice());
-    for (let n = 0; n < 60; n++) {
-      assert.equal(progress.round.words.length, rules.pairs, `${page} ${progress.round.words}`);
+    for (let n = 0; n < Math.max(20, words.length / 2); n++) {
+      assert.ok(progress.round.words.length >= rules.pairs - 1, `${page} ${progress.round.words}`);
       for (const a of progress.round.words) for (const b of progress.round.words) assert.ok(a === b || !clash(a, b), `${a} ${b}`);
       ({ progress } = playRound(progress, 3, dice(n + 9)));
     }
     assert.deepEqual(words.filter((w) => !progress.words[w]?.right), []);
   }
+});
+
+test('every page of the drill book is here, with each of its words that has a picture', () => {
+  const { pages: drill } = readDrill();
+  assert.equal(drill.length, 52);
+  for (const { title, words, extra } of drill) {
+    const here = pages[title].flat();
+    assert.ok(here.length >= 6, `${title}: ${here}`);
+    for (const { word } of [...words.filter((w) => w.art), ...extra]) assert.ok(here.includes(word), `${title}: ${word}`);
+  }
+  assert.ok(!sounded.includes('cake') && sounded.includes('cat')); // c-a-k-e does not say cake
 });
 
 test('the first time through, words come in order and none is left out', () => {

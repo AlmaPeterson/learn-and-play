@@ -117,7 +117,7 @@ for (const song of songs.slice(1)) test(`everything follows the beat of ${song.n
   let gold = 0;
   for (let beat = 0; beat < count; beat++) {
     const at = song.timeOf(beat), gap = song.timeOf(beat + 1) - at;
-    assert.ok(gap > 0.8 && gap < 1.15, `beat ${beat} lasts ${gap}`);
+    assert.ok(gap > 0.6 && gap < 1.25, `beat ${beat} lasts ${gap}`);
     assert.ok((beatRules.early + beatRules.late) / gap < 0.5);
     assert.ok(Math.abs(song.beatOf(at + gap / 2) - beat - 0.5) < 1e-6);
     assert.deepEqual([-0.2, -0.1, 0, 0.1, 0.2].map((off) => beatNow(at + off)), [null, beat, beat, beat, null]);

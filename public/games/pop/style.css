@@ -1,0 +1,180 @@
+/* Letter Pop. Only this game uses these. Its section is added to the page while the game is open. */
+#pop { flex: 1; min-height: 0; display: flex; }
+#pop .pop-stage, #pop .pop-party { position: relative; flex: 1; overflow: hidden; border-radius: 24px; }
+
+/* Capital or small letters */
+.pop-sets { align-items: center; justify-content: center; gap: min(40px, 4vw); }
+.pop-set { flex: 0 1 400px; min-width: 0; padding: 4vmin 12px; display: flex; flex-direction: column; align-items: center; gap: 2.4vmin; }
+.pop-set:first-child { background: #ffd9dc; border-color: #e8404a; }
+.pop-set:last-child { background: #d8e8ff; border-color: #2f7de1; }
+.pop-set b { font-size: clamp(50px, 17vmin, 150px); line-height: 1.1; }
+.pop-bar { width: 80%; height: 20px; border: 3px solid #17324d; border-radius: 12px; background: linear-gradient(#17803d, #17803d) no-repeat 0 0 / var(--done) 100% #fff; }
+.pop-laps { font-size: clamp(18px, 4vmin, 30px); }
+
+/* All 26 letters */
+.pop-letters { flex: 1; min-height: 0; max-width: 1000px; margin: 0 auto; padding: 6px; overflow-y: auto; display: grid;
+  grid-template-columns: repeat(7, 1fr); grid-auto-rows: minmax(48px, 1fr); gap: 10px; }
+@media (orientation: portrait) { .pop-letters { grid-template-columns: repeat(4, 1fr); } }
+@media (max-height: 500px) { .pop-letters { grid-template-columns: repeat(9, 1fr); gap: 6px; } }
+.pop-letter { position: relative; padding: 0; font-size: clamp(30px, 8vmin, 70px); font-weight: bold; line-height: 1; }
+.pop-letter.now { border-color: #1d4ed8; box-shadow: 0 0 0 4px #1d4ed8; }
+.pop-letter.done { border-color: #17803d; background: #bfeccb; }
+.pop-letter.done::after { content: "✓"; position: absolute; top: 3px; right: 3px; width: 28px; height: 28px; border-radius: 50%; background: #17803d; color: #fff; font: bold 20px/28px sans-serif; }
+.pop-again { background: #16204f; }
+
+/* The letter to find, how many are left, and the five games */
+.pop-to-letters svg { display: block; width: 28px; height: 28px; fill: #17603a; }
+.pop-goal { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 20px; }
+.pop-target { min-width: 84px; height: 84px; padding: 0 14px; font-size: 62px; font-weight: bold; line-height: 1; border-color: #1d4ed8; background: #fff; }
+.pop-left { display: flex; align-items: center; gap: 5px; }
+.pop-left b { font-size: 40px; min-width: 1em; text-align: center; }
+.pop-left i { width: 24px; height: 24px; border: 3px solid #7a5638; border-radius: 50%; background: #fff; }
+.pop-left i.found { border-color: #17803d; background: #17803d; }
+.pop-left i.found::after { content: "✓"; display: block; color: #fff; font: bold 16px/18px sans-serif; text-align: center; }
+.pop-marks { display: flex; gap: 4px; font-size: 24px; line-height: 1; }
+.pop-marks span { position: relative; padding: 5px; border-radius: 12px; opacity: .45; }
+.pop-marks .now { opacity: 1; background: #fff; box-shadow: 0 0 0 3px #1d4ed8; }
+.pop-marks .done { opacity: 1; }
+.pop-marks .done::after { content: "✓"; position: absolute; right: -2px; bottom: -4px; width: 18px; height: 18px; border-radius: 50%; background: #17803d; color: #fff; font: bold 13px/18px sans-serif; text-align: center; }
+
+/* Everything that can be tapped */
+.pop-back, .pop-back > * { position: absolute; pointer-events: none; }
+.pop-back { top: 0; right: 0; bottom: 0; left: 0; }
+.pop-thing { position: absolute; top: 0; left: 0; width: var(--size); height: var(--size); padding: 0; border: 0; background: none; border-radius: 40%; touch-action: none; will-change: transform; color: #17324d; }
+.pop-thing.pressed { filter: none; }
+.pop-thing svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pop-thing b { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; font-size: calc(var(--size) * .58); line-height: 1; pointer-events: none; }
+.pop-thing:disabled { cursor: default; }
+.pop-thing.no svg, .pop-thing.no b { animation: pop-no .45s; }
+@keyframes pop-no { 20%, 60% { transform: translateX(-9%) rotate(-7deg); } 40%, 80% { transform: translateX(9%) rotate(7deg); } }
+.pop-bit { position: absolute; width: 14px; height: 14px; border-radius: 50%; pointer-events: none; }
+
+.balloons { background: linear-gradient(#8fd3f7, #e4f6ff); }
+.balloons .pop-thing { height: calc(var(--size) * 1.3); }
+.balloons .pop-thing b { color: #fff; bottom: 24%; font-size: calc(var(--size) * .62); text-shadow: 0 0 5px #17324d, 0 0 2px #17324d, 0 0 2px #17324d; }
+.balloons .found, .fish .found:not(.just) { visibility: hidden; }
+
+.corn { background: linear-gradient(#fff3df, #ffd9a3); }
+.pan, .handle, .flames { box-sizing: border-box; }
+.pan { top: 6px; left: 8px; right: 14%; bottom: 26px; border-radius: 60px; background: radial-gradient(#5a636e, #3b434d); border: 12px solid #252b33; box-shadow: inset 0 0 0 5px #717c88; }
+.handle { top: calc(50% - 34px); right: -20px; width: 18%; height: 48px; border-radius: 16px; background: #7a3b1d; border: 5px solid #532611; }
+.flames { left: 6%; right: 20%; bottom: 0; height: 44px; display: flex; justify-content: space-around; }
+.flames i { width: 34px; height: 44px; border-radius: 50% 50% 50% 50% / 75% 75% 25% 25%; background: radial-gradient(circle at 50% 80%, #ffe14d 30%, #f97316 65%); animation: pop-flame .5s infinite alternate; transform-origin: bottom; }
+.flames i:nth-child(even) { animation-delay: -.25s; }
+@keyframes pop-flame { to { transform: scaleY(1.2) scaleX(.9); } }
+.tall .pan { right: 8px; bottom: calc(14% + 12px); }
+.tall .handle { top: auto; right: auto; left: calc(50% - 26px); bottom: -20px; width: 52px; height: 20%; }
+.tall .flames { left: 4%; right: 4%; bottom: calc(14% - 20px); }
+.fluffy { display: none; }
+.corn .found .kernel { display: none; }
+.corn .found .fluffy { display: block; }
+.corn .found svg { transform: scale(1.14); }
+.corn .kernel { transform-origin: 50px 90px; animation: pop-shiver 3s infinite; animation-delay: var(--wait); }
+@keyframes pop-shiver { 0%, 84%, 100% { transform: none; } 88%, 96% { transform: rotate(-5deg); } 92% { transform: rotate(5deg) translateY(-4px); } }
+.corn .just { z-index: 2; }
+.corn .just svg, .corn .just b { animation: pop-jump .7s ease-out; }
+@keyframes pop-jump { 0% { transform: scale(.7); } 45% { transform: translateY(-90%) rotate(160deg) scale(1.5); } 100% { transform: rotate(360deg) scale(1.14); } }
+
+.fish { background: linear-gradient(#7fdcf0, #2a8fc4 75%, #2478ad); }
+.fish .pop-thing { width: calc(var(--size) * 1.3); }
+.fish .pop-thing b { left: 10%; font-size: calc(var(--size) * .56); }
+.fish .left b { left: 0; right: 10%; }
+.sand { left: -5%; right: -5%; bottom: -30px; height: 74px; border-radius: 50% 50% 0 0; background: #f4dfa6; }
+.weed { bottom: 4px; transform-origin: bottom; animation: pop-weed 3s ease-in-out infinite alternate; }
+@keyframes pop-weed { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.tail { transform-origin: 34px 50px; animation: pop-tail .45s ease-in-out infinite alternate; }
+@keyframes pop-tail { from { transform: scaleX(1); } to { transform: scaleX(.65); } }
+/* A happy turn, then off to play. */
+.fish .just svg, .fish .just b { animation: pop-swim 1s ease-in forwards; }
+.fish .left.just svg, .fish .left.just b { animation-name: pop-swim-left; }
+@keyframes pop-swim { 35% { transform: rotate(-360deg) scale(1.3); } 40% { transform: rotate(-360deg) scale(1.3); } 100% { transform: translate(1400px, -60px) rotate(-360deg); visibility: hidden; } }
+@keyframes pop-swim-left { 35% { transform: rotate(360deg) scale(1.3); } 40% { transform: rotate(360deg) scale(1.3); } 100% { transform: translate(-1400px, -60px) rotate(360deg); visibility: hidden; } }
+
+.stars { background: linear-gradient(#101a4a, #2b3b86 75%, #5364b3); }
+.sky { width: 100%; height: 100%; }
+.hills { left: -10%; right: -10%; bottom: -60px; height: 110px; border-radius: 50% 50% 0 0; background: #17234f; }
+.stars .pop-thing { color: #fff; }
+.stars .pop-thing b { top: 7%; font-size: calc(var(--size) * .46); }
+.stars .body { fill: #53639f; stroke: #a9b6ea; }
+.stars .rays, .stars .face { display: none; }
+.stars .pop-thing svg { animation: pop-twinkle 3s ease-in-out infinite; animation-delay: var(--wait); }
+@keyframes pop-twinkle { 50% { transform: scale(.93) rotate(4deg); } }
+.stars .found { color: #17324d; }
+.stars .found .body { fill: #ffd84d; stroke: #fff0b0; }
+.stars .found .rays, .stars .found .face { display: block; }
+.stars .found svg { filter: drop-shadow(0 0 14px #ffe680); }
+.stars .just svg, .stars .just b { animation: pop-shine .8s ease-out; }
+@keyframes pop-shine { 40% { transform: scale(1.5) rotate(72deg); } }
+
+.eggs { background: linear-gradient(#bfe9ff, #e6f7d5 45%, #8fd06a 46%, #6dbb4b); }
+.grass { left: 0; right: 0; bottom: 0; height: 24px; background: repeating-linear-gradient(100deg, #4f9f35 0 8px, #63b545 8px 18px); border-radius: 12px 12px 0 0; }
+.eggs .pop-thing { height: calc(var(--size) * 1.2); }
+.eggs .pop-thing b { top: 20%; font-size: calc(var(--size) * .52); }
+.eggs .pop-thing svg { transform-origin: 50% 95%; animation: pop-rock 2.6s ease-in-out infinite; animation-delay: var(--wait); }
+@keyframes pop-rock { 0%, 60%, 100% { transform: none; } 70%, 90% { transform: rotate(-6deg); } 80% { transform: rotate(6deg); } }
+.chick { opacity: 0; transform: translateY(46px); transition: transform .35s .1s; }
+.eggs .found .chick { opacity: 1; transform: translateY(6px); }
+.eggs .found .top { display: none; }
+.eggs .found b { top: 52%; font-size: calc(var(--size) * .36); }
+.eggs .found svg { animation: none; }
+.eggs .just svg { animation: pop-hatch .7s; }
+@keyframes pop-hatch { 30% { transform: scale(1.2, .85); } 60% { transform: translateY(-16%) scale(.95, 1.1); } }
+
+/* The game is over: everyone joins the fun. */
+.over .pop-thing.found svg, .over .pop-thing.found b { animation: pop-cheer .45s ease-in-out infinite alternate; }
+.over .pop-thing.found.just:last-of-type svg { animation-delay: .1s; }
+.fish.over .just svg, .fish.over .just b { animation: pop-swim 1s ease-in forwards; }
+.fish.over .left.just svg, .fish.over .left.just b { animation-name: pop-swim-left; }
+@keyframes pop-cheer { from { transform: translateY(6%); } to { transform: translateY(-14%) scale(1.08); } }
+
+/* The letter party */
+.pop-party { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; background: linear-gradient(#0d1440, #33267a 70%, #6b3b9c); }
+.pop-sky { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+.pop-crowd { position: relative; flex: 1; min-height: 0; width: 100%; max-width: 1050px; display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 1fr; gap: 8px; }
+@media (orientation: portrait) { .pop-crowd { grid-template-columns: repeat(5, 1fr); } }
+@media (max-height: 500px) { .pop-crowd { grid-template-columns: repeat(13, 1fr); gap: 4px; } .pop-party { padding: 6px; gap: 4px; } }
+.pop-dancer { position: relative; min-width: 0; min-height: 0; padding: 0; border: 0; background: none; visibility: hidden; container-type: size; }
+.pop-dancer.in { visibility: visible; }
+.pop-dancer b, .pop-dancer i { position: absolute; left: 50%; --d: min(74cqw, 74cqh); }
+.pop-dancer b { top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) * -.5) 0 0 calc(var(--d) * -.5); display: flex; align-items: center; justify-content: center; padding-top: 12%;
+  border-radius: 38%; background: var(--color); color: #fff; font-size: calc(var(--d) * .66); line-height: 1; text-shadow: 0 2px 3px rgba(23, 50, 77, .8), 0 0 3px #17324d; }
+/* Two eyes that look over the letter, arms and feet */
+.eyes { z-index: 1; top: calc(50% - var(--d) * .62); width: calc(var(--d) * .56); height: calc(var(--d) * .28); margin-left: calc(var(--d) * -.28);
+  background: radial-gradient(circle at 25% 55%, #17324d 0 18%, #fff 19% 44%, transparent 46%) 0 0 / 50% 100%; }
+.arms { top: calc(50% - var(--d) * .1); width: calc(var(--d) * 1.26); height: calc(var(--d) * .16); margin-left: calc(var(--d) * -.63); border-radius: 99px; background: var(--color); }
+.legs { top: calc(50% + var(--d) * .42); width: calc(var(--d) * .56); height: calc(var(--d) * .24); margin-left: calc(var(--d) * -.28); border: solid var(--color); border-width: 0 calc(var(--d) * .15); }
+.dance .pop-dancer b, .dance .pop-dancer i { animation: pop-dance .9s ease-in-out infinite alternate; animation-delay: var(--wait); }
+@keyframes pop-dance { from { transform: translateY(7%) rotate(-5deg); } to { transform: translateY(-9%) rotate(5deg); } }
+.pop-hooray { position: relative; flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  #pop *, #pop { animation: none !important; transition: none !important; }
+  .fish .found { visibility: hidden; }
+}
+/* Held upright, the letter and what is left get their own row. */
+@media (max-width: 860px) and (min-height: 501px) {
+  [data-game=pop] #coins { margin-left: auto; }
+  .pop-goal { order: 3; flex: 1 0 100%; }
+}
+@media (max-width: 600px) {
+  .pop-goal { gap: 6px; justify-content: space-between; }
+  .pop-target { min-width: 60px; padding: 0 8px; height: 60px; font-size: 44px; }
+  .pop-left b { min-width: .8em; }
+  .pop-left { gap: 2px; }
+  .pop-left b { font-size: 30px; }
+  .pop-left i { width: 15px; height: 15px; border-width: 2px; }
+  .pop-left i.found::after { font-size: 10px; line-height: 11px; }
+  .pop-marks { font-size: 15px; gap: 0; }
+  .pop-marks span { padding: 3px; }
+  .pop-marks .done::after { width: 13px; height: 13px; font-size: 10px; line-height: 13px; }
+}
+@media (max-height: 500px) {
+  .pop-target { min-width: 58px; height: 46px; font-size: 36px; border-width: 3px; }
+  .pop-left b { font-size: 26px; }
+  .pop-left i { width: 18px; height: 18px; border-width: 2px; }
+  .pop-left i.found::after { font-size: 12px; line-height: 14px; }
+  .pop-marks { font-size: 18px; }
+  .pop-to-letters svg { width: 24px; height: 24px; }
+  .flames i { width: 24px; }
+  .pop-bar { height: 14px; }
+}

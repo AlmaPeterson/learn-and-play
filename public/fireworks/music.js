@@ -1,6 +1,7 @@
 // The firework songs, and what each is doing at every moment, so pops can play along. No sound here.
 // The first song, the overture, is written out here and must match scripts/make_song.py: the speed, and the chords
-// of each bar. The others are recordings: scripts/cut_songs.py found their beats and chords, in beats.js.
+// of each bar. The others are recordings. Their beats and chords are in beats.js, from scripts/cut_songs.py
+// and scripts/make_little_light.py.
 import { recorded } from './beats.js';
 
 export const BEAT = 60 / 98; // seconds
@@ -39,7 +40,11 @@ function recording(id, name, mark, parts) {
   const beatOf = (place) => { const i = from(beats.findLastIndex((at) => at <= place)); return i + (place - beats[i]) / (beats[i + 1] - beats[i]); };
   return { id, name, mark, file: id, parts, cheer: 'Big beat!', timeOf, beatOf, chordOf: (beat) => chords[Math.min(last, Math.floor(beat))], gold: (beat) => beat >= 0 && beat % gold === 0 };
 }
-export const songs = [overture, recording('all-that-i-am', 'All That I Am', '💛', 6), recording('integrity', 'Integrity in Me', '🧭', 4)];
+export const songs = [overture,
+  recording('all-that-i-am', 'All That I Am', '💛', 6), recording('integrity', 'Integrity in Me', '🧭', 4),
+  recording('little-light', 'This Little Light of Mine', '🕯️', 4), recording('battle', 'The Battle Is the Lord’s', '🛡️', 4),
+  recording('keep-me-worthy', 'Keep Me Worthy of Forever', '🌹', 6), recording('steady', 'Steady in the Storm', '⛈️', 4),
+  recording('nebuchadnezzar', 'Nebuchadnezzar Falls', '👑', 4), recording('i-give-my-all', 'I Give My All', '🎁', 4)];
 
 let now = overture; // the song that everything below is about
 export const songNow = () => now;

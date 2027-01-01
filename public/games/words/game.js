@@ -2,12 +2,13 @@
 import { drawBoard, drawLines, endDrag, findChoice, finishPair, markWrong, pairsMade } from '../../core/board.js';
 import { playSound } from '../../core/feedback.js';
 import { read, write } from '../../core/storage.js';
-import { $, picture, say } from '../../core/ui.js';
+import { $, make, picture, say } from '../../core/ui.js';
 import { hush, sayWord, voiceOn } from '../../core/voice.js';
 import { flags } from '../../flags.js';
 import {
   answer, dealLevel, finishCategory, markMatched, medalFor, newGame, nextRound, packPlace, pick, restore, restoreBest, restoreMatched, rules, shuffle, unpackPlace,
 } from './rules.js';
+import { startShow } from './show.js';
 import { levels, lookalikes } from './words.js';
 
 const SAVE = 'words-game', PLACE = 'words-place', BEST = 'words-best', MATCHED = 'words-matched';
@@ -18,6 +19,7 @@ let round = 0;
 let done = []; // words matched in this round
 let beatBest = false; // did this game set the record?
 let timer = null;
+let stopShow = null;
 
 // ---- saving ----
 const best = () => restoreBest(read(BEST)); // most hearts this player ever reached
@@ -82,7 +84,29 @@ function showCategories() {
     card.addEventListener('click', () => play(name));
     return card;
   }));
+  if (state.lap) { // earned once, the trip to space can always be seen again
+    const again = document.createElement('button');
+    again.className = 'category again';
+    again.textContent = '🚀';
+    again.setAttribute('aria-label', 'Fly to space again');
+    again.addEventListener('click', () => space(showCategories));
+    $('categories').prepend(again);
+  }
   $('categories').scrollTop = 0;
+}
+
+// Every category was finished: one picture of each flies to space.
+function space(after) {
+  $('board').hidden = true;
+  $('categories').hidden = true;
+  $('title').textContent = 'Word Match';
+  $('status').replaceChildren();
+  const stage = make('section');
+  stage.id = 'words-show';
+  $('play').append(stage);
+  const riders = levels.map(({ items, cover }) => items.find((i) => i.art && i.art === cover) || items.find((i) => i.art)).filter(Boolean);
+  const stop = startShow(stage, riders, () => { stopShow(); after(); });
+  stopShow = () => { stop(); stage.remove(); stopShow = null; };
 }
 
 // Picking the category that was left in the middle goes on where it was.
@@ -237,7 +261,7 @@ function finishRound() {
   done = [];
   save();
   const earned = app.finishLevel(won);
-  app.celebrate({
+  const celebrate = () => app.celebrate({
     earned,
     won,
     image: medal ? `art/medal-${medal}.svg` : '',
@@ -246,6 +270,8 @@ function finishRound() {
       : `${medal ? `${category} done! ` : ''}${finished} of ${levels.length} done.`,
     next: 'Pick another',
   });
+  if (won) space(celebrate);
+  else celebrate();
 }
 
 export default {
@@ -274,6 +300,7 @@ export default {
   },
   leave() {
     clearTimeout(timer);
+    stopShow?.();
     hush();
     voiceOn(false);
   },

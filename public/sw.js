@@ -27,10 +27,24 @@ async function saveAll() {
     for (const page of pages) page.postMessage({ updated: percent });
   };
   const changed = await copyUnchanged(cache, oneMore);
-  await Promise.all(changed.map(async (f) => {
-    await cache.add(new Request(f, { cache: 'reload' }));
-    oneMore();
-  }));
+  // A dozen at a time, and a few tries for each: there are thousands of recordings, and one lost file would lose them all.
+  const next = async () => {
+    for (let f = changed.pop(); f; f = changed.pop()) {
+      await download(cache, f);
+      oneMore();
+    }
+  };
+  await Promise.all(Array.from({ length: 12 }, next));
+}
+
+async function download(cache, file, tries = 3) {
+  try {
+    await cache.add(new Request(file, { cache: 'reload' }));
+  } catch (error) {
+    if (tries === 1) throw error;
+    await new Promise((r) => { setTimeout(r, 1000); });
+    await download(cache, file, tries - 1);
+  }
 }
 
 // Gives the files that still have to be downloaded.
@@ -108,7 +122,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // Without ?test and the like. ignoreSearch would do the same, but it looks through all the thousands of files each time.
+  const file = new URL(event.request.url);
+  file.search = '';
   event.respondWith(caches.open(CACHE)
-    .then((cache) => cache.match(event.request, { ignoreSearch: true }))
+    .then((cache) => cache.match(file.href))
     .then((hit) => hit || fetch(event.request)));
 });

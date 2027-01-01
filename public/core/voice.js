@@ -25,7 +25,7 @@ const soundFile = (letter) => `sound-${letter.toLowerCase()}`;
 // 'br' is in blend-br.mp3: "B, R, says br, in"
 export const blendFile = (sound) => `blend-${sound}`;
 // 'Ice cream' is in word-ice-cream.mp3
-export const wordFile = (word) => `word-${word.toLowerCase().replace(/ /g, '-')}`;
+export const wordFile = (word) => `word-${word.toLowerCase().replace(/'/g, '').replace(/ /g, '-')}`;
 // 'This is a cat.' is in sentence-this-is-a-cat.mp3
 export const sentenceFile = (text) => `sentence-${text.toLowerCase().replace(/[^a-z ]/g, '').replace(/ +/g, '-')}`;
 
@@ -74,6 +74,8 @@ export function soundOut(word, delay = 0, started = null, sounds = soundFiles(wo
 }
 // "B, R, says br, in ... brown"
 export const sayBlendAndWord = (sound, word) => play([blendFile(sound), wordFile(word)]);
+// "coat ... I will get my coat ... coat"
+export const sayWordInSentence = (word, text) => play([wordFile(word), sentenceFile(text), wordFile(word)]);
 export const saySentence = (text, delay = 0) => play([sentenceFile(text)], delay);
 // "bee ... b ... bear" for each [letter, word]
 export const sayLetterAndWord = (pairs, delay = 0) => play(pairs.flatMap(([l, w]) => [nameFile(l), soundFile(l), wordFile(w)]), delay);

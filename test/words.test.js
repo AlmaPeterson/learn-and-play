@@ -108,10 +108,10 @@ test('categories can be done in any order, and a repeat counts once', () => {
 });
 
 test('medals come only from newly finished categories', () => {
-  const done = levels.slice(0, 5).map((l) => l.name);
-  const sixth = finishCategory({ ...newGame(), done, category: levels[9].name }, levels.length);
-  assert.equal(sixth.medal, 'bronze');
-  assert.equal(finishCategory(pick(sixth.state, levels[0].name), levels.length).medal, null);
+  const done = levels.slice(0, 9).map((l) => l.name);
+  const tenth = finishCategory({ ...newGame(), done, category: levels[15].name }, levels.length);
+  assert.equal(tenth.medal, 'bronze');
+  assert.equal(finishCategory(pick(tenth.state, levels[0].name), levels.length).medal, null);
 });
 
 test('finishing the last category starts a new game with nothing marked and counts the win', () => {
@@ -152,10 +152,10 @@ test('all four seasons are in every Seasons game', () => {
   }
 });
 
-test('medals come after 6, 13 and 19 categories', () => {
-  assert.equal(levels.length, 19);
-  const won = Array.from({ length: 19 }, (_, i) => [i + 1, medalFor(i + 1, 19)]).filter(([, m]) => m);
-  assert.deepEqual(won, [[6, 'bronze'], [13, 'silver'], [19, 'gold']]);
+test('medals come after 10, 21 and 31 categories', () => {
+  assert.equal(levels.length, 31);
+  const won = Array.from({ length: 31 }, (_, i) => [i + 1, medalFor(i + 1, 31)]).filter(([, m]) => m);
+  assert.deepEqual(won, [[10, 'bronze'], [21, 'silver'], [31, 'gold']]);
   for (const medal of ['bronze', 'silver', 'gold']) {
     assert.ok(existsSync(new URL(`../public/art/medal-${medal}.svg`, import.meta.url)));
     assert.equal(levels.filter((_, i) => medalFor(i + 1, levels.length) === medal).length, 1);
@@ -163,7 +163,7 @@ test('medals come after 6, 13 and 19 categories', () => {
 });
 
 test('a game saved on a removed level moves to the last level and keeps its hearts', () => {
-  const s = restore('{"level":20,"lap":1,"health":12,"streak":0,"peak":15}', levels);
+  const s = restore('{"level":60,"lap":1,"health":12,"streak":0,"peak":15}', levels);
   assert.equal(s.category, levels.at(-1).name);
   assert.equal(s.health, 12);
 });
@@ -211,4 +211,14 @@ test('matched words are kept for each category, and start over when all are matc
   assert.deepEqual(markMatched(one, 'Food', 'taco', items), { Fruits: ['kiwi'], Food: [] });
   for (const bad of [null, '', '{', '5', 'null']) assert.deepEqual(restoreMatched(bad), {});
   assert.deepEqual(restoreMatched('{"Food":["egg"],"Fruits":3}'), { Food: ['egg'] });
+});
+
+test('Fruits, Vegetables and States each have 50 words', () => {
+  for (const name of ['Fruits', 'Vegetables', 'States']) assert.equal(levels.find((l) => l.name === name).items.length, 50, name);
+});
+
+test('every word that cannot be together with another is spelled as it is in a category', () => {
+  const words = new Set(levels.flatMap((l) => l.items.map((i) => i.word)));
+  const off = ['cold', 'asleep', 'slow', 'web', 'nut']; // from levels that are turned off
+  for (const word of lookalikes.slice(lookalikes.findIndex((g) => g.includes('blackberry'))).flat()) assert.ok(words.has(word) || off.includes(word), word);
 });

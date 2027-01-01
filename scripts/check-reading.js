@@ -1,4 +1,4 @@
-// Plays Level Reading in a real browser (needs chromium). Four parts run at the same time, each with its own browser.
+// Plays Level Reading in a real browser (needs chromium). Its parts run at the same time, each with its own browser.
 // Run: npm run check. Add a folder to save pictures of the screens: npm run check -- FOLDER
 import assert from 'node:assert/strict';
 import { newPlayer, openBrowser, sleep } from './browser.js';
@@ -116,6 +116,31 @@ const parts = {
     console.log('✓ play: the other games open as before');
   },
 
+  // The pages from the drill book: long words fit, and a word that does not sound like its letters is only said.
+  async book(b) {
+    await b.size(390, 780);
+    await b.open();
+    await newPlayer(b, 'Ben');
+    await openGame(b);
+    assert.ok(await b.run(`[...document.querySelectorAll('.page')].length >= 60 && ![...document.querySelectorAll('.page')].some((p) => p.disabled)`), 'every page is ready');
+    if (folder) await b.picture(`${folder}/levels.png`);
+    await pick(b, 'Long a, silent e');
+    await b.until(`${wordsLeft}.length === 5 && [...document.querySelectorAll('#right img')].every((i) => i.naturalWidth > 0)`, 'long a has pictures');
+    const [one, other] = await b.run(wordsLeft);
+    await match(b, one, other);
+    await b.until(`document.querySelector('.heard .now')?.textContent === '${one}'`, `"${one}" lights up whole`);
+    await b.until(`!document.getElementById('play').inert`, 'then the child can go on');
+    for (const [i, [width, height]] of [[390, 780], [800, 370], [768, 1024]].entries()) {
+      await b.size(width, height);
+      await head(b, 'Levels');
+      await pick(b, 'Three-, four- and five-part words');
+      await b.until(`${wordsLeft}.length === 5 && [...document.querySelectorAll('#right img')].every((i) => i.naturalWidth > 0)`, 'the longest words have pictures');
+      await b.run(`import('./games/reading/words.js').then(({ pages }) => { const words = Object.values(pages).flat(2).sort((a, z) => z.length - a.length); document.querySelectorAll('#left .tile').forEach((t, n) => { t.textContent = words[n]; t.style.setProperty('--letters', words[n].length); }); })`);
+      assert.equal(await b.run(`[...document.querySelectorAll('#left .tile')].filter((t) => t.scrollWidth > t.clientWidth).map((t) => t.textContent).join()`), '', 'the longest words fit');
+      if (folder) await b.picture(`${folder}/long-${i}.png`);
+    }
+  },
+
   async reward(b) {
     await b.size(1024, 768);
     await b.open();
@@ -202,6 +227,7 @@ const parts = {
     await head(b, 'Levels'); await pick(b, 'Short o');
     for (const [name, width, height] of screens) {
       await b.size(width, height);
+      await b.until(`[...document.querySelectorAll('#right img')].every((i) => i.naturalWidth > 0)`, 'the pictures are there');
       await sleep(400);
       const problems = await b.run(`(() => {
         const bad = [], box = (e) => e.getBoundingClientRect();
