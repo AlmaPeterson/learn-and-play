@@ -18,6 +18,7 @@ let section = null; // this game's part of the page. It is there only while the 
 let things = []; // { el, item, place } for everything on the stage
 let timer = null;
 let resting = null; // the timer of the short rest after a wrong letter
+let over = false; // all found: the state is already the next game, so taps must not count until that is shown
 let frame = 0;
 let begun = 0; // when the things on the stage began to move
 let stopParade = null;
@@ -146,6 +147,7 @@ function startGame() {
   });
   stage.append(...things.map(({ el }) => el));
   show('pop-play', stage);
+  over = false;
   begun = performance.now();
   arrange(name, stage);
   watcher = new ResizeObserver(() => arrange(name, stage));
@@ -204,7 +206,7 @@ function rest(letter) {
 }
 
 function touched(index) {
-  if (!state.set || resting || !things[index] || things[index].stopped || $('play').inert) return;
+  if (!state.set || over || resting || !things[index] || things[index].stopped || $('play').inert) return;
   const { letter, game, place } = now(), set = state.set, name = games[game];
   const thing = things[index];
   const result = tap(state, index);
@@ -225,12 +227,14 @@ function touched(index) {
   finish(thing, scenes[name]);
   thing.el.classList.remove('no');
   thing.el.classList.add('just');
-  fly(thing.el, scenes[name].bits);
+  if (name === 'fish') blowBubbles(thing);
+  else fly(thing.el, scenes[name].bits);
   popSound(name, found);
   drawStatus({ letter, game, found });
   sayLetter(letter);
   if (result.event === 'right') return say(tapEvery(letter));
   // The game is over: what is left joins the fun, but nothing can be tapped.
+  over = true;
   for (const other of things) other.el.disabled = true;
   section.firstChild.classList.add('over');
   say(['Hooray!', 'Yes!', 'Wow!', 'Super!', 'Great!'][game]);
@@ -251,6 +255,25 @@ function fly(el, colors) {
     const way = (i / 14) * Math.PI * 2, far = box.width * (0.7 + (i % 3) * 0.25);
     bit.animate([{ transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
       { transform: `translate(${Math.cos(way) * far}px, ${Math.sin(way) * far + 20}px) scale(.3)`, opacity: 0 }], { duration: 650, easing: 'ease-out' }).onfinish = () => bit.remove();
+  }
+}
+
+// Bubbles come out of the fish's mouth one after another, and wobble up to the top of the water.
+function blowBubbles({ el, left }) {
+  if (calm() || !el.animate) return;
+  const stage = section.firstChild, home = stage.getBoundingClientRect(), box = el.getBoundingClientRect();
+  const x = box.x - home.x + box.width * (left ? 0.02 : 0.98), y = box.y - home.y + box.height * 0.6, way = left ? -1 : 1;
+  for (let i = 0; i < 10; i++) {
+    const bubble = make('i', 'pop-bubble'), size = box.height * (0.14 + ((i * 3) % 5) * 0.05);
+    bubble.style.width = bubble.style.height = `${size}px`;
+    bubble.style.left = `${x - size / 2}px`;
+    bubble.style.top = `${y - size / 2}px`;
+    stage.append(bubble);
+    const out = way * box.width * (0.12 + (i % 4) * 0.09), wobble = size * 0.5 * (i % 2 ? 1 : -1);
+    const at = (across, up, scale) => `translate(${across}px, ${-up}px) scale(${scale})`;
+    bubble.animate([{ transform: at(0, 0, 0.1), opacity: 1 }, { transform: at(out, y * 0.1, 1), opacity: 1, offset: 0.2 },
+      { transform: at(out + wobble, y * 0.4, 1), opacity: 1, offset: 0.5 }, { transform: at(out - wobble, y * 0.7, 1), opacity: 1, offset: 0.8 },
+      { transform: at(out, y * 0.9, 1.4), opacity: 0 }], { duration: 1500 + (i % 3) * 250, delay: i * 60, fill: 'backwards' }).onfinish = () => bubble.remove();
   }
 }
 

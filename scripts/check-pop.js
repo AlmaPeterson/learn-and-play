@@ -59,6 +59,10 @@ async function check(name, [width, height], port) {
           assert.equal(await left(), 4);
         }
       }
+      // A disabled button can still feel a finger. Those taps must not count in the next game, which is ready already.
+      await b.run(`document.querySelectorAll('.pop-thing').forEach((el) => el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })))`);
+      const ready = await saved('');
+      assert.deepEqual(ready[ready.set].place.tapped, [], `${game}: taps after the end do not count in the next game`);
       await sleep(350);
       await shot(`${game}-end`);
     }

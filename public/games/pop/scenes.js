@@ -21,8 +21,7 @@ const fish = (i, left) => svg('130 100', `<g ${left ? 'transform="translate(130 
   <ellipse cx="76" cy="50" rx="51" ry="39" fill="${bright[i % 6]}"/><ellipse cx="72" cy="52" rx="30" ry="31" fill="#fff" opacity=".93"/>
   <circle cx="111" cy="39" r="8.5" fill="#fff"/><circle cx="113" cy="40" r="4.5" fill="#17324d"/><path d="M110 62Q117 65 122 59" fill="none" stroke="#17324d" stroke-width="3.5" stroke-linecap="round"/></g>`);
 
-const star = svg('100 100', `<g class="rays" stroke="#ffe9a0" stroke-width="5" stroke-linecap="round"><path d="M50 3V-9M97 38L109 34M79 92L87 102M21 92L13 102M3 38L-9 34"/></g>
-  <path class="body" d="M50 4L64 33 96 37 72 59 78 92 50 76 22 92 28 59 4 37 36 33Z" stroke-width="6" stroke-linejoin="round"/>
+const star = svg('100 100', `<path class="body" d="M50 4L64 33 96 37 72 59 78 92 50 76 22 92 28 59 4 37 36 33Z" stroke-width="6" stroke-linejoin="round"/>
   <g class="face" fill="none" stroke="#7a4b00" stroke-width="3" stroke-linecap="round"><path d="M36 74Q50 84 64 74"/></g>`);
 
 const spots = ['#8fd0ee', '#f6a9c4', '#b7e08a', '#f9cf6a', '#c9b2f0', '#f7b48c'];

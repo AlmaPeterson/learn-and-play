@@ -51,6 +51,7 @@
 .pop-stage .pop-thing { transition: opacity .15s; }
 .pop-stage.resting .pop-thing:not(.no):not(.found) { opacity: .5; }
 .pop-bit { position: absolute; width: 14px; height: 14px; border-radius: 50%; pointer-events: none; }
+.pop-bubble { position: absolute; box-sizing: border-box; border: 3px solid #fff; border-radius: 50%; background: radial-gradient(circle at 32% 30%, #fff 12%, rgba(255, 255, 255, .25) 30%, rgba(190, 240, 255, .35)); pointer-events: none; }
 
 .balloons { background: linear-gradient(#8fd3f7, #e4f6ff); }
 .balloons .pop-thing { height: calc(var(--size) * 1.3); }
@@ -71,12 +72,13 @@
 .fluffy { display: none; }
 .corn .found .kernel { display: none; }
 .corn .found .fluffy { display: block; }
-.corn .found svg { transform: scale(1.14); }
+.corn .found svg, .corn .found b { transform: scale(1.14); }
 .corn .kernel { transform-origin: 50px 90px; animation: pop-shiver 3s infinite; animation-delay: var(--wait); }
 @keyframes pop-shiver { 0%, 84%, 100% { transform: none; } 88%, 96% { transform: rotate(-5deg); } 92% { transform: rotate(5deg) translateY(-4px); } }
 .corn .just { z-index: 2; }
-.corn .just svg, .corn .just b { animation: pop-jump .7s ease-out; }
-@keyframes pop-jump { 0% { transform: scale(.7); } 45% { transform: translateY(-90%) rotate(160deg) scale(1.5); } 100% { transform: rotate(360deg) scale(1.14); } }
+.corn .just svg, .corn .just b { animation: pop-jump .8s; }
+/* Straight up and down, with one turn. Every step has the same parts in the same order, or the browser turns it back and moves it sideways. */
+@keyframes pop-jump { 0% { transform: translateY(0) rotate(0deg) scale(.7); animation-timing-function: ease-out; } 50% { transform: translateY(-90%) rotate(180deg) scale(1.5); animation-timing-function: ease-in; } 100% { transform: translateY(0) rotate(360deg) scale(1.14); } }
 
 .fish { background: linear-gradient(#7fdcf0, #2a8fc4 75%, #2478ad); }
 .fish .pop-thing { width: calc(var(--size) * 1.3); }
@@ -87,11 +89,11 @@
 @keyframes pop-weed { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
 .tail { transform-origin: 34px 50px; animation: pop-tail .45s ease-in-out infinite alternate; }
 @keyframes pop-tail { from { transform: scaleX(1); } to { transform: scaleX(.65); } }
-/* A happy turn, then off to play. */
-.fish .just svg, .fish .just b { animation: pop-swim 1s ease-in forwards; }
+/* It blows bubbles (game.js), makes a happy turn, and is off to play. */
+.fish .just svg, .fish .just b { animation: pop-swim 1.5s ease-in forwards; }
 .fish .left.just svg, .fish .left.just b { animation-name: pop-swim-left; }
-@keyframes pop-swim { 35% { transform: rotate(-360deg) scale(1.3); } 40% { transform: rotate(-360deg) scale(1.3); } 100% { transform: translate(1400px, -60px) rotate(-360deg); visibility: hidden; } }
-@keyframes pop-swim-left { 35% { transform: rotate(360deg) scale(1.3); } 40% { transform: rotate(360deg) scale(1.3); } 100% { transform: translate(-1400px, -60px) rotate(360deg); visibility: hidden; } }
+@keyframes pop-swim { 0% { transform: translate(0, 0) rotate(0deg) scale(1); } 12%, 38% { transform: translate(0, 0) rotate(0deg) scale(1.2); } 62% { transform: translate(0, 0) rotate(-360deg) scale(1.3); } 100% { transform: translate(1400px, -60px) rotate(-360deg) scale(1); visibility: hidden; } }
+@keyframes pop-swim-left { 0% { transform: translate(0, 0) rotate(0deg) scale(1); } 12%, 38% { transform: translate(0, 0) rotate(0deg) scale(1.2); } 62% { transform: translate(0, 0) rotate(360deg) scale(1.3); } 100% { transform: translate(-1400px, -60px) rotate(360deg) scale(1); visibility: hidden; } }
 
 .stars { background: linear-gradient(#101a4a, #2b3b86 75%, #5364b3); }
 .sky { width: 100%; height: 100%; }
@@ -99,15 +101,19 @@
 .stars .pop-thing { color: #fff; }
 .stars .pop-thing b { top: 7%; font-size: calc(var(--size) * .46); }
 .stars .body { fill: #53639f; stroke: #a9b6ea; }
-.stars .rays, .stars .face { display: none; }
+.stars .face { display: none; }
 .stars .pop-thing svg { animation: pop-twinkle 3s ease-in-out infinite; animation-delay: var(--wait); }
 @keyframes pop-twinkle { 50% { transform: scale(.93) rotate(4deg); } }
 .stars .found { color: #17324d; }
 .stars .found .body { fill: #ffd84d; stroke: #fff0b0; }
-.stars .found .rays, .stars .found .face { display: block; }
-.stars .found svg { filter: drop-shadow(0 0 14px #ffe680); }
+.stars .found .face { display: block; }
+/* A soft light around it that grows and shrinks */
+.stars .found::before { content: ""; position: absolute; top: -45%; right: -45%; bottom: -45%; left: -45%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 240, 160, .95) 30%, rgba(255, 216, 77, .45) 60%, rgba(255, 216, 77, 0)); animation: pop-glow 1.3s ease-in-out infinite alternate; }
+@keyframes pop-glow { from { transform: scale(.85); opacity: .6; } to { transform: scale(1.1); opacity: 1; } }
+.stars .found svg { filter: drop-shadow(0 0 8px #fff6c8); }
 .stars .just svg, .stars .just b { animation: pop-shine .8s ease-out; }
-@keyframes pop-shine { 40% { transform: scale(1.5) rotate(72deg); } }
+@keyframes pop-shine { 40% { transform: scale(1.5); } }
 
 .eggs { background: linear-gradient(#bfe9ff, #e6f7d5 45%, #8fd06a 46%, #6dbb4b); }
 .grass { left: 0; right: 0; bottom: 0; height: 24px; background: repeating-linear-gradient(100deg, #4f9f35 0 8px, #63b545 8px 18px); border-radius: 12px 12px 0 0; }
@@ -126,7 +132,9 @@
 /* The game is over: everyone joins the fun. */
 .over .pop-thing.found svg, .over .pop-thing.found b { animation: pop-cheer .45s ease-in-out infinite alternate; }
 .over .pop-thing.found.just:last-of-type svg { animation-delay: .1s; }
-.fish.over .just svg, .fish.over .just b { animation: pop-swim 1s ease-in forwards; }
+.fish.over .just svg, .fish.over .just b { animation: pop-swim 1.5s ease-in forwards; }
+.corn.over .just svg, .corn.over .just b { animation: pop-jump .8s, pop-cheer .45s .8s ease-in-out infinite alternate; }
+.stars.over .just svg, .stars.over .just b { animation: pop-shine .8s ease-out, pop-cheer .45s .8s ease-in-out infinite alternate; }
 .fish.over .left.just svg, .fish.over .left.just b { animation-name: pop-swim-left; }
 @keyframes pop-cheer { from { transform: translateY(6%); } to { transform: translateY(-14%) scale(1.08); } }
 
@@ -151,7 +159,7 @@
 .pop-hooray { position: relative; flex: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  #pop *, #pop { animation: none !important; transition: none !important; }
+  #pop *, #pop *::before, #pop { animation: none !important; transition: none !important; }
   .fish .found { visibility: hidden; }
 }
 /* Held upright, the letter and what is left get their own row. */

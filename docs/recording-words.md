@@ -16,6 +16,8 @@ Add to this whenever a recording teaches us something. The voice is Kokoro "Mich
 - **The first or last sound turns into another.** Ham was heard as "Damn", and sat as "sad". Listen to short words that rhyme with many others.
 - **A soft g, d or b at the end is often normal.** People do it too. Of 33 short words with g, 26 have no burst. Do not record them all again; ask the owner about the ones that sound wrong.
 - **Kay sounded like key.** The "eh" at the start of "ay" was too short, and the recognizer still wrote "K". `make_tap_voice.py` measures how long the mouth is open (the lowest resonance is above 400 Hz), and keeps a take where it lasts.
+- **R sounded like the o of cop.** The r at the end was missing, and the recognizer still wrote "R". In a real r the third resonance falls below 1950 Hz: in car it does, in cop never. `make_tap_voice.py` measures that. Writing the r twice (`ˈɑɹɹ`) and a small pause before it help.
+- **Test a new measurement first** on words that are surely right and surely wrong, such as car and cop. The first one for r gave zero for both.
 - **A silent e counts:** spite ends in a t sound.
 
 ## What helps
@@ -35,4 +37,4 @@ Add to this whenever a recording teaches us something. The voice is Kokoro "Mich
 
 ## Still to check by ear
 - **sat** (2027-01-01): the t is clear now, but alone the recognizer hears "sad".
-- **The letter K** (2027-01-01): recorded again. Also "Tap every H" and "Tap every S", which the recognizer heard right only 2 times.
+- **The letters K and R** (2027-01-01): recorded again, alone and in "Tap every". Also "Tap every H" and "Tap every S", which the recognizer heard right only 2 times.
