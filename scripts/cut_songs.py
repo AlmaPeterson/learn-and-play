@@ -28,8 +28,8 @@ LOUD = -11.2  # LUFS, the same as finale.mp3
 # slower: (from, speed): an even song that ends a little slower.
 # full: the whole song is kept, up to the same end. A turn of a minute still plays only what comes after start.
 SONGS = {
-    'all-that-i-am': dict(start=182.42, speed=54.8, parts=3, fade=1.3, gold=4),
-    'integrity': dict(start=190.88, speed=69.8, parts=2, fade=0.3, gold=4, pause=(242.47, 248.21, 7)),
+    'all-that-i-am': dict(start=294.09, speed=54.8, parts=3, fade=1.3, gold=4, full=True),
+    'integrity': dict(start=190.815, speed=69.8, parts=2, fade=0.3, gold=4, pause=(242.405, 248.145, 7), full=True),
     'battle': dict(start=254.61, speed=58.91, parts=2, fade=0.5, gold=4, even=True, slower=(301.47, 57.33), full=True),
     'keep-me-worthy': dict(start=230.97, speed=50.18, parts=3, fade=0.5, gold=4, even=True, full=True),
     'steady': dict(start=199.09, speed=69.89, parts=2, fade=1.3, gold=4, even=True, full=True),
