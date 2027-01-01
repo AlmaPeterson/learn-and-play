@@ -79,6 +79,11 @@ export const startPage = (progress, page, random) => {
   const next = { ...progress, page, round: progress.page === page ? progress.round : null };
   return { ...next, round: { words: dealRound(next, page, random), done: [], missed: [], seconds: 0 } };
 };
+// Every page is new again. What was learned about each word, and the page for grown-ups, stay.
+export const startOver = (progress) => ({
+  ...progress, page: '', round: null,
+  pages: Object.fromEntries(Object.entries(progress.pages).map(([name, page]) => [name, { ...page, rounds: 0 }])),
+});
 export const roundDone = ({ round }) => round.done.length === round.words.length;
 
 // ---- answering ----

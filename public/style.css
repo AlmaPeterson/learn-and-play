@@ -39,8 +39,11 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 #quit { padding: 8px 20px; min-height: 48px; }
 #status { display: contents; } /* each game puts its own hearts or progress here */
 #title:empty { display: none; }
-/* Wide enough that the title and coins always get their own row. */
-#title { flex: 1 1 calc(100% - 130px); text-align: center; }
+/* The title, the sound buttons and the coins get their own row. */
+#title { flex: 1 1 0; min-width: 0; text-align: center; }
+#status::after { content: ""; flex: 0 0 100%; height: 0; }
+[data-game=pop] #status::after, [data-game=letters] #status::after { display: none; } /* no title, so one row */
+header .sound-place { margin-left: auto; }
 /* One row of hearts across the screen. They shrink as more are earned, so up to 40 fit. */
 #health { flex: 1; min-width: 0; height: 36px; display: flex; align-items: center; }
 #health svg { flex: 0 1 36px; min-width: 0; height: 100%; fill: #e0303e; stroke: #b3202c; stroke-width: 2; }
@@ -75,6 +78,27 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; fon
 #lines line { stroke: #17803d; stroke-width: 7; stroke-linecap: round; }
 #lines line.dragging { stroke: #1d4ed8; }
 
+
+/* Sound: mute and music, on every screen. */
+#sound-buttons { display: flex; gap: 8px; }
+#sound-buttons button { width: 48px; height: 48px; padding: 0; font-size: 24px; line-height: 1; border-width: 3px; border-radius: 14px; }
+#music.on { background: #ffd027; border-color: #b98a00; }
+#mute.off { background: #fde2e4; border-color: #b3202c; }
+#home, #who { position: relative; }
+#home .sound-place, #who .sound-place { position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); }
+#who .sound-place #music, #shop #music, #show #music { display: none; } /* the fireworks have their own songs */
+#show .sound-place { pointer-events: auto; }
+#music-panel { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(23, 50, 77, .6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+#music-panel > div { background: #fff; border-radius: 28px; padding: 20px 24px; text-align: center; width: min(720px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 14px; }
+#music-panel h2 { font-size: 32px; margin: 0; }
+#music-songs { min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#music-done { align-self: center; flex: none; }
+
+/* Above the cards of a game where something is picked. */
+#picker-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-bottom: 10px; }
+#picker-top .big { font-size: 26px; padding: 10px 30px; }
+#start-over { font-size: 18px; padding: 6px 18px; min-height: 48px; touch-action: none; }
+.category small { font-size: 16px; }
 
 /* iPads held upright: three rows of games. */
 @media (orientation: portrait) and (min-width: 601px) { .game-card { flex: 0 0 calc(33.3% - 11px); } .game-card b { font-size: 26px; line-height: 1.1; } .game-card img { height: 9vh; } #home { gap: 16px; } #home h1 { font-size: 52px; } #games { gap: 16px; } }
@@ -268,14 +292,12 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   #health { flex-wrap: wrap; align-content: center; height: 44px; }
   #health svg { flex: 0 0 calc(100% / var(--per-row, 11)); max-width: 22px; height: auto; max-height: 22px; }
   #count { font-size: 24px; }
-  #title { flex-basis: 70%; }
   #message { font-size: 20px; min-height: 28px; margin: 4px 0; }
   .column { width: 38%; gap: 8px; }
   .tile { font-size: clamp(16px, 5.2vw, 28px); border-width: 3px; border-radius: 14px; }
   .tile.done::after, .tile.wrong::after { font-size: 18px; top: 0; right: 5px; }
   #lines line { stroke-width: 5; }
   #home { gap: 14px; font-size: 20px; }
-  #home h1 { font-size: 11vw; }
   #who h1 { font-size: 9vw; }
   #player { font-size: 20px; }
   #player img { height: 36px; }
@@ -303,6 +325,8 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
   #sight-words { gap: 8px; }
   .sight-word { font-size: clamp(22px, 7vw, 32px); border-width: 3px; border-radius: 14px; }
   .clue { gap: 12px; }
+  #home h1 { align-self: flex-start; font-size: min(38px, 9vw); line-height: 48px; } /* beside the sound buttons */
+  #home .sound-place { position: static; align-self: flex-end; height: 48px; margin-bottom: -62px; }
   /* Three games beside each other. */
   #games { flex-wrap: wrap; }
   .game-card { flex: 0 0 calc(33.3% - 7px); }
@@ -336,8 +360,20 @@ body:has(#test:not([hidden])) .screen { padding-bottom: 56px; }
 }
 /* Phones held sideways: very little height. */
 @media (max-height: 500px) {
+  #sound-buttons { gap: 5px; }
+  #sound-buttons button { width: 44px; height: 44px; }
+  #home .sound-place, #who .sound-place { position: absolute; margin: 0; top: max(4px, env(safe-area-inset-top)); }
+  #who .sound-place { right: auto; left: max(16px, env(safe-area-inset-left)); } /* the button for grown-ups is on the right */
+  #picker-top { margin-bottom: 4px; }
+  #picker-top .big { font-size: 20px; padding: 4px 24px; }
+  #start-over { font-size: 16px; min-height: 44px; padding: 2px 14px; }
+  #music-panel > div { padding: 10px 16px; gap: 6px; }
+  #music-panel h2 { font-size: 22px; }
+  #music-songs { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .category small { font-size: 13px; line-height: 1; }
   .screen { padding-top: max(4px, env(safe-area-inset-top)); padding-bottom: max(6px, env(safe-area-inset-bottom)); }
-  header { flex-wrap: nowrap; font-size: 17px; }
+  header { flex-wrap: nowrap; gap: 8px; font-size: 17px; }
+  #status::after { display: none; }
   #title { order: -1; flex: 0 1 auto; }
   #quit { order: -2; }
   #quit { padding: 2px 14px; min-height: 44px; border-width: 3px; }

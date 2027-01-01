@@ -17,7 +17,16 @@ export const newGame = () => ({
 // Saved numbers above this are treated as damaged.
 const SANE_MAX = 9999;
 
-export const pick = (state, category) => ({ ...nextRound(state), category });
+// left: what was kept when this category was left in the middle.
+export const pick = (state, category, left = null) => ({ ...state, category, streak: left?.streak ?? 0, missed: left?.missed ?? false });
+
+// The categories left in the middle: { Food: { place, streak, missed } }. Leaving one cannot wipe out a mistake.
+export function restoreLeft(text) {
+  try {
+    return Object.fromEntries(Object.entries(JSON.parse(text)).filter(([, left]) => typeof left?.place === 'string' && typeof left.missed === 'boolean'
+      && Number.isInteger(left.streak) && left.streak >= 0 && left.streak <= rules.streakForHeart));
+  } catch { return {}; }
+}
 
 // Marks the category as done. Playing one again counts it once, so medals come only from new ones.
 // After the last category a new game begins, with nothing marked. Only lap (times finished) carries over.

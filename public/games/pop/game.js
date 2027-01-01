@@ -1,7 +1,7 @@
 // Letter Pop: tap every A, in five little games, then every B, up to Z. A child picks capital or small letters first.
 import { playSound } from '../../core/feedback.js';
 import { read, write } from '../../core/storage.js';
-import { $, button, make, say } from '../../core/ui.js';
+import { $, button, make, pickerTop, say } from '../../core/ui.js';
 import { hush, sayLetter, voiceOn } from '../../core/voice.js';
 import { games, sets } from './letters.js';
 import { startParade } from './parade.js';
@@ -48,8 +48,20 @@ function resume() {
   startGame();
 }
 
+const started = () => Object.keys(names).some((set) => state[set].letter || state[set].done.length);
+function showTop() {
+  pickerTop({
+    keep: state.set && { text: `Letter ${now().letter}`, run: startGame },
+    startOver: started() && {
+      text: 'The check marks go away. Your coins and trophies stay.',
+      run: () => { state = newGame(state); save(); showSets(); },
+    },
+  });
+}
+
 function showSets() {
   stop();
+  showTop();
   $('status').replaceChildren();
   say('Pick your letters');
   show('pop-sets', ...Object.keys(names).map((set) => {
@@ -66,6 +78,7 @@ function showSets() {
 // All 26 letters. Finished ones are green with a check mark, and can be played again.
 function showLetters() {
   stop();
+  showTop();
   const { done, laps, letter } = now();
   const back = button('head-button', names[state.set === 'upper' ? 'lower' : 'upper'], () => { state = chooseSet(state, state.set === 'upper' ? 'lower' : 'upper'); save(); showLetters(); });
   back.setAttribute('aria-label', state.set === 'upper' ? 'Small letters' : 'Capital letters');
@@ -109,6 +122,7 @@ function drawStatus({ letter, game, found }) {
 
 function startGame() {
   stop();
+  pickerTop();
   const { letter, game, place } = now(), name = games[game], scene = scenes[name];
   drawStatus({ letter, game, found: place.tapped.length });
   say(`${scene.find} every ${letter}`);
@@ -250,6 +264,7 @@ const letterPicture = (letter) => `data:image/svg+xml,${encodeURIComponent(`<svg
 
 function parade(set, done) {
   stop();
+  pickerTop();
   $('status').replaceChildren();
   say('The letters are having a party!');
   const stage = make('div', 'pop-party');
@@ -262,10 +277,11 @@ export default {
   name: 'Letter Pop',
   image: 'art/pop/balloons.svg',
   color: '#ffe9d6',
+  choosesFirst: true,
   // Shown on the home screen. Empty when there is nothing to go back to.
   progress() { const s = load(); return s?.set ? `Letter ${s[s.set].letter}` : ''; },
   record: () => '',
-  start(shared, fresh) {
+  start(shared, fresh, pick) {
     app = shared;
     voiceOn(true);
     section = make('section');
@@ -274,7 +290,8 @@ export default {
     $('title').textContent = '';
     state = load() || newGame();
     if (fresh) { state = newGame(state); save(); } // trophies are kept
-    resume();
+    if (pick && state.set) showLetters();
+    else resume();
   },
   leave() {
     stop();

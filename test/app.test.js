@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { render, target } from '../scripts/make-precache.js';
 
 test('the offline file list is up to date (if not: npm run build)', () => {
@@ -29,4 +29,10 @@ test('every game has what the app needs, and every word has a recording', async 
     assert.ok(existsSync(new URL(`../public/${game.image}`, import.meta.url)), game.image);
     assert.equal(game.progress(), ''); // nothing saved yet
   }
+});
+
+test('every sound goes through the mute button', () => {
+  const files = readdirSync(new URL('../public/', import.meta.url), { recursive: true }).filter((f) => f.endsWith('.js'));
+  const straight = files.filter((f) => f !== 'core/feedback.js' && readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8').includes('.destination'));
+  assert.deepEqual(straight, []);
 });

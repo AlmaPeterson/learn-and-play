@@ -3,12 +3,12 @@
 import { drawBoard, drawLines, endDrag, findChoice, finishPair, markWrong } from '../../core/board.js';
 import { playSound, startConfetti } from '../../core/feedback.js';
 import { read, write } from '../../core/storage.js';
-import { $, button, make, picture, say } from '../../core/ui.js';
+import { $, button, make, picture, pickerTop, say } from '../../core/ui.js';
 import { hush, sayWord, soundOut, soundParts, voiceOn } from '../../core/voice.js';
 import { flags } from '../../flags.js';
 import { findPage } from './levels.js';
 import { drawReport } from './report.js';
-import { answer, finishRound, newStar, restore, roundDone, rules, shuffle, starsOf, startPage, wordsForMinute } from './rules.js';
+import { answer, finishRound, newStar, restore, roundDone, rules, shuffle, starsOf, startOver, startPage, wordsForMinute } from './rules.js';
 import { showLevels } from './screens.js';
 import { art, sounded } from './words.js';
 
@@ -34,7 +34,16 @@ function stop() {
 function pickPage() {
   stop();
   write(PAGE, '');
-  showLevels(load(), playPage);
+  progress = load();
+  const { page, pages } = progress;
+  showLevels(progress, playPage);
+  pickerTop({
+    keep: page && { text: page, run: () => playPage(page) },
+    startOver: (page || Object.values(pages).some(({ rounds }) => rounds)) && {
+      text: 'The check marks go away. Your coins and stars stay.',
+      run: () => { progress = startOver(progress); save(); pickPage(); },
+    },
+  });
 }
 
 // ---- playing ----
@@ -43,6 +52,7 @@ function playPage(page) {
   progress = load();
   if (progress.page !== page || !progress.round) progress = startPage(progress, page);
   save();
+  pickerTop();
   $('reading').hidden = true;
   $('board').hidden = false;
   $('title').textContent = page;
@@ -168,6 +178,7 @@ function endRound() {
 
 // Time out of sight is not learning time.
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (!document.hidden) since = performance.now(); });
+if (typeof document !== 'undefined') document.addEventListener('back-to-game', () => { since = performance.now(); });
 
 export default {
   id: 'reading',
@@ -175,16 +186,16 @@ export default {
   image: 'art/reading/book.svg',
   color: '#fde6ee',
   minuteEachLevel: true, // each five stars, that is
-  choosesFirst: true, // from the home screen it always asks what to read
+  choosesFirst: true,
   progress: () => '',
   record: () => '',
   place: openPage, // shown when the app was closed in the middle
   report: drawReport,
-  start(shared, fresh) {
+  start(shared, fresh, pick) {
     app = shared;
     voiceOn(true);
     const page = openPage();
-    if (page && !fresh) playPage(page);
+    if (page && !pick) playPage(page);
     else pickPage();
   },
   leave() {

@@ -2,7 +2,7 @@
 // A word without a picture has a sentence with a blank instead.
 import { spell, stopSpelling } from '../../core/speller.js';
 import { read, write } from '../../core/storage.js';
-import { $, button, make, picture, say } from '../../core/ui.js';
+import { $, button, make, picture, pickerTop, say } from '../../core/ui.js';
 import { hush, sayWord, sayWordInSentence, voiceOn } from '../../core/voice.js';
 import { pages } from './pages.js';
 import { findPage, levels, newGame, next, pick, restore, setAt, wordAt } from './rules.js';
@@ -27,8 +27,14 @@ function stop() {
 // Every page can be picked. Finished ones are green with a check mark, and can be played again.
 function showPages() {
   stop();
-  state = { ...state, page: null };
-  save();
+  const { page, done: finished, at, laps } = state; // page: the one left in the middle
+  pickerTop({
+    keep: page && { text: findPage(page).title, run: () => play(page) },
+    startOver: (page || finished.length || Object.keys(at).length) && {
+      text: 'The check marks go away. Your coins stay.',
+      run: () => { state = newGame(laps); save(); showPages(); },
+    },
+  });
   const list = make('div', 'level-list');
   list.append(...levels.map(({ level, pages: all }) => {
     const box = make('section', 'level');
@@ -57,6 +63,7 @@ function showPages() {
 function play(id) {
   state = pick(state, id);
   save();
+  pickerTop();
   $('reading').hidden = true;
   showWord();
 }
@@ -137,6 +144,7 @@ export default {
   name: 'Victory Spelling',
   image: 'art/drill/victory.svg',
   color: '#d8f3ee',
+  choosesFirst: true,
   minuteEachLevel: true, // five words to spell is a long level
   // Shown on the home screen. Empty when there is nothing to go back to.
   progress() {
@@ -145,12 +153,12 @@ export default {
     return s.done.length || s.laps || Object.keys(s.at).length ? `${s.done.length} of ${pages.length} pages` : '';
   },
   record: () => '',
-  start(shared, fresh) {
+  start(shared, fresh, pick) {
     app = shared;
     voiceOn(true);
     state = load();
     if (fresh) { state = newGame(state.laps); save(); }
-    if (state.page) play(state.page);
+    if (state.page && !pick) play(state.page);
     else showPages();
   },
   leave() {
@@ -159,7 +167,7 @@ export default {
     voiceOn(false);
   },
   skipLevel() { // test button: the rest of these five words
-    if (!state.page) return;
+    if (!state.page || $('spell').hidden) return;
     stop();
     const { to } = setAt(placeOf(state.page), findPage(state.page).words.length);
     state = { ...state, at: { ...state.at, [state.page]: to - 1 } };

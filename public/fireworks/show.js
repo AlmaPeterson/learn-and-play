@@ -3,7 +3,7 @@ import { flags } from '../flags.js';
 import { BEAT, beatAt, beatNow, notesAt, songNow, songs, windowLight } from './music.js';
 import { boom, heardPlace, inTime, keepBeat, popNote, whoosh } from './song.js';
 import { loadSprites, sprite } from './sprites.js';
-import { blastHit, blastStrength, chainBonus, closestOnWay, coinsFor, fireworkAt, hitsFor, pokeStrength, rainbowBonus, short, sizeAt, skyRules, things, tricks, tricksOf, zoneAt, zoomRules } from './sky.js';
+import { blastHit, blastStrength, chainBonus, closestOnWay, coinsFor, comesBack, fireworkAt, hitsFor, pokeStrength, rainbowBonus, short, sizeAt, skyRules, things, tricks, tricksOf, zoneAt, zoomRules } from './sky.js';
 
 const $ = (id) => document.getElementById(id);
 const between = (a, b) => a + Math.random() * (b - a);
@@ -119,13 +119,17 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
   // Everything flies in its own way, even in a group: how fast and how far it sways.
   const ownMoves = () => ({ beat: between(0.7, 1.4), sway: between(0.6, 1.3) });
 
+  // Things that came back are not counted, so just as many new ones arrive.
+  const returned = () => flying.filter((f) => f.times).length + coming.filter((c) => c.thing.times).length;
+  const newOnes = () => flying.length + coming.length - returned();
+
   function addThing() {
     const kind = pick(zoneAt(zone).has);
     const { size, speed } = things[kind];
     const dir = kind === 'comet' ? -1 : Math.random() < 0.5 ? 1 : -1;
     const big = size * unit;
     // Only one very large thing at a time leaves room for the rest.
-    if (size > 0.22 && flying.some((f) => f.size > 0.22 * unit)) return;
+    if (size > 0.22 && flying.some((f) => f.size > 0.22 * unit && !f.times)) return;
     const look = kind === 'planet' ? (zone < 8 ? Math.floor(Math.random() * 6) : zone * 3 + Math.floor(Math.random() * 4)) : kind === 'galaxy' ? zone : kind === 'balloon' ? Math.floor(Math.random() * 6) : 0;
     const rises = kind === 'balloon';
     const y = rises ? height + big * 0.4 : between(0.16, 0.66) * height;
@@ -150,6 +154,19 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
     if (!things[thing.kind].warns || !flags.fastWarnings) return flying.push(thing);
     coming.push({ thing, left: skyRules.warning, follows });
     if (!follows) whoosh(thing.kind === 'zoomer');
+  }
+  // The "They come back" upgrade: it starts again from the side it came from, with the pokes it already took.
+  function comeBack(f) {
+    const falls = f.kind === 'double';
+    f.times = (f.times || 0) + 1;
+    if (f.kind === 'balloon' || falls) {
+      f.x = Math.max(0.1 * width, Math.min(0.9 * width, f.x));
+      f.y = falls ? -30 : height + f.size * 0.4;
+    } else {
+      f.x = f.vx > 0 ? -f.size / 2 : width + f.size / 2;
+      f.y = f.y0;
+    }
+    enter(f);
   }
   // It flies straight, so it goes where the picture points.
   function addZoomer() {
@@ -449,7 +466,7 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
     if (left > 0) {
       if (begun) nextThing -= dt;
       if (!begun && taps.length) { begun = true; onBegin(); }
-      if (nextThing <= 0 && flying.length + coming.length < 16) { addThing(); nextThing = clock < 1 ? 0.2 : between(0.285, 0.525); }
+      if (nextThing <= 0 && newOnes() < 16) { addThing(); nextThing = clock < 1 ? 0.2 : between(0.285, 0.525); }
       if (clock > nextDouble) { addDouble(); nextDouble = clock + between(11, 16); }
       if (flags.zoomingRocket && clock > nextZoom && left > 3) { addZoomer(); nextZoom = clock + between(...zoomRules.every); }
       moveComing(dt);
@@ -500,8 +517,14 @@ export function playShow(sky, { minutes = 1, from = { clock: 0, coins: 0 }, onMi
     moveTricks(dt);
     if (star) moveStar(dt);
     // Only what has passed the far side is dropped; the rest of a group may still be on its way in.
-    flying = flying.filter((f) => f.gone < 0.9 && (f.vx >= 0 || f.x > -f.size) && (f.vx <= 0 || f.x < width + f.size)
-      && (f.vy >= 0 || f.y > -f.size) && (f.vy <= 0 || f.y < height + f.size));
+    const passed = [];
+    flying = flying.filter((f) => {
+      if (f.gone >= 0.9) return false;
+      if ((f.vx >= 0 || f.x > -f.size) && (f.vx <= 0 || f.x < width + f.size) && (f.vy >= 0 || f.y > -f.size) && (f.vy <= 0 || f.y < height + f.size)) return true;
+      if (!f.gone) passed.push(f);
+      return false;
+    });
+    for (const f of passed) if (comesBack(sky.up.back, f.times || 0, returned())) comeBack(f);
     for (const s of sparks) {
       s.age += dt;
       const drag = Math.exp(-2.6 * dt);

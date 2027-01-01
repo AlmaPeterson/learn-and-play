@@ -2,16 +2,16 @@
 import { drawBoard, drawLines, endDrag, findChoice, finishPair, markWrong, pairsMade } from '../../core/board.js';
 import { playSound } from '../../core/feedback.js';
 import { read, write } from '../../core/storage.js';
-import { $, make, picture, say } from '../../core/ui.js';
+import { $, make, picture, pickerTop, say } from '../../core/ui.js';
 import { hush, sayWord, voiceOn } from '../../core/voice.js';
 import { flags } from '../../flags.js';
 import {
-  answer, dealLevel, finishCategory, markMatched, medalFor, newGame, nextRound, packPlace, pick, restore, restoreBest, restoreMatched, rules, shuffle, unpackPlace,
+  answer, dealLevel, finishCategory, markMatched, medalFor, newGame, nextRound, packPlace, pick, restore, restoreBest, restoreLeft, restoreMatched, rules, shuffle, unpackPlace,
 } from './rules.js';
 import { startShow } from './show.js';
 import { levels, lookalikes } from './words.js';
 
-const SAVE = 'words-game', PLACE = 'words-place', BEST = 'words-best', MATCHED = 'words-matched';
+const SAVE = 'words-game', PLACE = 'words-place', BEST = 'words-best', MATCHED = 'words-matched', LEFT = 'words-left';
 let app = null;
 let state = newGame();
 let rounds = [];
@@ -25,6 +25,12 @@ let stopShow = null;
 const best = () => restoreBest(read(BEST)); // most hearts this player ever reached
 const level = () => levels.find((l) => l.name === state.category);
 const place = () => unpackPlace(read(PLACE), level().items);
+const leftOf = () => restoreLeft(read(LEFT)); // other categories left in the middle
+// How many were matched in a category that was left in the middle, or 0.
+function matchedIn({ name, items }, left) {
+  const saved = unpackPlace(name === state.category ? read(PLACE) : left[name]?.place, items);
+  return saved ? saved.round * rules.pairsPerRound + saved.done.length : 0;
+}
 function save() {
   write(SAVE, JSON.stringify({ ...state, beatBest }));
   write(PLACE, packPlace(rounds, round, done));
@@ -59,6 +65,7 @@ function resume() {
   const saved = place();
   if (saved) ({ rounds, round, done } = saved);
   else newPlace();
+  pickerTop();
   $('categories').hidden = true;
   $('board').hidden = false;
   drawStatus(true);
@@ -72,7 +79,13 @@ function showCategories() {
   drawStatus(false);
   $('title').textContent = `${medalsWon()}Word Match`;
   say(state.done.length ? `Pick one! ${state.done.length} of ${levels.length} done` : 'Pick one!');
-  $('categories').replaceChildren(...levels.map(({ name, items, cover = items[0].art }) => {
+  const { category, lap, done: finishedOnes } = state, left = leftOf();
+  pickerTop({
+    keep: category && { text: category, run: () => play(category) },
+    startOver: (category || finishedOnes.length || Object.keys(left).length) && { text: 'The check marks and hearts go away. Your coins and medals for finishing stay.', run: startOver },
+  });
+  $('categories').replaceChildren(...levels.map((one) => {
+    const { name, items, cover = items[0].art } = one;
     const card = document.createElement('button');
     card.className = 'category';
     const finished = state.done.includes(name);
@@ -81,10 +94,15 @@ function showCategories() {
     const label = document.createElement('b');
     label.textContent = name;
     card.append(items[0].color ? swatch(`conic-gradient(${items.slice(0, 6).map((i, n) => `${i.color} ${n * 60}deg ${n * 60 + 60}deg`).join(', ')})`) : picture(`art/${cover}.svg`), label);
+    const matched = matchedIn(one, left);
+    if (matched) {
+      card.append(make('small', '', `${matched} of ${rules.pairsPerRound * rules.roundsPerLevel}`));
+      card.setAttribute('aria-label', `${card.getAttribute('aria-label')}, ${matched} matched so far`);
+    }
     card.addEventListener('click', () => play(name));
     return card;
   }));
-  if (state.lap) { // earned once, the trip to space can always be seen again
+  if (lap) { // earned once, the trip to space can always be seen again
     const again = document.createElement('button');
     again.className = 'category again';
     again.textContent = '🚀';
@@ -97,6 +115,7 @@ function showCategories() {
 
 // Every category was finished: one picture of each flies to space.
 function space(after) {
+  pickerTop();
   $('board').hidden = true;
   $('categories').hidden = true;
   $('title').textContent = 'Word Match';
@@ -109,11 +128,27 @@ function space(after) {
   stopShow = () => { stop(); stage.remove(); stopShow = null; };
 }
 
-// Picking the category that was left in the middle goes on where it was.
+function startOver() {
+  state = { ...newGame(), lap: state.lap };
+  beatBest = false;
+  write(LEFT, '{}');
+  rounds = [];
+  round = 0;
+  done = [];
+  save();
+  showCategories();
+}
+
+// Picking a category that was left in the middle goes on where it was.
 function play(name) {
   if (name !== state.category) {
-    state = pick(state, name);
-    newPlace();
+    const left = leftOf(), { [name]: before, ...others } = left;
+    if (state.category) others[state.category] = { place: read(PLACE), streak: state.streak, missed: state.missed };
+    const saved = before && unpackPlace(before.place, levels.find((l) => l.name === name).items);
+    state = pick(state, name, saved && before);
+    if (saved) { ({ rounds, round, done } = saved); save(); }
+    else newPlace();
+    write(LEFT, JSON.stringify(others));
   }
   resume();
 }
@@ -279,6 +314,7 @@ export default {
   name: 'Word Match',
   image: 'art/animal-cat.svg',
   color: '#dff1fb',
+  choosesFirst: true,
   // Shown on the home screen. Empty when there is nothing to go back to.
   progress() {
     const s = load();
@@ -288,15 +324,15 @@ export default {
     return started ? `${s.done.length} of ${levels.length} done` : '';
   },
   record: () => (flags.heartRecord && best() > rules.startHealth ? `Most hearts: ${best()}` : ''),
-  start(shared, fresh) {
+  start(shared, fresh, toPick) {
     app = shared;
     voiceOn(true);
-    if (fresh) {
-      state = newGame();
-      beatBest = false;
-      save();
-    }
-    resume();
+    if (fresh) startOver();
+    else if (toPick) {
+      state = load() || newGame();
+      beatBest = loadBeatBest();
+      showCategories();
+    } else resume();
   },
   leave() {
     clearTimeout(timer);

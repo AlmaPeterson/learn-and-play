@@ -1,5 +1,6 @@
 // The app around the games: who is playing, picking a game, and what happens around it.
 // Coins, playtime and the shop are in fireworks/.
+import { loadMusic, pauseMusic, setUpMusic, startMusic } from './background.js';
 import { endDrag } from './core/board.js';
 import { playSound, startConfetti } from './core/feedback.js';
 import { startOffline } from './core/offline.js';
@@ -7,7 +8,7 @@ import { animalArt, choosePlayer, lastPlayer, moveOldPlayers } from './core/play
 import { easyPresses } from './core/press.js';
 import { stayInGame } from './core/stay.js';
 import { read, testing, write } from './core/storage.js';
-import { $, overlayOpen, picture, showOverlay, showScreen } from './core/ui.js';
+import { $, overlayOpen, pickerTop, picture, showOverlay, showScreen } from './core/ui.js';
 import { addCoins, addMinutes, countLevel, drawCoins, drawPlaytime, drawStars, loadSky, offerPlaytime, openShop, payAnswer, savedMinutes, setUpFireworks, startShow, stopSong, winsOf } from './fireworks/index.js';
 import { flags } from './flags.js';
 import { games } from './games/index.js';
@@ -23,11 +24,13 @@ function usePlayer(chosen) {
   player = chosen;
   choosePlayer(player);
   loadSky();
+  loadMusic();
 }
 function askWho() {
   remember(null);
   leaveGame();
   usePlayer(null);
+  pauseMusic();
   showWho(begin);
 }
 function begin(chosen) {
@@ -59,16 +62,19 @@ function showHome() {
   $('player').setAttribute('aria-label', `${player.name} is playing. Change player`);
   drawPlaytime();
   showScreen('home');
+  startMusic();
 }
 
 function choose(game) {
+  // A game with something to pick opens there. Its own screen has "Keep going" and "Start over".
+  if (game.choosesFirst) return play(game, { pick: true });
   const place = game.progress();
-  if (!place) return play(game, game.choosesFirst);
+  if (!place) return play(game);
   showOverlay({
     title: game.name,
     image: game.image,
     first: { text: `Keep going: ${place}`, run: () => play(game) },
-    second: { text: 'Start over', run: () => play(game, true) },
+    second: { text: 'Start over', run: () => play(game, { fresh: true }) },
   });
 }
 
@@ -78,7 +84,8 @@ function leaveGame() {
   current = null;
 }
 
-function play(game, fresh = false) {
+// fresh: start the game over. pick: go to where the child picks what to play.
+function play(game, { fresh = false, pick = false } = {}) {
   leaveGame();
   stopSong();
   current = game;
@@ -86,9 +93,11 @@ function play(game, fresh = false) {
   document.body.style.background = game.color;
   $('play').dataset.game = game.id;
   for (const id of ['learn', 'categories', 'board', 'spell', 'sight', 'reading']) $(id).hidden = true;
+  pickerTop();
   drawCoins();
   showScreen('play'); // first, so the game can measure its tiles
-  game.start(shared, fresh);
+  game.start(shared, fresh, pick);
+  startMusic();
 }
 
 // ---- what every game can use ----
@@ -106,6 +115,7 @@ const shared = {
     if (!earned) {
       return showOverlay({ title, image, text, stars: flags.playtime && drawStars, first: { text: won ? 'Hooray!' : next, run: go } });
     }
+    if (won) pauseMusic(); // the firework song plays behind this message
     offerPlaytime({ title, text, image, earned, music: won, back: won ? null : game, later: go });
   },
 };
@@ -135,10 +145,11 @@ function comeBack() {
 
 // ---- start ----
 stayInGame();
+setUpMusic();
 easyPresses();
 // back is the game to return to, or null for the home screen.
 setUpFireworks({
-  leave: leaveGame,
+  leave: () => { leaveGame(); pauseMusic(); },
   at: (place, back) => remember(place || (back && 'play'), back),
   goTo: (back) => (back ? play(back) : showHome()),
 });

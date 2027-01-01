@@ -7,14 +7,14 @@
 .coin { display: inline-block; width: .85em; height: .85em; margin: 0 .25em 0 .1em; vertical-align: -.08em; border-radius: 50%;
   background: #ffd027; border: .12em solid #b98a00; }
 #shop { background: #16245c; color: #fff; gap: 8px; }
-#shop-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#shop-top { display: flex; align-items: center; color: #fff; justify-content: space-between; gap: 12px; }
 #shop h1 { font-size: 40px; margin: 0; }
 #shop h2 { font-size: 24px; margin: 10px 0 6px; }
 #shop-coins { font-size: 34px; font-weight: bold; white-space: nowrap; }
 #shop-result { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } /* only for screen readers */
 #shop-list { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
-#upgrades { grid-template-columns: repeat(4, 1fr); }
+#upgrades { grid-template-columns: repeat(5, 1fr); }
 #songs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 4px; }
 .song { line-height: 1.15; font-size: 20px; min-height: 52px; padding: 6px 10px; color: #17324d; }
 .song[aria-pressed=true] { background: #ffd027; border-color: #b98a00; font-weight: bold; }

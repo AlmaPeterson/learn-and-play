@@ -17,7 +17,7 @@ const SONG = 'song'; // the song this player picked
 const TURN = 'turn'; // a minute of fireworks cut off when the app closed
 const screens = `
 <main id="shop" class="screen" hidden>
-  <div id="shop-top"><h1>Firework shop</h1><div id="shop-coins" role="img"></div></div>
+  <div id="shop-top"><h1>Firework shop</h1><div id="shop-coins" role="img"></div><div class="sound-place"></div></div>
   <p id="shop-result" role="status"></p>
   <div id="shop-list">
     <div id="songs" role="group" aria-label="Pick a song"></div>
@@ -30,7 +30,7 @@ const screens = `
 </main>
 <main id="show" hidden>
   <canvas id="sky" tabindex="0" aria-label="The night sky. Tap things to blow them up, or press Space."></canvas>
-  <div id="sky-bar"><div id="sky-time"></div><div id="sky-zone"></div><div><span class="coin" aria-hidden="true"></span><span id="sky-coins"></span></div><button id="stop">Stop</button></div>
+  <div id="sky-bar"><div id="sky-time"></div><div id="sky-zone"></div><div><span class="coin" aria-hidden="true"></span><span id="sky-coins"></span></div><div class="sound-place"></div><button id="stop">Stop</button></div>
 </main>`;
 
 let app = null; // what the app gave to setUpFireworks()

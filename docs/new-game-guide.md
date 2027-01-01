@@ -8,6 +8,7 @@ What the current games taught us. Update this whenever a decision should apply t
 - Children hold buttons instead of tapping. A long press, or a finger that slides a little, counts when it is lifted (`core/press.js` does this for every `<button>`).
 - Children press everything at the edges of the screen. The app fills the screen, and if it closes anyway, opening it offers the same spot. So save after every right answer, not only after a level.
 - "Keep going" returns to where the child was, and leaving cannot be used to gain anything.
+- A game where something is picked always opens at the place to pick, without a question first. `pickerTop()` in `core/ui.js` puts a big "Keep going" and a small "Start over" above it. Starting over asks first, and never takes coins or trophies.
 - Never two fair answers in one round. Position and color never give the answer away.
 - Fits an iPad and a phone, both upright and sideways.
 
@@ -31,6 +32,9 @@ What the current games taught us. Update this whenever a decision should apply t
 - Say words out loud, so children link the sound, spelling and picture. Tapping a picture says its word.
 - One voice everywhere: a low male voice (Kokoro "Michael"), to go with the letter sounds. Check each word with an English speech recognizer: some voices mumble single words.
 - The owner picks voices by ear.
+- Before recording words, read `docs/recording-words.md`, and add what you learn.
+- A word must end clearly: pat, not pa. The recognizer does not notice, so `scripts/ending.py` measures it, and `scripts/fix_endings.py` records a word again.
+- Every sound connects to `output()` in `core/feedback.js`, never to `audio.destination`, so the mute button works. The background music gets softer while `core/voice.js` speaks.
 - A word that cannot be pictured gets a short sentence with a line where the word belongs (`words/drill-pages.txt`).
 
 **Rewards (the app does these)**
@@ -49,7 +53,7 @@ What the current games taught us. Update this whenever a decision should apply t
 1. Make `public/games/NAME/` with `rules.js` (no screen code), the content, and `game.js`. Copy `letters/` as a start.
 2. `game.js` exports: `id`, `name`, `image`, `color`, `progress()`, `record()`, `start(app, fresh)`, `leave()`, `skipLevel()`.
 3. Use `core/`: `board.js` (tap and drag to connect two columns), `drag.js` (carry a tile to a place), `speller.js` (spell a word), `ui.js`, `feedback.js` (sounds), `voice.js` (words and letters), `storage.js` (saving).
-   A game that asks something first, such as what to read, sets `choosesFirst: true`. Its `place()` says what to go back to after the app was closed.
+   A game that asks something first, such as what to read, sets `choosesFirst: true`. Then `start(app, fresh, pick)` gets `pick` from the home screen: show the place to pick. Its `place()` says what to go back to after the app was closed.
    A game with something to tell grown-ups about a child has `report(id)`, which returns what to show on the page for grown-ups.
 4. The app gives the game:
    - `rightAnswer(tile)` pays the coins.

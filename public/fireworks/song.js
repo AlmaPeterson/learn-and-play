@@ -1,5 +1,5 @@
 // Plays the firework song that was picked (see music.js), and the firework sounds, made in code.
-import { getAudio } from '../core/feedback.js';
+import { getAudio, output } from '../core/feedback.js';
 import { nextBeat, noteFor, songNow, waitForPulse } from './music.js';
 import { lastPart } from './part.js';
 
@@ -67,7 +67,7 @@ export async function startSong({ delay = 0, loop = false, minutes = 1, played =
   source.buffer = buffer;
   const length = TURN + (minutes - 1) * 60 - played;
   source.loop = loop || length > buffer.duration;
-  source.connect(out).connect(audio.destination);
+  source.connect(out).connect(output());
   const from = Math.max(audio.currentTime, asked + delay);
   const skipped = loop ? 0 : (buffer.duration - (length % buffer.duration)) % buffer.duration; // also right when partly played
   // Starting in the middle of a song is softer.
@@ -140,9 +140,9 @@ export function popNote(step, chained, strong = false) {
   if (together > 2) return; // three notes at once are enough
   lastNote = now;
   const key = noteFor(place, step);
-  note(audio, audio.destination, key, now, 0.5, 'triangle', NOTE_VOLUME);
-  note(audio, audio.destination, key + 12, now, 0.3, 'sine', NOTE_VOLUME * 0.3);
-  if (strong) for (const higher of [4, 7]) note(audio, audio.destination, noteFor(place, step + higher), now + 0.02 * higher, 0.6, 'triangle', NOTE_VOLUME * 0.7);
+  note(audio, output(), key, now, 0.5, 'triangle', NOTE_VOLUME);
+  note(audio, output(), key + 12, now, 0.3, 'sine', NOTE_VOLUME * 0.3);
+  if (strong) for (const higher of [4, 7]) note(audio, output(), noteFor(place, step + higher), now + 0.02 * higher, 0.6, 'triangle', NOTE_VOLUME * 0.7);
 }
 
 export function stopSong() {
@@ -176,7 +176,7 @@ export function boom(size = 1) {
   filter.frequency.exponentialRampToValueAtTime(120, now + 0.5);
   gain.gain.setValueAtTime(0.24 * size, now);
   gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
-  source.connect(filter).connect(gain).connect(audio.destination);
+  source.connect(filter).connect(gain).connect(output());
   source.start(now, Math.random() * 0.2, 0.75);
 }
 
@@ -185,8 +185,8 @@ export function coin(big = false) {
   const audio = getAudio();
   if (!audio || audio.currentTime - lastCoin < 0.06) return;
   lastCoin = audio.currentTime;
-  note(audio, audio.destination, big ? 88 : 83, lastCoin, 0.1, 'triangle', 0.16);
-  note(audio, audio.destination, big ? 95 : 88, lastCoin + 0.07, 0.25, 'triangle', 0.16);
+  note(audio, output(), big ? 88 : 83, lastCoin, 0.1, 'triangle', 0.16);
+  note(audio, output(), big ? 95 : 88, lastCoin + 0.07, 0.25, 'triangle', 0.16);
 }
 
 let lastWhoosh = 0;
@@ -208,7 +208,7 @@ export function whoosh(big = false) {
   gain.gain.setValueAtTime(0.001, now);
   gain.gain.exponentialRampToValueAtTime(big ? 0.16 : 0.07, now + 0.9);
   gain.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
-  source.connect(filter).connect(gain).connect(audio.destination);
+  source.connect(filter).connect(gain).connect(output());
   source.start(now);
   source.stop(now + 1.45);
 }

@@ -7,6 +7,9 @@ const screens = ['who', 'home', 'play', 'shop', 'show'];
 
 export function showScreen(name) {
   for (const id of screens) $(id).hidden = id !== name;
+  // The same sound buttons are on every screen that has a place for them.
+  const place = $(name).querySelector('.sound-place');
+  if (place) place.append($('sound-buttons'));
 }
 
 export function make(tag, className = '', text = '') {
@@ -56,4 +59,28 @@ export function showOverlay({ title, text = '', image = '', stars = null, first,
   for (const s of screens) $(s).inert = true;
   $('overlay').hidden = false;
   $('overlay-first').focus();
+}
+
+// Above the cards, where a child picks what to play: a big button back to what was left in the middle, and a small one
+// to start the whole game over, which asks first. keep: { text, run }. startOver: { text, run }, and text says what is lost.
+// Call it with nothing to take it away.
+export function pickerTop({ keep = null, startOver = null } = {}) {
+  const top = $('picker-top');
+  top.hidden = !keep && !startOver;
+  top.replaceChildren();
+  if (keep) {
+    const go = button('big', `Keep going: ${keep.text}`, keep.run);
+    go.id = 'keep-going';
+    top.append(go);
+  }
+  if (startOver) {
+    const again = button('', 'Start over', () => showOverlay({
+      title: 'Start over?',
+      text: startOver.text,
+      first: { text: 'No, go back', run: () => {} },
+      second: { text: 'Start over', run: startOver.run },
+    }));
+    again.id = 'start-over';
+    top.append(again);
+  }
 }

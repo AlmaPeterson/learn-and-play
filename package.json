@@ -11,6 +11,7 @@
     "check-pop": "node scripts/check-pop.js",
     "check-victory": "node scripts/check-victory.js",
     "check-offline": "node scripts/check-offline.js",
+    "check-sound": "node scripts/check-sound.js",
     "check-press": "node scripts/check-press.js"
   },
   "engines": { "node": ">=22" }

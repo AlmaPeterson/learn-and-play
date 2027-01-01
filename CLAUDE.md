@@ -1,5 +1,6 @@
 - Plain JS offline web app, no dependencies. Keep each game's rules in its `rules.js`, separate from screen code.
 - Adding or changing a game: follow `docs/new-game-guide.md`. When the owner makes a decision that should apply to every game, add it there.
+- Recording or fixing a spoken word: read `docs/recording-words.md` first, and add any new tip there.
 - Run `npm run build` after any change in `public/`, then `npm test`.
 - Nothing may load from the internet while playing.
 - Other games share this web address: save only through `core/storage.js`, and keep the `learn-and-play-` prefix on caches.

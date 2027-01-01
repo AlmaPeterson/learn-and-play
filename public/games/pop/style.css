@@ -171,9 +171,12 @@
 @media (max-height: 500px) {
   .pop-target { min-width: 58px; height: 46px; font-size: 36px; border-width: 3px; }
   .pop-left b { font-size: 26px; }
-  .pop-left i { width: 18px; height: 18px; border-width: 2px; }
-  .pop-left i.found::after { font-size: 12px; line-height: 14px; }
-  .pop-marks { font-size: 18px; }
+  .pop-goal { gap: 10px; }
+  .pop-left { gap: 3px; }
+  .pop-left i { width: 15px; height: 15px; border-width: 2px; }
+  .pop-left i.found::after { font-size: 10px; line-height: 11px; }
+  .pop-marks { font-size: 16px; gap: 0; }
+  .pop-marks span { padding: 3px; }
   .pop-to-letters svg { width: 24px; height: 24px; }
   .flames i { width: 24px; }
   .pop-bar { height: 14px; }

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import {
-  answer, clash, dealLevel, findLevel, finishCategory, markMatched, medalFor, newGame, nextRound, packPlace, pick, restore, restoreBest, restoreMatched, rules, unpackPlace,
+  answer, clash, dealLevel, findLevel, finishCategory, markMatched, medalFor, newGame, nextRound, packPlace, pick, restore, restoreBest, restoreLeft, restoreMatched, rules, unpackPlace,
 } from '../public/games/words/rules.js';
 import { levels, lookalikes } from '../public/games/words/words.js';
 
@@ -221,4 +221,16 @@ test('every word that cannot be together with another is spelled as it is in a c
   const words = new Set(levels.flatMap((l) => l.items.map((i) => i.word)));
   const off = ['cold', 'asleep', 'slow', 'web', 'nut']; // from levels that are turned off
   for (const word of lookalikes.slice(lookalikes.findIndex((g) => g.includes('blackberry'))).flat()) assert.ok(words.has(word) || off.includes(word), word);
+});
+
+test('a category left in the middle keeps its place, and its mistake', () => {
+  const state = { ...newGame(), category: 'Food', health: 4, streak: 3, missed: false };
+  const other = pick(state, 'Colors');
+  assert.deepEqual([other.category, other.streak, other.missed, other.health], ['Colors', 0, false, 4]);
+  const back = pick(other, 'Food', { place: '{}', streak: 3, missed: true });
+  assert.deepEqual([back.category, back.streak, back.missed, back.health], ['Food', 3, true, 4]);
+  const left = { Food: { place: '{}', streak: 2, missed: true } };
+  assert.deepEqual(restoreLeft(JSON.stringify(left)), left);
+  assert.deepEqual(restoreLeft(JSON.stringify({ ...left, Colors: { place: 5, streak: 0, missed: false }, Toys: null, Fruits: { place: '', streak: 99, missed: false } })), left);
+  for (const bad of [null, '', '{', 'null', '5']) assert.deepEqual(restoreLeft(bad), {});
 });

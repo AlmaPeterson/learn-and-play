@@ -70,7 +70,7 @@ async function check(name, [width, height], port) {
     await saved(`const t = s[s.set], goal = s.set === 'upper' ? 'Z' : 'z'; t.done = ${JSON.stringify(all)}.map((l) => (s.set === 'upper' ? l : l.toLowerCase())).slice(0, 25); t.letter = goal; t.game = 4;
       t.place = { items: Array.from({ length: 11 }, (_, i) => (i < 7 ? goal : s.set === 'upper' ? 'ABDG'[i - 7] : 'abdg'[i - 7])), tapped: [0, 1, 2, 3, 4, 5] }`);
     await b.run(`[...document.querySelectorAll('.game-card')].find((c) => c.textContent.includes('Letter Pop')).click()`);
-    await b.press('#overlay-first');
+    await b.press('#keep-going');
     await tapOne(true);
     await b.until(`!!document.querySelector('.pop-party')`, 'the letters have a party');
     await b.until(`document.querySelectorAll('.pop-dancer.in').length > 12`, 'they fly in one by one', 250);
@@ -89,7 +89,7 @@ async function check(name, [width, height], port) {
 }
 
 // Every screen plays at the same time.
-const results = await Promise.allSettled(Object.entries(screens).map(([name, size], i) => check(name, size, 8602 + i)));
+const results = await Promise.allSettled(Object.entries(screens).map(([name, size], i) => check(name, size, 9441 + i)));
 for (const { reason } of results) if (reason) { console.error(`✗ ${reason.stack}`); process.exitCode = 1; }
 server.closeAllConnections();
 server.close();

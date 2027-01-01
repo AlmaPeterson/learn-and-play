@@ -16,6 +16,7 @@ export const flags = {
   zoomingRocket: true, // a rare, very fast rocket worth many coins
   skySong: true, // stars for the tune and windows for the drums, behind the fireworks
   songPicker: true, // pick the firework song in the shop. When off, it is always the first one
+  backgroundMusic: true, // the music button: a quiet song while learning
   stayInGame: true, // full screen on Android, and the Back button does not leave at once
   dragToConnect: true,
   sounds: true,

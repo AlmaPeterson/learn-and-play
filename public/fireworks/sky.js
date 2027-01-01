@@ -53,12 +53,18 @@ export const zoneAt = (n) => zones[n] || { name: `Galaxy ${n - zones.length + 1}
 export const coinsFor = (kind, zone) => Math.round(things[kind].coins * 1.3 ** Math.max(0, zone - things[kind].zone));
 export const hitsFor = (kind, zone) => things[kind].oneTap ? 1 : Math.ceil(things[kind].hits * 1.2 ** Math.max(0, zone - things[kind].zone));
 
+// Does something that flew off the screen come back? times: how often it already did. returned: how many that came back are
+// out there now. Past the most, they would fill the sky and make older iPads stutter.
+export const mostReturned = 24;
+export const comesBack = (level, times, returned) => times < level && returned < mostReturned;
+
 const SIZE_TOP = 25; // explosions would fill the screen after this
 export const upgrades = {
   strength: { price: 15, grows: 1.35 },
   height: { price: 30, grows: 1.5 },
   size: { price: 20, grows: 1.45, top: SIZE_TOP },
   answers: { price: 25, grows: 1.5 },
+  back: { price: 500, grows: 3, top: 5 }, // what flies off the screen comes back, once more for each level
 };
 export const upgradePrice = (key, level) => Math.round(upgrades[key].price * upgrades[key].grows ** level);
 
@@ -122,7 +128,7 @@ export const newSky = () => ({
   coins: 0, best: 0, // best: most coins from one minute
   minutes: 0, steps: 0, // playtime saved, and levels finished toward the next minute
   wins: {}, // times each game was finished
-  up: { strength: 0, height: 0, size: 0, answers: 0 },
+  up: { strength: 0, height: 0, size: 0, answers: 0, back: 0 },
   owned: [0], using: 0, // a firework number, or 'mix'
 });
 

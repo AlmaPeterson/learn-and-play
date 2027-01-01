@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { findPage, levels } from '../public/games/reading/levels.js';
 import {
-  answer, clash, dealRound, finishRound, lookAlike, newProgress, newStar, starsOf, report, restore, roundDone, rules, startPage,
+  answer, clash, dealRound, finishRound, lookAlike, newProgress, newStar, starsOf, report, restore, roundDone, rules, startOver, startPage,
 } from '../public/games/reading/rules.js';
 import { art, notTogether, order, pages, sounded } from '../public/games/reading/words.js';
 import { readDrill } from '../scripts/drill-pages.js';
@@ -178,4 +178,17 @@ test('progress is saved in the middle of a round, and damaged saves do no harm',
     assert.equal(fresh.round.words.length, rules.pairs);
     assert.equal(fresh.count, 0);
   }
+});
+
+test('starting over clears the check marks and the place, and keeps what was learned', () => {
+  let progress = startPage(newProgress(), A);
+  for (const word of progress.round.words) progress = answer(progress, word, true, 2, DAY);
+  ({ progress } = finishRound(progress));
+  const again = startOver(progress);
+  assert.equal(again.page, '');
+  assert.equal(again.round, null);
+  assert.equal(again.pages[A].rounds, 0);
+  assert.deepEqual(again.pages[A].days, progress.pages[A].days);
+  assert.deepEqual(again.words, progress.words);
+  assert.equal(again.count, progress.count);
 });

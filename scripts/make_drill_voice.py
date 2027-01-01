@@ -19,6 +19,8 @@ import onnxruntime
 from faster_whisper import WhisperModel
 from kokoro_onnx import Kokoro
 
+from ending import CLEAR, burst
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'public' / 'voice'
 RATE = 24000
@@ -101,7 +103,9 @@ for name, text in [job for job in jobs if not (OUT / f'{job[0]}.mp3').exists()][
         else:
             got = heard(tidy(sound))
         takes.append((got, tidy(sound)))
-        if same(got, text): break
+        # The recognizer guesses a t that is not there, so that is checked too. fix_endings.py tries harder.
+        unclear = not name.startswith('sentence-') and re.search(r'(t|[aeiou]te)$', text) and burst(takes[-1][1]) < CLEAR
+        if same(got, text) and not unclear: break
     else:
         takes.append(max(takes, key=lambda take: difflib.SequenceMatcher(None, spoken(take[0]), spoken(text)).ratio()))
         print(f'CHECK {name} | {text} | {[t[0] for t in takes[:-1]]}', flush=True)

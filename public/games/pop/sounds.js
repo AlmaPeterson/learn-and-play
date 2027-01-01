@@ -1,5 +1,5 @@
 // The sound of each game, made in code. They climb a little with every letter found.
-import { getAudio } from '../../core/feedback.js';
+import { getAudio, output } from '../../core/feedback.js';
 
 const steps = [0, 2, 4, 7, 9, 12, 14];
 const pitch = (key) => 440 * 2 ** ((key - 69) / 12);
@@ -13,7 +13,7 @@ function tone(audio, { from, to = from, at = 0, length = 0.15, volume = 0.3, wav
   gain.gain.setValueAtTime(0, start);
   gain.gain.linearRampToValueAtTime(volume, start + 0.008);
   gain.gain.exponentialRampToValueAtTime(0.001, start + length);
-  sound.connect(gain).connect(audio.destination);
+  sound.connect(gain).connect(output());
   sound.start(start);
   sound.stop(start + length + 0.02);
 }
@@ -26,7 +26,7 @@ function puff(audio, { high = 1800, length = 0.07, volume = 0.5 }) {
   filter.type = 'bandpass';
   filter.frequency.value = high;
   gain.gain.value = volume;
-  source.connect(filter).connect(gain).connect(audio.destination);
+  source.connect(filter).connect(gain).connect(output());
   source.start();
 }
 

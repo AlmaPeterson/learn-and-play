@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import {
-  answerCoins, blastHit, blastStrength, buyFirework, buyUpgrade, chainBonus, closestOnWay, coinsFor, earn, fireworkAt, hitsFor, levelsToGo, minutesText, newSky, passLevel, pokeStrength, rainbowBonus, restoreSky, restoreTurn, shopSize, short, sizeAt, spendMinute, strengthAt, things, tricks, tricksOf, upgradePrice, upgrades, zoneAt,
+  answerCoins, blastHit, blastStrength, buyFirework, buyUpgrade, chainBonus, closestOnWay, coinsFor, comesBack, mostReturned, earn, fireworkAt, hitsFor, levelsToGo, minutesText, newSky, passLevel, pokeStrength, rainbowBonus, restoreSky, restoreTurn, shopSize, short, sizeAt, spendMinute, strengthAt, things, tricks, tricksOf, upgradePrice, upgrades, zoneAt,
 } from '../public/fireworks/sky.js';
 
 test('buying takes the coins and never goes below zero', () => {
@@ -84,7 +84,7 @@ test('saving keeps everything, and damaged parts fall back', () => {
   assert.deepEqual(restoreSky(JSON.stringify(sky)), sky);
   for (const bad of [null, '', '{', '5', 'null', '[]']) assert.deepEqual(restoreSky(bad), newSky());
   const mended = restoreSky('{"coins":-5,"minutes":3,"steps":3,"wins":{"words":2,"letters":-1},"up":{"height":"x","size":999,"strength":4},"owned":[2,2,-1,"a"],"using":7}');
-  assert.deepEqual(mended, { ...newSky(), minutes: 3, wins: { words: 2 }, up: { strength: 4, height: 0, size: 0, answers: 0 }, owned: [0, 2] });
+  assert.deepEqual(mended, { ...newSky(), minutes: 3, wins: { words: 2 }, up: { strength: 4, height: 0, size: 0, answers: 0, back: 0 }, owned: [0, 2] });
 });
 
 test('longer chains pay more, up to a limit', () => {
@@ -175,4 +175,21 @@ test('the fireworks folder can be shared: it needs only four files from outside'
     assert.doesNotMatch(code, /['"`](?:\.\.\/)*(?:art|audio)\/[^'"`]*['"`](?!, import\.meta\.url)/, `${file}: pictures and sounds come from its own folder`);
   }
   assert.deepEqual([...outside].sort(), ['../core/feedback.js', '../core/storage.js', '../core/ui.js', '../flags.js']);
+});
+
+test('what flies away comes back once for each level of the upgrade', () => {
+  assert.equal(comesBack(0, 0, 0), false);
+  assert.equal(comesBack(1, 0, 0), true);
+  assert.equal(comesBack(1, 1, 0), false);
+  assert.equal(comesBack(3, 2, 0), true);
+  assert.equal(comesBack(3, 3, 0), false);
+  assert.equal(comesBack(5, 0, mostReturned), false, 'never so many that the sky is full');
+  assert.equal(upgradePrice('back', 0), 500);
+  let sky = { ...newSky(), coins: 1e6 };
+  for (let i = 0; i < upgrades.back.top; i++) sky = buyUpgrade(sky, 'back');
+  assert.equal(sky.up.back, 5);
+  assert.equal(buyUpgrade(sky, 'back'), null);
+  assert.equal(restoreSky(JSON.stringify(sky)).up.back, 5);
+  const { back, ...older } = newSky().up;
+  assert.equal(restoreSky(JSON.stringify({ ...newSky(), up: older })).up.back, back, 'players from before this upgrade');
 });

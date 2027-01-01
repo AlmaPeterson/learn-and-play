@@ -9,6 +9,7 @@ const about = {
   strength: { mark: '👆', name: 'Stronger poke', got: () => 'Your poke is stronger now!' },
   height: { mark: '🚀', name: 'Go higher', got: (n) => `You can reach a new place: ${zoneAt(n + 1).name}!` },
   answers: { name: 'More coins', got: (n) => `Now you get ${answerCoins(n + 1)} coins for each right answer!` },
+  back: { mark: '🔄', name: 'They come back', got: (n) => `What flies away comes back ${n ? `${n + 1} times` : 'once'} now!` },
   size: { mark: '💥', name: 'Bigger explosions', got: () => 'Your explosions are bigger and stronger now!' },
 };
 const coinMark = '<span class="coin" aria-hidden="true"></span>';
@@ -58,7 +59,7 @@ export function drawShop(sky, change) {
     if (key === 'height') picture.replaceChildren(...[...new Set(zoneAt(level + 1).has)].slice(0, 3).map((kind) => thingPicture(kind, level + 1)));
     card.append(picture, make('h3', '', name), make('p', 'level', `Level ${level + 1}`));
     if (key === pick) { card.classList.add('pick'); card.append(make('span', 'tag', 'Good pick!')); }
-    card.append(full ? make('p', 'have', 'Biggest!') : button(`up-${key}`, 'Buy', price, sky.coins >= price, () => act(buyUpgrade(sky, key), `up-${key}`, got(level))));
+    card.append(full ? make('p', 'have', key === 'size' ? 'Biggest!' : 'You have it all!') : button(`up-${key}`, 'Buy', price, sky.coins >= price, () => act(buyUpgrade(sky, key), `up-${key}`, got(level))));
     return card;
   }));
 

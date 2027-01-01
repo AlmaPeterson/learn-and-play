@@ -1,5 +1,6 @@
 // Sounds and confetti. Both are made in code, so there is nothing to download.
 import { flags } from '../flags.js';
+import { readShared, writeShared } from './storage.js';
 
 // Each note: pitch (Hz), start and length (seconds).
 const tunes = {
@@ -19,6 +20,24 @@ const tunes = {
 };
 
 let audio = null;
+let speakers = null; // every sound goes through here, so one button can turn them all off
+
+// ---- mute: for the whole app, whoever is playing, and remembered ----
+const MUTED = 'muted';
+export const isMuted = () => readShared(MUTED) === '1';
+export function setMuted(on) {
+  writeShared(MUTED, on ? '1' : '');
+  if (speakers) speakers.gain.value = on ? 0 : 1;
+}
+// Connect sounds to this, never to audio.destination.
+export function output() {
+  if (!speakers) {
+    speakers = audio.createGain();
+    speakers.gain.value = isMuted() ? 0 : 1;
+    speakers.connect(audio.destination);
+  }
+  return speakers;
+}
 
 // iPads only allow sound after a touch, and pause it when the screen locks.
 function wakeAudio() {
@@ -62,7 +81,7 @@ export function playSound(name) {
     } else {
       tone.connect(gain);
     }
-    gain.connect(audio.destination);
+    gain.connect(output());
     tone.start(from);
     tone.stop(from + length + 0.02);
   }

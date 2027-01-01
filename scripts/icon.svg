@@ -1,7 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" fill="#16245c"/>
-<g stroke="#ffd027" stroke-width="16" stroke-linecap="round"><path d="M372 60v44M372 176v44M292 140h44M408 140h44M315 83l31 31M398 166l31 31M429 83l-31 31M346 166l-31 31"/></g>
-<rect x="60" y="180" width="270" height="270" rx="48" fill="#fff" stroke="#8fb4cc" stroke-width="14"/>
-<path d="M125 400l70-170 70 170M150 340h90" fill="none" stroke="#17603a" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M410 440c-52-40-74-62-74-92a37 37 0 0 1 74-15 37 37 0 0 1 74 15c0 30-22 52-74 92z" fill="#e0303e" stroke="#fff" stroke-width="10"/>
+<!-- A child writing at a desk. Everything that matters is away from the edges, because phones round the corners. -->
+<rect width="512" height="512" fill="#8fd0f2"/>
+<circle cx="256" cy="226" r="196" fill="#c9ebfb"/>
+<g stroke="#222" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+<path d="M134 372Q130 268 208 254H304Q382 268 378 372Z" fill="#e0303e"/>
+<path d="M228 232H284V262Q256 284 228 262Z" fill="#f3c19b"/>
+<circle cx="164" cy="168" r="18" fill="#f3c19b"/><circle cx="348" cy="168" r="18" fill="#f3c19b"/>
+<path d="M170 150Q170 70 256 70Q342 70 342 150V172Q338 248 256 248Q174 248 170 172Z" fill="#f3c19b"/>
+<path d="M164 158Q148 48 262 46Q364 50 348 158Q334 142 328 118Q276 124 238 98Q216 130 184 126Q176 146 164 158Z" fill="#7a4a1c"/>
+<path d="M206 172Q218 182 230 172M282 172Q294 182 306 172" fill="none"/>
+<path d="M236 208Q256 224 276 208" fill="none"/>
+<path d="M52 356H460V404H52Z" fill="#d99a4e"/>
+<path d="M84 404H124V512H84ZM388 404H428V512H388Z" fill="#b98142"/>
+<path d="M168 322H320L338 366H150Z" fill="#fff"/>
+<path d="M186 348Q196 334 206 348T226 348T246 348" fill="none" stroke="#1d4ed8" stroke-width="8"/>
+<path d="M256 352L262 332L330 236L352 252L284 346Z" fill="#ffd027"/>
+<path d="M256 352L262 332L284 346Z" fill="#f7ecd2"/>
+<path d="M330 236L340 222Q356 222 362 238L352 252Z" fill="#f28ca0"/>
+<path d="M374 330Q350 296 306 292Q290 296 296 312Q304 330 330 334L346 358H378Z" fill="#f3c19b"/>
+<path d="M340 290Q382 306 384 358H346Q342 334 326 326Z" fill="#e0303e"/>
+<path d="M128 358Q128 318 158 306L182 334Q170 342 170 358Z" fill="#e0303e"/>
+<path d="M170 358Q168 334 190 334Q208 340 200 358Z" fill="#f3c19b"/>
+</g>
 </svg>

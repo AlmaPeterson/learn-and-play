@@ -1,11 +1,14 @@
 // Says letter names, letter sounds and words, from recordings in voice/. The files are saved for offline play.
-import { getAudio } from './feedback.js';
+import { getAudio, output } from './feedback.js';
 
 const GAP = 0.18; // seconds between clips
 const clips = new Map(); // file name -> promise of decoded audio
 let playing = [];
 let cues = []; // timers that tell the screen what is being said
 let turn = 0;
+let onTalk = () => {};
+// listener(seconds) is called when something is said, with how long it takes, and with 0 when it is cut off.
+export const whenTalking = (listener) => { onTalk = listener; };
 
 // Older iPads only support the callback form of decodeAudioData.
 const decode = (audio, data) => new Promise((resolve, reject) => { audio.decodeAudioData(data, resolve, reject); });
@@ -44,11 +47,12 @@ async function play(names, delay = 0, started = null) {
     if (started) cues.push(setTimeout(() => started(i, buffer.duration), (when - audio.currentTime) * 1000));
     const source = audio.createBufferSource();
     source.buffer = buffer;
-    source.connect(audio.destination);
+    source.connect(output());
     source.start(when);
     playing.push(source);
     when += buffer.duration + GAP;
   }
+  onTalk(when - audio.currentTime);
   return when - audio.currentTime;
 }
 
@@ -91,4 +95,5 @@ export function hush() {
   playing = [];
   cues.forEach(clearTimeout);
   cues = [];
+  onTalk(0);
 }
