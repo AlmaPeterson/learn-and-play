@@ -13,5 +13,10 @@ export function scramble(word, random = Math.random) {
   return out;
 }
 
+// tried: the letters that were wrong in each place, such as [Set { 'b' }, Set {}]. They cannot go there again.
+// True if an open place has no letter left that may go there, so a letter that was put down must be wrong.
+// letters: what is in each place, undefined when open. tray: the letters that are left.
+export const stuck = (letters, tray, tried) => letters.some((there, i) => there === undefined && tray.every((l) => tried[i].has(l)));
+
 // Which places are right. Letters are compared, not tiles, so either e in "sleep" may go first.
 export const check = (word, letters) => [...word].map((letter, i) => letters[i] === letter);

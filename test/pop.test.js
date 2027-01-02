@@ -44,12 +44,18 @@ test('a letter is five games, pays like the ten answers of another level, and th
   assert.deepEqual(state.upper.done, ['A']);
 });
 
-test('a wrong letter costs nothing, and tapping twice gains nothing', () => {
+test('a wrong letter costs nothing and cannot be tapped twice, and tapping a right one twice gains nothing', () => {
   const state = chooseSet(newGame(), 'lower');
   const { items } = state.lower.place;
-  const wrong = tap(state, items.findIndex((l) => l !== 'a'));
+  const bad = items.findIndex((l) => l !== 'a');
+  const wrong = tap(state, bad);
   assert.equal(wrong.event, 'wrong');
-  assert.equal(wrong.state, state);
+  assert.deepEqual(wrong.state.lower.place, { items, tapped: [], missed: [bad] });
+  assert.deepEqual(tap(wrong.state, bad), { state: wrong.state, event: 'again' });
+  assert.deepEqual(restore(JSON.stringify(wrong.state)), wrong.state, 'it is still known after closing the app');
+  const older = structuredClone(wrong.state);
+  delete older.lower.place.missed;
+  assert.deepEqual(restore(JSON.stringify(older)).lower.place, { items, tapped: [], missed: [] });
   const once = tap(state, items.indexOf('a'));
   assert.equal(tap(once.state, items.indexOf('a')).event, 'again');
 });

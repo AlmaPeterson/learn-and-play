@@ -66,6 +66,8 @@ header .sound-place { margin-left: auto; }
 .tile.target { border-color: #1d4ed8; border-style: dashed; background: #dbe7ff; }
 .tile.done { border-color: #17803d; background: #dcf7e3; cursor: default; }
 .tile.wrong { border-color: #b3202c; background: #fde2e4; animation: shake .4s; }
+/* Already tried here, and wrong. Nothing happens when it is tapped. */
+.tile.tried, .letter.tried, .sentence-row.tried { opacity: .3; cursor: default; }
 /* A mark as well as a color, so the result never depends on color alone. */
 .tile.done::after, .tile.wrong::after {
   position: absolute; top: 2px; right: 10px; font: bold 28px sans-serif;

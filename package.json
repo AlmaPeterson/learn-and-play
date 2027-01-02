@@ -12,6 +12,7 @@
     "check-victory": "node scripts/check-victory.js",
     "check-offline": "node scripts/check-offline.js",
     "check-sound": "node scripts/check-sound.js",
+    "check-mistakes": "node scripts/check-mistakes.js",
     "check-press": "node scripts/check-press.js"
   },
   "engines": { "node": ">=22" }

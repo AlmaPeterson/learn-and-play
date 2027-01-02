@@ -143,6 +143,7 @@ function startGame() {
     el.addEventListener('pointerdown', () => { el.byFinger = true; touched(i); });
     const thing = { el, item, stopped: false };
     if (place.tapped.includes(i)) finish(thing, scene);
+    if (place.missed.includes(i)) miss(thing);
     return thing;
   });
   stage.append(...things.map(({ el }) => el));
@@ -205,6 +206,12 @@ function rest(letter) {
   sayTapEvery(letter, { delay: 0.3 }); // after the soft wrong sound
 }
 
+// A wrong letter stays dim, and does nothing when it is tapped again.
+function miss({ el }) {
+  el.classList.add('missed');
+  el.setAttribute('aria-disabled', 'true');
+}
+
 function touched(index) {
   if (!state.set || over || resting || !things[index] || things[index].stopped || $('play').inert) return;
   const { letter, game, place } = now(), set = state.set, name = games[game];
@@ -212,6 +219,9 @@ function touched(index) {
   const result = tap(state, index);
   if (result.event === 'again') return;
   if (result.event === 'wrong') {
+    state = result.state;
+    save();
+    miss(thing);
     playSound('wrong');
     say(`That is ${thing.item}. ${tapEvery(letter)}!`);
     thing.el.classList.remove('no');

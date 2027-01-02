@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { check, scramble } from '../public/core/letters.js';
+import { check, scramble, stuck } from '../public/core/letters.js';
 import { newGame, next, restore, wordAt } from '../public/games/spelling/rules.js';
 import { artFor, sounds } from '../public/games/spelling/sounds.js';
 
@@ -49,4 +49,31 @@ test('a whole game is 90 words in 18 levels, then starts over', () => {
 test('the exact word is saved, and damaged saves are ignored', () => {
   assert.deepEqual(restore('{"level":3,"word":2}'), { level: 3, word: 2 });
   for (const bad of [null, '', '{', '{"level":18,"word":0}', '{"level":0,"word":5}', '{"level":-1,"word":0}', '{"level":0,"word":0}']) assert.equal(restore(bad), null);
+});
+
+test('the same mistake is never made twice, and a word can always be finished', () => {
+  for (const word of ['cat', 'sleep', 'letter', 'banana', 'strawberry']) {
+    for (let game = 0; game < 200; game++) {
+      const tried = [...word].map(() => new Set());
+      let fixed = [...word].map(() => undefined), misses = 0;
+      while (fixed.includes(undefined)) {
+        const letters = [...fixed], tray = [...word];
+        for (const l of fixed) if (l) tray.splice(tray.indexOf(l), 1);
+        // A child who puts any letter that may go there in the first open place.
+        while (letters.includes(undefined) && !stuck(letters, tray, tried)) {
+          const open = letters.indexOf(undefined), may = tray.filter((l) => !tried[open].has(l));
+          const l = may[Math.floor(Math.random() * may.length)];
+          letters[open] = l;
+          tray.splice(tray.indexOf(l), 1);
+        }
+        const right = check(word, letters);
+        if (right.every(Boolean)) break;
+        const wrong = letters.flatMap((l, i) => (l && !right[i] ? [i] : []));
+        assert.ok(wrong.length, 'stuck only after a mistake');
+        for (const i of wrong) { assert.ok(!tried[i].has(letters[i])); tried[i].add(letters[i]); }
+        fixed = letters.map((l, i) => (right[i] ? l : undefined));
+        assert.ok(++misses < 100);
+      }
+    }
+  }
 });

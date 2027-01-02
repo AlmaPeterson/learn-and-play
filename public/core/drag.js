@@ -8,11 +8,12 @@ let ignoreClicksUntil = 0;
 
 // places(): the elements it can be dropped on. reach: how far from the middle of a place still
 // counts, as a part of its width and height. drop(index) is given -1 when it was let go elsewhere.
-export function draggable(el, { locked, places, reach, tap, drop, lift = () => {} }) {
+// lift() and end(): it begins to move, and it is no longer held, also when that was cut off.
+export function draggable(el, { locked, places, reach, tap, drop, lift = () => {}, end = () => {} }) {
   el.addEventListener('click', () => { if (!drag && performance.now() > ignoreClicksUntil && !locked()) tap(); });
   el.addEventListener('pointerdown', (event) => {
     if (drag || event.button !== 0 || locked() || !flags.dragToConnect) return;
-    drag = { el, id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, locked, places, reach, drop, lift };
+    drag = { el, id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, locked, places, reach, drop, lift, end };
   });
 }
 
@@ -57,11 +58,12 @@ function letGo(event) {
 
 export function stopDrag() {
   if (!drag) return;
-  const { el, places } = drag;
+  const { el, places, end } = drag;
   drag = null;
   el.classList.remove('dragging');
   el.style.transform = '';
   for (const place of places()) place.classList.remove('target');
+  end();
 }
 
 window.addEventListener('pointermove', move);

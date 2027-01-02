@@ -17,6 +17,7 @@ What the current games taught us. Update this whenever a decision should apply t
 - A game never asks who is playing. `read()` and `write()` in `core/storage.js` are always for the child who is playing now. Read in `start()`, not when the file loads.
 
 **Kindness**
+- The same mistake cannot be made twice. What was wrong goes dim, and nothing happens when it is tried again: no sound, and nothing is lost. The right answer must always stay possible.
 - The wrong sound is soft and low. Say "try again", never scold.
 - If a mistake costs a lot, show the right answer and let the child practice first.
 - Finishing never feels like losing. Being sent to Level 1 after winning upset children.

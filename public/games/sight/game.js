@@ -15,6 +15,7 @@ let state = newGame();
 let rows = []; // { item, el, gap }
 let tiles = []; // { word, el }
 let selected = null; // the tapped word
+let tried = []; // { tile, row } that do not belong together. They cannot be tried again
 let busy = false; // a sentence is being read, or the set is done
 let timer = null;
 
@@ -44,6 +45,7 @@ function showSet() {
   if (allPlaced(state)) return showSpelling();
   wait(false);
   selected = null;
+  tried = [];
   drawProgress();
   say('Drag each word to its sentence');
   $('spell').hidden = true;
@@ -84,6 +86,10 @@ function fillRow({ item, el, gap }) {
   el.classList.add('done');
 }
 
+const wasTried = (tile, row) => tried.some((t) => t.tile === tile && t.row === row);
+// Dims the sentences that were already tried with the word that is picked now.
+const dim = (tile) => { for (const row of rows) row.el.classList.toggle('tried', !!tile && !placed(row.item.word) && wasTried(tile, row)); };
+
 function drawTile({ word }) {
   const el = document.createElement('button');
   el.className = 'sight-word';
@@ -94,19 +100,22 @@ function drawTile({ word }) {
   home.className = 'word-home';
   home.append(el);
   const tile = { word, el, home };
+  const open = () => rows.filter((row) => !placed(row.item.word) && !wasTried(tile, row));
   draggable(el, {
     locked,
-    places: () => rows.filter((row) => !placed(row.item.word)).map((row) => row.el),
+    places: () => open().map((row) => row.el),
     reach: [0.55, 0.6], // not far, because the words wait just under the last sentence
-    lift() { select(null); sayWord(word); },
+    lift() { select(null); dim(tile); sayWord(word); },
+    end() { dim(selected); },
     tap() { select(selected === tile ? null : tile); sayWord(word); },
-    drop(i) { if (i >= 0) tryWord(tile, rows.filter((row) => !placed(row.item.word))[i]); },
+    drop(i) { if (i >= 0) tryWord(tile, open()[i]); },
   });
   return tile;
 }
 
 function select(tile) {
   selected = tile;
+  dim(tile);
   for (const { el } of tiles) {
     el.classList.toggle('selected', el === tile?.el);
     el.setAttribute('aria-pressed', String(el === tile?.el));
@@ -118,13 +127,14 @@ function tapRow(row) {
   if (locked()) return;
   if (placed(row.item.word)) return void saySentence(fill(row.item));
   if (!selected) return say('Tap a word first, then its sentence');
-  tryWord(selected, row);
+  if (!wasTried(selected, row)) tryWord(selected, row);
 }
 
 function tryWord(tile, row) {
   select(null);
   const { right, state: after } = place(state, tile.word, row.item);
   if (!right) {
+    tried.push({ tile, row });
     playSound('wrong');
     say('Not that one. Try again!');
     for (const el of [tile.el, row.el]) {

@@ -9,7 +9,7 @@ export const rules = {
   payOn: [4, 7],
 };
 
-// place: the letters on the screen now, and which were tapped: { items: ['A', 'B', ...], tapped: [0, 4] }
+// place: the letters on the screen now, and which were tapped, right and wrong: { items: ['A', 'B', ...], tapped: [0, 4], missed: [1] }
 const newSet = (laps = 0) => ({ done: [], laps, letter: null, game: 0, place: null });
 // set: 'upper' or 'lower', or null while choosing. laps: how many times all 26 were finished.
 export const newGame = (old = null) => ({ set: null, upper: newSet(old?.upper.laps), lower: newSet(old?.lower.laps) });
@@ -26,7 +26,7 @@ export function shuffle(list, random = Math.random) {
 export function deal(set, letter, random = Math.random) {
   const not = [letter, ...tooAlike(set, letter)];
   const others = shuffle(sets[set].filter((l) => !not.includes(l)), random).slice(0, rules.others);
-  return { items: shuffle([...Array(rules.find).fill(letter), ...others], random), tapped: [] };
+  return { items: shuffle([...Array(rules.find).fill(letter), ...others], random), tapped: [], missed: [] };
 }
 
 // The next letter that is not finished, after this one, and then from A again.
@@ -45,15 +45,15 @@ export function chooseSet(state, set, random) {
 // Picking the letter that was left in the middle goes on with it.
 export const pickLetter = (state, letter, random) => (state[state.set].letter === letter ? state : begin(state, letter, random));
 
-// Returns the next state and what happened: 'wrong', 'again' (was tapped before), 'right', 'game', 'letter' or 'set'.
+// Returns the next state and what happened: 'wrong', 'again' (was tapped before, right or wrong: the same mistake cannot be made twice), 'right', 'game', 'letter' or 'set'.
 // After a game the next one is ready in the state, so closing the app then loses nothing.
 export function tap(state, index, random = Math.random) {
   const now = state[state.set];
-  const { items, tapped } = now.place;
-  if (items[index] !== now.letter) return { state, event: 'wrong' };
-  if (tapped.includes(index)) return { state, event: 'again' };
+  const { items, tapped, missed } = now.place;
+  if (tapped.includes(index) || missed.includes(index)) return { state, event: 'again' };
+  if (items[index] !== now.letter) return { state: change(state, { place: { items, tapped, missed: [...missed, index] } }), event: 'wrong' };
   const count = tapped.length + 1, pays = rules.payOn.includes(count);
-  if (count < rules.find) return { state: change(state, { place: { items, tapped: [...tapped, index] } }), event: 'right', pays };
+  if (count < rules.find) return { state: change(state, { place: { items, tapped: [...tapped, index], missed } }), event: 'right', pays };
   if (now.game + 1 < games.length) return { state: change(state, { game: now.game + 1, place: deal(state.set, now.letter, random) }), event: 'game', pays };
   return { ...finishLetter(state, random), pays };
 }
@@ -80,13 +80,15 @@ export function restore(text) {
     if (sets[set].includes(letter)) {
       out.letter = letter;
       out.game = Number.isInteger(game) && games[game] ? game : 0;
-      out.place = fairPlace(place, set, letter) ? { items: place.items, tapped: place.tapped } : deal(set, letter);
+      out.place = fairPlace(place, set, letter) ? { items: place.items, tapped: place.tapped, missed: missedIn(place, letter) } : deal(set, letter);
     }
     state[set] = out;
   }
   if (state.set && !state[state.set].letter) state.set = null;
   return state;
 }
+// Saves from before this was kept have none.
+const missedIn = ({ items, missed }, letter) => (Array.isArray(missed) ? items.flatMap((l, i) => (l !== letter && missed.includes(i) ? [i] : [])) : []);
 function fairPlace(place, set, letter) {
   if (!Array.isArray(place?.items) || !Array.isArray(place.tapped)) return false;
   const { items, tapped } = place;

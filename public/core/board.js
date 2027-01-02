@@ -9,6 +9,7 @@ let onConnect = () => {};
 let onTouch = () => {};
 let selected = null;
 let pairs = []; // connected tiles
+let tried = []; // [tile, tile] that do not belong together. They cannot be joined again: no mistake is made twice
 let drag = null; // { choice, id, x, y, moved, target }
 let ignoreClicksUntil = 0;
 let choices = new Map(); // tile -> choice
@@ -19,6 +20,7 @@ export function drawBoard({ left, right, connect, touch = () => {} }) {
   endDrag();
   selected = null;
   pairs = [];
+  tried = [];
   choices = new Map();
   onConnect = connect;
   onTouch = touch;
@@ -57,6 +59,7 @@ export function finishPair(left, right) {
 }
 
 export function markWrong(...wrong) {
+  tried.push(wrong.map(({ tile }) => tile));
   for (const { tile } of wrong) {
     tile.classList.add('wrong');
     setTimeout(() => tile.classList.remove('wrong'), 700);
@@ -64,6 +67,9 @@ export function markWrong(...wrong) {
 }
 
 const isDone = (choice) => choice.tile.classList.contains('done');
+const wasTried = (a, b) => tried.some((pair) => pair.includes(a.tile) && pair.includes(b.tile));
+// Dims what was already tried with the tile that is picked now.
+const dim = (now) => { for (const c of choices.values()) c.tile.classList.toggle('tried', !!now && c !== now && !isDone(c) && wasTried(now, c)); };
 const connect = (a, b) => (a.side === 'left' ? onConnect(a, b) : onConnect(b, a));
 
 function select(choice) {
@@ -76,6 +82,7 @@ function select(choice) {
     choice.tile.classList.add('selected');
     choice.tile.setAttribute('aria-pressed', 'true');
   }
+  dim(choice);
 }
 
 function tap(choice, touched = false) {
@@ -83,6 +90,7 @@ function tap(choice, touched = false) {
   if (!touched) onTouch(choice);
   if (isDone(choice)) return;
   if (selected && selected.side !== choice.side) {
+    if (wasTried(selected, choice)) return;
     const first = selected;
     select(null);
     return connect(first, choice);
@@ -102,10 +110,11 @@ function moveDrag(event) {
     drag.moved = true;
     cancelPress(drag.id);
     drag.choice.tile.classList.add('selected');
+    dim(drag.choice);
     onTouch(drag.choice);
   }
   const over = choiceAt(event.clientX, event.clientY);
-  const target = over && over.side !== drag.choice.side && !isDone(over) ? over : null;
+  const target = over && over.side !== drag.choice.side && !isDone(over) && !wasTried(over, drag.choice) ? over : null;
   if (target !== drag.target) {
     drag.target?.tile.classList.remove('target');
     target?.tile.classList.add('target');
@@ -133,6 +142,7 @@ export function endDrag() {
   drag = null;
   if (selected?.tile !== choice.tile) choice.tile.classList.remove('selected');
   target?.tile.classList.remove('target');
+  dim(selected);
   drawLines();
 }
 
